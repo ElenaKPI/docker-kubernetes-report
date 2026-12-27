@@ -10,3 +10,17 @@ e8e0eed Практичні завдання: фактично виконані �
 $ git -C ../docker-kubernetes-practice status --short --branch
 ## main...origin/main
 
+# репозиторій звіту
+$ git remote -v
+origin	git@github.com:ElenaKPI/docker-kubernetes-report.git (fetch)
+origin	git@github.com:ElenaKPI/docker-kubernetes-report.git (push)
+
+$ git log --oneline | head -n 5
+cc05724 Навігація: бічне меню не ховається під вкладками; .nojekyll
+fade0ef Звітний HTML-документ: 16 розділів, журнали термінала, знімки екрана, Dockerfile і маніфести
+
+$ curl -sI https://elenakpi.github.io/docker-kubernetes-report/ | grep -i -E '^HTTP|^server'
+HTTP/1.1 200 Connection established
+HTTP/2 200 
+server: GitHub.com
+

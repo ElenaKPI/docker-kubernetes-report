@@ -6295,10 +6295,24 @@ e8e0eed Практичні завдання: фактично виконані �
 5df9b70 Практичні завдання курсу Docker &amp; Kubernetes: код застосунків, Dockerfile, Compose, маніфести
 
 <span class="p">$</span> <span class="cmd">git -C ../docker-kubernetes-practice status --short --branch</span>
-## main...origin/main</pre></figure>
+## main...origin/main
+
+<span class="tc"># репозиторій звіту</span>
+<span class="p">$</span> <span class="cmd">git remote -v</span>
+origin	git@github.com:ElenaKPI/docker-kubernetes-report.git (fetch)
+origin	git@github.com:ElenaKPI/docker-kubernetes-report.git (push)
+
+<span class="p">$</span> <span class="cmd">git log --oneline | head -n 5</span>
+cc05724 Навігація: бічне меню не ховається під вкладками; .nojekyll
+fade0ef Звітний HTML-документ: 16 розділів, журнали термінала, знімки екрана, Dockerfile і маніфести
+
+<span class="p">$</span> <span class="cmd">curl -sI https://elenakpi.github.io/docker-kubernetes-report/ | grep -i -E '^HTTP|^server'</span>
+HTTP/1.1 200 Connection established
+HTTP/2 200 
+server: GitHub.com</pre></figure>
 <h3>GitHub Pages</h3>
 <p>Оскільки звіт — статичний сайт, його безкоштовно публікує GitHub Pages прямо з гілки <code>main</code> репозиторію звіту. Адреса: <a href="https://elenakpi.github.io/docker-kubernetes-report/" target="_blank" rel="noopener">elenakpi.github.io/docker-kubernetes-report</a>.</p>
-<div class="missing">Знімок ще не зроблено: img/s16-pages.png</div>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">https://elenakpi.github.io/docker-kubernetes-report/</span></div><img loading="lazy" src="img/s16-pages.png" alt="Звіт, опублікований через GitHub Pages."><figcaption>Звіт, опублікований через GitHub Pages.</figcaption></figure>
 <h3>Де працює звіт</h3>
 <div class="tablewrap"><table><thead><tr><th>Середовище</th><th>Адреса</th><th>Примітка</th></tr></thead><tbody><tr><td>GitHub Pages</td><td><a href="https://elenakpi.github.io/docker-kubernetes-report/" target="_blank" rel="noopener">elenakpi.github.io/docker-kubernetes-report</a></td><td>Доступний усім за посиланням</td></tr><tr><td>Docker (локально)</td><td><code>http://localhost:8080</code></td><td>Контейнер <code>report</code> з образу <code>docker-kubernetes-report:1</code> на моєму комп'ютері</td></tr><tr><td>Kubernetes (локально)</td><td>адреса з <code>minikube service report-service --url</code></td><td>Deployment <code>report-deployment</code> у кластері minikube на моєму комп'ютері</td></tr></tbody></table></div>
 <div class="pending"><strong>Крок ще не виконано.</strong> Образ звіту ще не надіслано на Docker Hub (немає облікового запису), тому посилання на образ у реєстрі з'явиться тут пізніше. Локальні розгортання в Docker і Kubernetes доступні лише з мого комп'ютера.</div></article><article class="pane" id="s16-4" hidden><p class="kicker">Сертифікат</p><h2>Сертифікат</h2><p>Сертифікат про завершення курсу видає Udemy після перегляду всіх лекцій.</p>

@@ -1,0 +1,36 @@
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     46061db56273b8339cec864cd757948d99868acc65acdce2180f311d2509e55c
+local     df3abf063fe34be06017757497d1f6df1409e5d10972f1b375cc0fc9aecf15ad
+local     feedback
+
+$ docker volume create feedback-files
+feedback-files
+
+$ docker volume inspect feedback
+[
+    {
+        "CreatedAt": "2026-12-27T09:43:25+05:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/feedback/_data",
+        "Name": "feedback",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+$ docker volume rm feedback-files
+feedback-files
+
+$ docker volume prune -af
+Deleted Volumes:
+feedback
+46061db56273b8339cec864cd757948d99868acc65acdce2180f311d2509e55c
+df3abf063fe34be06017757497d1f6df1409e5d10972f1b375cc0fc9aecf15ad
+
+Total reclaimed space: 43B
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+

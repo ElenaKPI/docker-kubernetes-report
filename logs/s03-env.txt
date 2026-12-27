@@ -1,0 +1,24 @@
+$ docker run -d --rm -p 3000:8000 --env PORT=8000 --name feedback-app -v feedback:/app/feedback feedback-node
+4ad091001b70f2e4f63c13358d042d0ba66ba8ed90899eed482c8de7ced93d85
+
+$ sleep 2; docker exec feedback-app printenv PORT
+8000
+
+$ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000
+200
+
+$ docker stop feedback-app
+feedback-app
+
+$ cat .env
+PORT=8000
+
+$ docker run -d --rm -p 3000:8000 --env-file ./.env --name feedback-app -v feedback:/app/feedback feedback-node
+7960dcdbe5ba7d69c94aa6a9c24e2f728fb51d1c441a4dc242c65650e6770e7b
+
+$ sleep 2; docker exec feedback-app printenv PORT
+8000
+
+$ docker stop feedback-app
+feedback-app
+

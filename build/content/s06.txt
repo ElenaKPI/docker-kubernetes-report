@@ -1,0 +1,80 @@
+@section 6 | Docker Compose: Elegant Multi-Container Orchestration | Docker Compose: опис багатоконтейнерного застосунку одним файлом
+@intro
+Розділ показує, як замінити набір довгих команд `docker build` і `docker run` одним файлом конфігурації та однією командою.
+
+@h Головні ідеї розділу
+
+- **Docker Compose** — інструмент, який читає файл `docker-compose.yaml` і сам створює все описане: образи, контейнери, мережу, томи.
+- Compose **не замінює** `Dockerfile`, образи чи контейнери — він лише зручніше ними керує. І він призначений для одного хоста, а не для розподілу контейнерів між кількома машинами.
+- Контейнери у файлі називаються **сервісами** (`services`). Для кожного описується те саме, що в `docker run`: образ або збирання, порти, змінні оточення, томи.
+- Compose автоматично створює **мережу за замовчуванням** і додає до неї всі сервіси, тому вони бачать один одного за іменами сервісів.
+- Контейнери запускаються у фоновому режимі з прапорцем `-d`; після `docker compose down` вони видаляються автоматично (аналог `--rm`).
+- Іменовані томи треба оголосити в розділі `volumes` верхнього рівня; анонімні томи та bind mount — ні.
+
+@table Параметр docker run | Відповідник у docker-compose.yaml
+`--name mongodb` + `mongo:7` || ім'я сервісу + `image:`
+`docker build ...` || `build:` (шлях або `context` + `dockerfile`)
+`-p 80:80` || `ports:`
+`-e КЛЮЧ=ЗНАЧЕННЯ`, `--env-file` || `environment:`, `env_file:`
+`-v data:/data/db` || `volumes:` у сервісі + оголошення на верхньому рівні
+`--network goals-net` || не потрібно — мережа створюється автоматично
+`-d --rm` || `docker compose up -d` / `docker compose down`
+`-it` || `stdin_open: true` + `tty: true`
+
+@task Файл docker-compose.yaml для застосунку з трьох сервісів
+Завдання за лекціями «Creating a Compose File», «Diving into the Compose File Configuration», «Working with Multiple Containers» та «Adding Another Container»: перенести застосунок із розділу 5 (MongoDB + бекенд + фронтенд) у Compose.
+
+@code section-06-compose/docker-compose.yaml
+
+Облікові дані винесено в окремі файли, які під'єднуються через `env_file`:
+
+@code section-06-compose/env/mongo.env
+@code section-06-compose/env/backend.env
+
+Що варто помітити:
+
+- у файлі **немає** жодної мережі — Compose створить її сам;
+- ім'я сервісу `mongodb` збігається з адресою бази в коді бекенда, тому код змінювати не довелося;
+- шляхи для bind mount записано відносно файлу `docker-compose.yaml` — це зручніше, ніж абсолютні шляхи в `docker run`;
+- `depends_on` задає порядок запуску: спершу база, потім бекенд, потім фронтенд.
+
+@task Запуск і зупинка: docker compose up / down
+Завдання за лекцією «Docker Compose Up & Down».
+
+@h Запуск однією командою
+
+`docker compose up -d --build` зібрав образи бекенда й фронтенда, завантажив образ MongoDB, створив мережу, томи та три контейнери.
+
+@log s06-up
+
+@h Перевірка
+
+@log s06-ps
+
+@img s06-app.png | http://localhost:3000 | Той самий застосунок, запущений через Docker Compose.
+
+@h Що створив Compose
+
+Мережа й томи отримали префікс із назви теки проєкту (`section-06-compose_...`). Журнали всіх сервісів доступні через `docker compose logs`.
+
+@log s06-resources
+
+@h Зупинка та збереження даних
+
+`docker compose down` зупиняє й видаляє контейнери та мережу, але томи залишає. Після повторного запуску цілі на місці:
+
+@log s06-down
+
+@task Збирання образів та імена контейнерів
+Завдання за лекцією «Building Images & Understanding Container Names».
+
+- `docker compose build` лише збирає образи, не запускаючи контейнери; `docker compose up --build` примусово перезбирає їх перед запуском (без цього прапорця вже зібрані образи використовуються повторно).
+- Імена контейнерів формуються за шаблоном `проєкт-сервіс-номер`, наприклад `section-06-compose-backend-1`. Власне ім'я можна задати параметром `container_name`, але для зв'язку між контейнерами однаково використовується ім'я сервісу.
+- `docker compose down -v` видаляє ще й томи — тобто всі дані застосунку.
+
+@log s06-build
+
+@tests
+У розділі один тест — № 5 «Docker Compose» (після лекції «Building Images & Understanding Container Names»).
+
+@shot tests/quiz-5.png | Тест № 5 «Docker Compose» — результат проходження

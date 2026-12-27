@@ -1,0 +1,8 @@
+# NodeJS на моєму комп'ютері (macOS):
+$ node --version
+v26.0.0
+
+# NodeJS у контейнері:
+$ docker exec first-demo node --version
+v22.24.0
+

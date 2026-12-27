@@ -1,0 +1,19 @@
+$ kubectl describe deployment second-app-deployment | grep -E "Replicas:|Image:|Liveness:|Labels:|Selector:"
+Labels:                 group=example
+Selector:               app=second-app,tier=backend
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+  Labels:  app=second-app
+    Image:         kub-first-app:2
+    Liveness:      http-get http://:8080/ delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+
+$ curl -s -m 5 http://127.0.0.1:49500/error; curl -s -m 5 http://127.0.0.1:49500/error; echo 'надіслано два запити /error'
+надіслано два запити /error
+
+$ sleep 8; kubectl get pods
+NAME                                    READY   STATUS        RESTARTS     AGE
+second-app-deployment-b846bdb8b-78zjr   1/1     Terminating   0            34s
+second-app-deployment-b846bdb8b-nzfs4   1/1     Terminating   0            34s
+second-app-deployment-b846bdb8b-rq69s   1/1     Running       0            16s
+second-app-deployment-b846bdb8b-vm84c   1/1     Running       1 (8s ago)   16s
+second-app-deployment-b846bdb8b-vtm4q   1/1     Running       0            34s
+

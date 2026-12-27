@@ -1,0 +1,28 @@
+$ docker run --name goals-backend -d --rm --network goals-net -p 80:80 -e MONGODB_USERNAME=olena -e MONGODB_PASSWORD=secret -v logs:/app/logs -v "$(pwd):/app" -v /app/node_modules goals-node
+8e58edfcc5d919f4cdc4191d676720ff9ba5a66759864540b7042854887b1079
+
+$ sleep 6; curl -s http://localhost/goals
+{"goals":[{"id":"6b3098dc176724ef902d9a23","text":"Розібратися з Docker Compose"},{"id":"6b309900176724ef902d9a26","text":"Запустити три контейнери разом"}]}
+
+# змінила текст повідомлення в app.js — nodemon перезапустив сервер:
+$ docker logs goals-backend
+
+> goals-backend@1.0.0 start
+> nodemon -L app.js
+
+[nodemon] 3.1.14
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,cjs,json
+[nodemon] starting `node app.js`
+ПІДКЛЮЧЕНО ДО MONGODB
+ОТРИМАННЯ ЦІЛЕЙ
+ЦІЛІ ОТРИМАНО
+[nodemon] restarting due to changes...
+[nodemon] starting `node app.js`
+ПІДКЛЮЧЕНО ДО MONGODB (код оновлено без перезбирання образу)
+
+$ docker exec goals-backend tail -n 2 /app/logs/access.log
+::ffff:172.18.0.1 - - [27/Dec/2026:04:50:34 +0000] "GET /goals HTTP/1.1" 200 196 "-" "curl/8.16.0"
+::ffff:172.18.0.1 - - [27/Dec/2026:04:51:45 +0000] "GET /goals HTTP/1.1" 200 196 "-" "curl/8.16.0"
+

@@ -1,0 +1,62 @@
+$ docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
+REPOSITORY                               TAG           SIZE
+kub-dep-tasks                            latest        298MB
+kub-dep-users                            latest        298MB
+kub-dep-auth                             latest        256MB
+kub-demo-frontend                        latest        101MB
+kub-demo-tasks                           latest        253MB
+section-14-kubernetes-networking-tasks   latest        253MB
+section-14-kubernetes-networking-users   latest        253MB
+kub-demo-users                           latest        253MB
+section-14-kubernetes-networking-auth    latest        253MB
+kub-demo-auth                            latest        253MB
+kub-data-demo                            1             253MB
+story-app-stories                        latest        253MB
+kub-first-app                            2             253MB
+kub-first-app                            1             253MB
+kub-first-app                            latest        253MB
+node-dep-example                         1             253MB
+local/goals-backend                      latest        303MB
+local/goals-frontend                     latest        101MB
+goals-frontend                           build-stage   462MB
+section-08-laravel-server                latest        196MB
+section-08-laravel-artisan               latest        891MB
+section-08-laravel-php                   latest        891MB
+section-08-laravel-composer              latest        307MB
+# … пропущено рядків: 4 …
+favorites-node                           latest        298MB
+feedback-node                            dev           263MB
+feedback-node                            latest        263MB
+python-demo                              1             74MB
+node-demo                                1             253MB
+rng-app                                  latest        74MB
+goals                                    latest        253MB
+first-demo                               latest        253MB
+mynpm                                    latest        234MB
+section-07-utility-containers-npm        latest        234MB
+mysql                                    8.4           1.1GB
+node                                     22-alpine     235MB
+mongo                                    7             1.14GB
+kicbase/stable                           v0.0.51       1.83GB
+kicbase/stable                           <none>        1.83GB
+hello-world                              latest        22.6kB
+
+$ docker ps -a --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
+NAMES      IMAGE                    STATUS
+minikube   kicbase/stable:v0.0.51   Up 17 minutes
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     9b07ba2ca84e1377e7ebb0ebfc762a7fb9ca61a8f91de589643d1fe9bfe61942
+local     e90dda9417d9270e5f8f07fa8d0d0ca9392e102b67c05d31d1f0b2ef57578070
+local     minikube
+local     story-app_stories
+
+$ docker network ls
+NETWORK ID     NAME                                    DRIVER    SCOPE
+ea86848927f3   bridge                                  bridge    local
+9d5a9509800c   host                                    host      local
+37744391a5c1   minikube                                bridge    local
+8283fd0a2c0e   none                                    null      local
+33a4067ab342   section-07-utility-containers_default   bridge    local
+

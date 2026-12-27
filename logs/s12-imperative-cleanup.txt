@@ -1,0 +1,10 @@
+$ kubectl delete service first-app
+service "first-app" deleted from default namespace
+
+$ kubectl delete deployment first-app
+deployment.apps "first-app" deleted from default namespace
+
+$ sleep 35; kubectl get all
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   5m45s
+

@@ -1,0 +1,6 @@
+$ sleep 30; docker compose ps --format "table {{.Name}}\t{{.Service}}\t{{.Status}}\t{{.Ports}}"
+NAME                          SERVICE   STATUS          PORTS
+section-08-laravel-mysql-1    mysql     Up 30 seconds   3306/tcp, 33060/tcp
+section-08-laravel-php-1      php       Up 30 seconds   9000/tcp
+section-08-laravel-server-1   server    Up 30 seconds   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp
+

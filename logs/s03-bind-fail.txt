@@ -1,0 +1,18 @@
+# перша спроба: bind mount «накриває» всю теку /app разом із node_modules з образу
+$ docker run -d -p 3000:80 --name feedback-app -v feedback:/app/feedback -v "$(pwd):/app" feedback-node
+405a5f64d1fc90b6a9ff34380da104fd8d67ef86419e21cec2bff4ef735e6318
+
+$ sleep 3; docker ps -a --format "table {{.Names}}\t{{.Status}}"
+NAMES          STATUS
+feedback-app   Exited (127) 2 seconds ago
+
+$ docker logs feedback-app
+
+> data-volume-example@1.0.0 start
+> nodemon -L server.js
+
+sh: line 0: nodemon: not found
+
+$ docker rm feedback-app
+feedback-app
+

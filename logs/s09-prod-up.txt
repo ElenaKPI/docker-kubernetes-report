@@ -1,0 +1,53 @@
+$ docker compose -f docker-compose.prod.yaml up -d --build
+ Image local/goals-backend:latest Building 
+ Image local/goals-frontend:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.44kB done
+#1 DONE 0.0s
+#2 [frontend internal] load build definition from frontend.Dockerfile
+#2 DONE 0.0s
+#3 [backend internal] load build definition from backend.Dockerfile
+#3 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "MONGODB_PASSWORD") (line 15)
+#3 DONE 0.0s
+#4 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.0s
+#5 [backend internal] load .dockerignore
+#5 DONE 0.0s
+#6 [backend 1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#6 DONE 0.0s
+#7 [backend internal] load build context
+#7 DONE 0.0s
+#8 [backend 2/5] WORKDIR /app
+#8 CACHED
+#9 [backend 3/5] COPY package.json .
+#9 CACHED
+#10 [backend 4/5] RUN npm install --omit=dev
+#10 ...
+#11 [frontend internal] load metadata for docker.io/library/nginx:stable-alpine
+#11 DONE 1.2s
+#6 [frontend 1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#6 DONE 0.0s
+#12 [frontend internal] load .dockerignore
+#12 DONE 0.0s
+# … пропущено рядків: 58 …
+#24 [backend] resolving provenance for metadata file
+#24 DONE 0.0s
+ Image local/goals-backend:latest Built 
+ Image local/goals-frontend:latest Built 
+ Volume goals-prod_data Creating 
+ Network goals-prod_default Creating 
+ Volume goals-prod_data Created 
+ Network goals-prod_default Created 
+ Container goals-prod-mongodb-1 Creating 
+ Container goals-prod-mongodb-1 Created 
+ Container goals-prod-backend-1 Creating 
+ Container goals-prod-backend-1 Created 
+ Container goals-prod-frontend-1 Creating 
+ Container goals-prod-frontend-1 Created 
+ Container goals-prod-mongodb-1 Starting 
+ Container goals-prod-mongodb-1 Started 
+ Container goals-prod-backend-1 Starting 
+ Container goals-prod-backend-1 Started 
+ Container goals-prod-frontend-1 Starting 
+ Container goals-prod-frontend-1 Started 
+

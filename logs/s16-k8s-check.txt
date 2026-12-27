@@ -1,0 +1,26 @@
+$ kubectl scale deployment/report-deployment --replicas=3
+deployment.apps/report-deployment scaled
+
+$ sleep 5; kubectl get pods -l app=report
+NAME                                 READY   STATUS    RESTARTS   AGE
+report-deployment-7cf64f65fb-pbpph   1/1     Running   0          27s
+report-deployment-7cf64f65fb-sjbck   1/1     Running   0          27s
+report-deployment-7cf64f65fb-tprmx   1/1     Running   0          23s
+
+# видаляю один под — Deployment створює заміну:
+$ kubectl delete $(kubectl get pods -l app=report -o name | head -n 1)
+pod "report-deployment-7cf64f65fb-pbpph" deleted from default namespace
+
+$ sleep 4; kubectl get pods -l app=report
+NAME                                 READY   STATUS    RESTARTS   AGE
+report-deployment-7cf64f65fb-sjbck   1/1     Running   0          32s
+report-deployment-7cf64f65fb-tprmx   1/1     Running   0          28s
+report-deployment-7cf64f65fb-v9rcw   1/1     Running   0          5s
+
+$ curl -s -o /dev/null -w 'сайт відповідає: HTTP %{http_code}\n' http://127.0.0.1:50309
+сайт відповідає: HTTP 200
+
+$ kubectl logs deployment/report-deployment --tail=2 2>/dev/null | cut -c1-110
+10.244.0.1 - - [27/Dec/2026:05:57:53 +0000] "GET / HTTP/1.1" 200 542764 "-" "kube-probe/1.37" "-"
+10.244.0.1 - - [27/Dec/2026:05:57:55 +0000] "GET / HTTP/1.1" 200 542764 "-" "curl/8.16.0" "-"
+

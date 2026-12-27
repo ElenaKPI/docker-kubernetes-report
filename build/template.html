@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="titles">
+    <p class="kind">Звіт з предмету</p>
+    <p class="subject">{{SUBJECT}}</p>
+    <p class="course">{{COURSE}}</p>
+    <p class="student">{{STUDENT_LINE}}</p>
+    <p class="links">{{LINKS}}</p>
+  </div>
+  <figure class="photo">
+    <img src="img/photo.jpg" alt="Фото студентки" data-placeholder="ФОТО" data-file="img/photo.jpg">
+  </figure>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Розділи курсу">
+{{TABS}}
+</nav>
+
+<main>
+{{SECTIONS}}
+</main>
+
+<footer class="foot">
+  <p>Звітний HTML-документ зібрано скриптом <code>build/build.py</code>. Вивід термінала та знімки екрана отримано під час реального виконання практичних завдань.</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

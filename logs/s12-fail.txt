@@ -1,0 +1,14 @@
+$ kubectl create deployment first-app --image=kub-first-app
+deployment.apps/first-app created
+
+$ sleep 25; kubectl get deployments
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+first-app   0/1     1            0           25s
+
+$ kubectl get pods
+NAME                        READY   STATUS             RESTARTS   AGE
+first-app-5db974b48-84jpf   0/1     ImagePullBackOff   0          25s
+
+$ kubectl delete deployment first-app
+deployment.apps "first-app" deleted from default namespace
+

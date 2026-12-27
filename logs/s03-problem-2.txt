@@ -1,0 +1,18 @@
+# зупинка і повторний запуск ТОГО САМОГО контейнера — файл на місці:
+$ docker stop feedback-app && docker start feedback-app
+feedback-app
+feedback-app
+
+$ sleep 2; curl -s http://localhost:3000/feedback/docker.txt
+Контейнери — це зручно!
+
+# видалення контейнера і запуск НОВОГО з того самого образу — файлу немає:
+$ docker rm -f feedback-app
+feedback-app
+
+$ docker run -d --rm -p 3000:80 --name feedback-app feedback-node
+f8dd38b394229884ac4b847fa6b3f17460f7172694d3558d8d967d38f35927a1
+
+$ sleep 2; curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/feedback/docker.txt
+404
+

@@ -1,0 +1,31 @@
+$ python3 build/build.py | head -n 1
+index.html: 455 КБ, розділів: 16
+
+$ docker build -t docker-kubernetes-report:1 .
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/nginx:stable-alpine
+#2 DONE 2.3s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.0s
+#5 [1/4] FROM docker.io/library/nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+#5 DONE 4.4s
+#5 [1/4] FROM docker.io/library/nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+#5 DONE 4.6s
+#6 [2/4] COPY index.html /usr/share/nginx/html/index.html
+#6 DONE 0.1s
+#7 [3/4] COPY assets /usr/share/nginx/html/assets
+#7 DONE 0.0s
+#8 [4/4] COPY img /usr/share/nginx/html/img
+#8 DONE 0.0s
+#9 exporting to image
+#9 naming to docker.io/library/docker-kubernetes-report:1 done
+#9 DONE 0.1s
+
+$ docker images docker-kubernetes-report
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+docker-kubernetes-report:1   cd468f8b3ca6        103MB         29.7MB        
+

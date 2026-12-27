@@ -1,0 +1,17 @@
+$ kubectl get storageclass
+NAME                 PROVISIONER                RECLAIMPOLICY   VOLUMEBINDINGMODE   ALLOWVOLUMEEXPANSION   AGE
+standard (default)   k8s.io/minikube-hostpath   Delete          Immediate           false                  9m40s
+
+$ kubectl apply -f host-pv.yaml
+persistentvolume/host-pv created
+
+$ kubectl apply -f host-pvc.yaml
+persistentvolumeclaim/host-pvc created
+
+$ kubectl get pv,pvc
+NAME                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM              STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/host-pv   1Gi        RWO            Retain           Bound    default/host-pvc   standard       <unset>                          0s
+
+NAME                             STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/host-pvc   Bound    host-pv   1Gi        RWO            standard       <unset>                 0s
+

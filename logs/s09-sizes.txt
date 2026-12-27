@@ -1,0 +1,8 @@
+$ docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | grep -E "REPOSITORY|goals"
+REPOSITORY                          TAG         SIZE
+local/goals-backend                 latest      303MB
+local/goals-frontend                latest      101MB
+goals-react                         latest      462MB
+goals-node                          latest      308MB
+goals                               latest      253MB
+

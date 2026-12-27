@@ -1,0 +1,12 @@
+$ kubectl expose deployment first-app --type=LoadBalancer --port=8080
+service/first-app exposed
+
+$ kubectl get services
+NAME         TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+first-app    LoadBalancer   10.107.163.122   <pending>     8080:30721/TCP   0s
+kubernetes   ClusterIP      10.96.0.1        <none>        443/TCP          105s
+
+$ minikube service first-app --url
+http://127.0.0.1:49288
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+

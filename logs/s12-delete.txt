@@ -1,0 +1,4 @@
+$ kubectl delete -f deployment.yaml -f service.yaml
+deployment.apps "second-app-deployment" deleted from default namespace
+service "backend" deleted from default namespace
+

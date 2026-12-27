@@ -1,0 +1,104 @@
+@section 15 | Kubernetes - Deployment (AWS EKS) | Розгортання в Kubernetes: керований кластер AWS EKS і постійні томи EFS
+@intro
+Останній практичний розділ курсу: застосунок із кількох сервісів переноситься з локального minikube у справжній кластер у хмарі AWS.
+
+@h Варіанти розгортання Kubernetes
+
+- **Власний дата-центр або власні віртуальні машини** — усе встановлюється й налаштовується вручну (або інструментами на кшталт `kops`).
+- **Керований сервіс** хмарного провайдера (AWS EKS, Google GKE, Azure AKS) — провайдер створює керівний вузол і допомагає з робочими; мені залишається описати кластер і застосувати свої маніфести.
+
+@h AWS EKS і AWS ECS
+
+@table | AWS ECS (розділ 9) | AWS EKS
+Що це || Власний сервіс AWS для контейнерів || Керований Kubernetes
+Конфігурація || Формат і поняття AWS (task, service) || Стандартні маніфести Kubernetes
+Переносимість || Працює лише в AWS || Ті самі файли працюють у будь-якому кластері Kubernetes
+
+@h Кроки розгортання в EKS (за лекціями)
+
+- Створити кластер EKS: ім'я, версія Kubernetes, роль IAM з правами для EKS, мережа VPC (за шаблоном CloudFormation).
+- Під'єднати `kubectl` до кластера: `aws eks --region ... update-kubeconfig --name ...` записує новий контекст у файл `~/.kube/config`.
+- Додати робочі вузли: група вузлів (Node Group) з екземплярів EC2 і роль IAM для них. EKS сам встановлює на вузли все потрібне.
+- Застосувати ті самі маніфести: `kubectl apply -f ...`. Для сервісу типу `LoadBalancer` AWS створює справжній балансувальник із публічною адресою.
+- Для томів: встановити драйвер **EFS CSI**, створити файлову систему EFS і групу безпеки для неї, описати StorageClass, PersistentVolume з типом `csi` і PersistentVolumeClaim, під'єднати заявку до пода.
+
+@note **Про AWS.** Кластер EKS платний (сам кластер, вузли EC2, балансувальник, EFS) і потребує банківської картки, тому в хмарі я ці кроки **не виконувала**. Той самий застосунок — Users API, Auth API, Tasks API та база даних — розгорнуто в локальному кластері minikube: маніфести ті самі, відрізняється лише клас зберігання для томів (у minikube — `standard`, в AWS — EFS через драйвер CSI). Довідкові маніфести для EFS лежать у репозиторії в теці `eks-reference`.
+
+@task Підготовка проєкту: сервіси, образи, розгортання в кластері
+Завдання за лекціями «Preparing the Starting Project» та «Applying Our Kubernetes Config».
+
+@h Застосунок
+
+Це розвинена версія проєкту з розділу 14: тепер користувачі зберігаються в MongoDB, паролі справді хешуються (`bcrypt`), а токен — справжній JWT.
+
+@code section-15-kubernetes-deployment/users-api/users-app.js
+@code section-15-kubernetes-deployment/auth-api/auth-app.js
+
+@h Образи
+
+@log s15-images
+
+@h Маніфести
+
+У курсі база — хмарний сервіс MongoDB Atlas. Я розгорнула MongoDB в самому кластері: Deployment, внутрішній сервіс `ClusterIP` і заявка на постійний том для даних.
+
+@code section-15-kubernetes-deployment/kubernetes/mongodb.yaml
+@code section-15-kubernetes-deployment/kubernetes/auth.yaml
+@code section-15-kubernetes-deployment/kubernetes/users.yaml
+
+Адреси сусідніх сервісів передаються змінними оточення і записані як DNS-імена кластера: `mongodb-service.default`, `auth-service.default:3000`.
+
+@h Розгортання
+
+@log s15-apply
+
+У пода Users API два перезапуски: він стартував раніше, ніж база даних, не зміг підключитися й завершився — а Kubernetes перезапускав його, доки MongoDB не стала доступною. Жодного ручного втручання не знадобилося.
+
+@h Перевірка: реєстрація та вхід
+
+@log s15-users
+
+@task Постійні томи: заявка замість EFS, збереження даних після заміни подів
+Завдання за лекціями «Getting Started with Volumes», «Adding EFS as a Volume (with the CSI Volume Type)», «Creating a Persistent Volume for EFS» та «Using the EFS Volume».
+
+@h Заявка на том для журналу
+
+Users API записує кожну реєстрацію у файл журналу в теці `/app/users`. Щоб журнал не зникав разом із подом, тека під'єднана до постійного тому.
+
+@code section-15-kubernetes-deployment/kubernetes/users-pv.yaml
+
+У minikube є клас зберігання `standard` з **динамічним** створенням томів: PersistentVolume я не описувала — кластер створив його сам у відповідь на заявку (у списку `kubectl get pv` такі томи мають імена `pvc-...`).
+
+@h Перевірка
+
+Видалила под Users API, потім под MongoDB. Deployment щоразу створював новий под, а дані залишалися: журнал реєстрацій читається, користувач може увійти.
+
+@log s15-volume
+
+@img s15-logs.png | http://127.0.0.1:50131/logs | Журнал реєстрацій читається з постійного тому вже новим подом.
+
+@h Як це виглядало б в AWS
+
+Для EFS том описується вручну, з типом `csi`, і має режим доступу `ReadWriteMany` — мережева файлова система дозволяє запис із багатьох вузлів одночасно, чого не дає `hostPath`.
+
+@code section-15-kubernetes-deployment/eks-reference/efs-volume.yaml
+
+@task Завдання-виклик: додати до кластера Tasks API
+Завдання за лекціями «A Challenge!» та «Challenge Solution»: самостійно розгорнути третій сервіс, який зберігає завдання користувача в базі та перевіряє токен через Auth API.
+
+@code section-15-kubernetes-deployment/tasks-api/tasks-app.js
+@code section-15-kubernetes-deployment/kubernetes/tasks.yaml
+@log s15-tasks
+
+Ланцюжок працює повністю: Users API видав токен (через Auth API), Tasks API перевірив його (знову через Auth API) і зберіг завдання в MongoDB під ідентифікатором користувача. Запити з недійсним токеном і без токена відхилено.
+
+@h Усі ресурси кластера
+
+@log s15-all
+
+@h Прибирання
+
+@log s15-cleanup
+
+@tests
+У цьому розділі курсу тестів немає.

@@ -1,0 +1,15 @@
+$ docker stop feedback-app
+feedback-app
+
+$ docker run -d --rm -p 3000:80 --name feedback-app -v feedback:/app/feedback -v "$(pwd):/app:ro" -v /app/temp -v /app/node_modules feedback-node
+fc76402e76f83ba27061a45f02367db72ce47533fefe7b0f9de0fcddc0d39945
+
+$ sleep 2; docker exec feedback-app touch /app/new-file.txt
+touch: /app/new-file.txt: Read-only file system
+
+$ docker exec feedback-app touch /app/temp/new-file.txt && echo "у /app/temp запис дозволено"
+у /app/temp запис дозволено
+
+$ docker stop feedback-app
+feedback-app
+

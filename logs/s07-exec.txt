@@ -1,0 +1,21 @@
+$ docker run -d -i --rm --name node-util node:22-alpine
+682c89adf321d2632c380ad58542b7aabf807962120dabea100f85761269a1a7
+
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Command}}\t{{.Status}}"
+NAMES       IMAGE            COMMAND                  STATUS
+node-util   node:22-alpine   "docker-entrypoint.s…"   Up Less than a second
+
+# docker exec — виконати ДОДАТКОВУ команду в уже запущеному контейнері:
+$ docker exec node-util npm --version
+10.9.9
+
+$ docker exec node-util node -e "console.log(process.platform, process.arch)"
+linux arm64
+
+$ docker stop node-util
+node-util
+
+# docker run ОБРАЗ КОМАНДА — замінити стандартну команду образу:
+$ docker run --rm node:22-alpine npm --version
+10.9.9
+

@@ -1,0 +1,39 @@
+$ docker build -t goals:latest .
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.0s
+#5 [1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#5 DONE 0.0s
+#6 [4/5] RUN npm install
+#6 CACHED
+#7 [2/5] WORKDIR /app
+#7 CACHED
+#8 [3/5] COPY package.json /app
+#8 CACHED
+#9 [5/5] COPY . /app
+#9 CACHED
+#10 exporting to image
+#10 naming to docker.io/library/goals:latest done
+#10 DONE 0.1s
+
+$ docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+first-demo:latest    ae0e22af9717        253MB         64.2MB        
+goals:latest         e850bc27d250        253MB         64.2MB        
+hello-world:latest   8c1bdbe92e92       22.6kB         10.3kB        
+node:22-alpine       83d923b3c744        235MB         61.6MB        
+rng-app:latest       ad41e6d032d7         74MB         17.4MB        
+
+$ docker run -d --rm -p 3000:80 --name goal-app goals:latest
+1ccef4e10afc3345e4954cc24e1955a768afc0ad254ceb2b4fb5c9ac316b525f
+
+$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED                  STATUS                  PORTS                                     NAMES
+1ccef4e10afc   goals:latest   "docker-entrypoint.s…"   Less than a second ago   Up Less than a second   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp   goal-app
+

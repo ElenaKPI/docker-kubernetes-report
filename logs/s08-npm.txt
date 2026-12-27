@@ -1,0 +1,3 @@
+$ docker compose run --rm npm --version 2>&1 | grep -v -E "^ (Container|Image|Network)"
+10.9.9
+

@@ -1,0 +1,13 @@
+$ docker network create goals-net
+f175ecfb58aff781eaed9bd0e0fc557e15430f96047f69b4785919c5abea3d39
+
+$ docker run --name mongodb -d --rm --network goals-net -v data:/data/db -e MONGO_INITDB_ROOT_USERNAME=olena -e MONGO_INITDB_ROOT_PASSWORD=secret mongo:7
+a4e1f2e9cadc60c698df9099a04b8986c0ecf44fbee0251f9ff139cd1d2a0200
+
+$ sleep 6; docker exec mongodb mongosh -u olena -p secret --quiet --eval 'db.version()'
+7.0.50
+
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES     IMAGE     STATUS         PORTS
+mongodb   mongo:7   Up 6 seconds   27017/tcp
+

@@ -1,0 +1,113 @@
+@section 8 | A More Complex Setup: A Laravel & PHP Dockerized Project | Складніший приклад: проєкт на Laravel і PHP у шести контейнерах
+@intro
+Розділ закріплює все вивчене на проєкті іншого типу. На відміну від NodeJS, де середовище виконання і вебсервер — одне ціле, застосунок на PHP потребує окремого вебсервера, інтерпретатора PHP і бази даних. Крім того, для створення та обслуговування проєкту потрібні інструменти Composer, Artisan і npm.
+
+@h Цільова схема
+
+@table Контейнер | Вид | Призначення
+`server` (nginx) || прикладний || Вебсервер: приймає запити і передає PHP-файли інтерпретатору
+`php` (php-fpm) || прикладний || Виконує PHP-код Laravel
+`mysql` || прикладний || База даних
+`composer` || службовий || Менеджер пакетів PHP: створює проєкт Laravel, встановлює залежності
+`artisan` || службовий || Консольний інструмент Laravel: міграції бази даних тощо
+`npm` || службовий || Інструменти фронтенда Laravel
+
+@h Головні ідеї розділу
+
+- На хост-машині не встановлено **нічого**, крім Docker: ні PHP, ні Composer, ні MySQL.
+- Вихідний код лежить у теці `src` на хості й під'єднується до кількох контейнерів одночасно через bind mount.
+- Сервіси бачать один одного за іменами: nginx звертається до `php:9000`, Laravel — до бази `mysql`.
+- У Compose можна запускати лише частину сервісів (`docker compose up server`) і виконувати разові команди (`docker compose run --rm artisan migrate`).
+- У `docker-compose.yaml` можна перевизначати `entrypoint` і `working_dir`, тож для простих випадків окремий `Dockerfile` не потрібен.
+- Bind mount зручний для розробки, але для розгортання код і конфігурацію треба **скопіювати в образи** інструкцією `COPY`.
+
+@note У курсі використано PHP 7.4, MySQL 5.7 і Laravel 8. Я взяла актуальні версії — PHP 8.4, MySQL 8.4 і Laravel 13: Composer встановлює поточний Laravel, якому потрібен сучасний PHP, а образ MySQL 5.7 не має збирання для процесорів Apple Silicon.
+
+@task Три прикладні контейнери: nginx, PHP і MySQL
+Завдання за лекціями «Adding a Nginx (Web Server) Container», «Adding a PHP Container» та «Adding a MySQL Container».
+
+@h docker-compose.yaml
+
+@code section-08-laravel/docker-compose.yaml
+
+@h Вебсервер nginx
+
+Конфігурація nginx: кореневою є тека `public` проєкту Laravel, а запити до файлів `.php` передаються сервісу `php` на порт 9000 (порт `php-fpm`). Це звернення контейнер → контейнер, тому вживається ім'я сервісу, а порт 9000 публікувати на хості не потрібно.
+
+@code section-08-laravel/nginx/nginx.conf
+@code section-08-laravel/dockerfiles/nginx.dockerfile
+
+@h Інтерпретатор PHP
+
+Офіційний образ `php:8.4-fpm` доповнено розширеннями `pdo` і `pdo_mysql`, потрібними Laravel для роботи з MySQL. Інструкції `CMD` немає — тому діє команда базового образу, яка запускає `php-fpm`.
+
+@code section-08-laravel/dockerfiles/php.dockerfile
+
+@h База даних MySQL
+
+@code section-08-laravel/env/mysql.env
+
+@task Службові контейнери: створення проєкту Laravel через Composer
+Завдання за лекціями «Adding a Composer Utility Container», «Creating a Laravel App via the Composer Utility Container» та «Adding More Utility Containers».
+
+@h Службовий контейнер Composer
+
+@code section-08-laravel/dockerfiles/composer.dockerfile
+
+Тека `src` на хості під'єднана до `/var/www/html` у контейнері. Команда створення проєкту виконується в контейнері, а файли Laravel з'являються в мене в теці `src`:
+
+@log s08-composer
+
+@h Налаштування підключення до бази
+
+У файлі `src/.env`, який створив Laravel, вказала параметри бази — ті самі, що у `env/mysql.env`. Адреса бази — ім'я сервісу `mysql`.
+
+@log s08-env
+
+@task Запуск частини сервісів і міграції бази даних (Artisan)
+Завдання за лекцією «Launching Only Some Docker Compose Services».
+
+@h Запуск лише потрібних сервісів
+
+Команда `docker compose up -d --build server` запускає тільки сервіс `server` і ті, від яких він залежить (`php` і `mysql` — через `depends_on`). Службові контейнери при цьому не стартують. Прапорець `--build` змушує перезбирати образи, якщо змінилися `Dockerfile` чи файли, які в них копіюються.
+
+@log s08-up
+@log s08-ps
+
+@h Помилка, яку довелося виправити: версія PHP
+
+Спочатку я взяла образ `php:8.3-fpm-alpine`, і перша спроба міграції завершилася помилкою синтаксису в коді фреймворку (`syntax error, unexpected token "{"` у файлі `Request.php`). Причина: службовий контейнер Composer запускається з параметром `--ignore-platform-reqs`, тому він встановив Laravel 13 з компонентами, яким потрібен PHP 8.4, — а в контейнері PHP був 8.3. Після заміни базового образу на `php:8.4-fpm` і перезбирання (`docker compose up -d --build server`) усе запрацювало. Це наочний приклад того, навіщо версію середовища фіксують в образі: вона має відповідати вимогам застосунку.
+
+@h Міграції
+
+Сервіс `artisan` збирається з того самого `php.dockerfile`, але його `entrypoint` перевизначено у `docker-compose.yaml`. Команда `migrate` створює в MySQL таблиці Laravel — це й перевірка, що контейнер PHP бачить базу даних.
+
+@log s08-migrate
+
+@h Результат у браузері
+
+@img s08-laravel.png | http://localhost:8000 | Стартова сторінка Laravel: запит пройшов через nginx до php-fpm, а Laravel звернувся до MySQL.
+
+@h Службовий контейнер npm без Dockerfile
+
+Сервіс `npm` описано прямо у `docker-compose.yaml`: готовий образ `node`, робоча тека і точка входу.
+
+@log s08-npm
+
+@task Bind mount чи COPY: підготовка образів до розгортання
+Завдання за лекціями «Docker Compose with and without Dockerfiles» та «Bind Mounts and COPY: When To Use What».
+
+Під час розробки код і конфігурація nginx потрапляють у контейнери через bind mount. На сервері теки `src` не буде, тому в обох `Dockerfile` є інструкції `COPY`: вони роблять «знімок» коду й конфігурації всередині образу. Якщо bind mount підключено, він просто перекриває скопійовані файли; якщо ні — контейнер працює зі знімком.
+
+Перевірила, що образи самодостатні: запустила контейнери **без жодного тому** і подивилася, що в них є.
+
+@log s08-copy
+
+Файли проєкту й конфігурація nginx є в образах, а власником коду в образі PHP є користувач `www-data` (про це подбала інструкція `RUN chown` — стаття «Fixing Errors With The Next Lecture» пояснює, що без неї Laravel не зможе писати у свої службові теки).
+
+Наприкінці зупинила всі сервіси:
+
+@log s08-down
+
+@tests
+У цьому розділі курсу тестів немає.

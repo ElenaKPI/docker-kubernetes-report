@@ -1,0 +1,25 @@
+$ docker stop nodeapp
+nodeapp
+
+$ docker container prune -f
+Deleted Containers:
+fbcaf59bb1b21c2899be9cfb0a79a127a7d51169decc675b6a9599943809b715
+fc2587edcceeb73b81352bcaa26bce95de16b20499869174b32fff8976fb8346
+
+Total reclaimed space: 81.92kB
+
+$ docker rmi 9289dc776b11 75b20b134e89
+Deleted: sha256:9289dc776b110027a4d07cc041748e7ac0351f0acf83660ce2b0af445f7f6efb
+Deleted: sha256:75b20b134e892b48d0a1aee8d1ad28a4f54269300aa63964d208cda370313180
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+first-demo:latest    ae0e22af9717        253MB         64.2MB        
+goals:latest         e850bc27d250        253MB         64.2MB        
+hello-world:latest   8c1bdbe92e92       22.6kB         10.3kB        
+node:22-alpine       83d923b3c744        235MB         61.6MB        
+rng-app:latest       ad41e6d032d7         74MB         17.4MB        
+

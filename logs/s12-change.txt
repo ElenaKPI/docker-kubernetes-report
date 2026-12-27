@@ -1,0 +1,20 @@
+# у файлі deployment.yaml змінила replicas: 3 на replicas: 1 і застосувала файл ще раз:
+$ kubectl apply -f deployment.yaml
+deployment.apps/second-app-deployment configured
+
+$ sleep 3; kubectl get deployments
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+second-app-deployment   1/1     1            1           18s
+
+# повернула replicas: 3:
+$ kubectl apply -f deployment.yaml
+deployment.apps/second-app-deployment configured
+
+$ sleep 8; kubectl get pods
+NAME                                    READY   STATUS        RESTARTS   AGE
+second-app-deployment-b846bdb8b-78zjr   1/1     Terminating   0          26s
+second-app-deployment-b846bdb8b-nzfs4   1/1     Terminating   0          26s
+second-app-deployment-b846bdb8b-rq69s   1/1     Running       0          8s
+second-app-deployment-b846bdb8b-vm84c   1/1     Running       0          8s
+second-app-deployment-b846bdb8b-vtm4q   1/1     Running       0          26s
+

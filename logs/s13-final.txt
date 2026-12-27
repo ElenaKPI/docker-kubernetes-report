@@ -1,0 +1,31 @@
+$ kubectl apply -f environment.yaml
+configmap/data-store-env created
+
+$ kubectl get configmap data-store-env -o jsonpath="{.data}"; echo
+{"folder":"story"}
+
+$ kubectl apply -f deployment.yaml
+deployment.apps/story-deployment configured
+
+$ kubectl rollout status deployment/story-deployment | tail -n 1
+deployment "story-deployment" successfully rolled out
+
+$ sleep 3; kubectl get pods
+NAME                                READY   STATUS        RESTARTS      AGE
+story-deployment-5fb58d58c8-5b5pj   1/1     Running       0             4s
+story-deployment-5fb58d58c8-fpx4j   1/1     Running       0             3s
+story-deployment-675cb46678-l4bh6   1/1     Terminating   0             8s
+story-deployment-675cb46678-xj9mm   1/1     Terminating   0             8s
+story-deployment-6d758678c6-6nvxf   1/1     Terminating   0             17s
+story-deployment-6d758678c6-8b9m2   1/1     Terminating   1 (23s ago)   26s
+story-deployment-7b9564bd84-pqwss   1/1     Terminating   1 (46s ago)   57s
+
+$ kubectl exec deployment/story-deployment -- printenv STORY_FOLDER
+story
+
+$ curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"text": "Постійний том не залежить ні від пода, ні від Deployment."}' http://127.0.0.1:49664/story
+{"message":"Текст додано до історії!"}
+
+$ curl -s -m 5 http://127.0.0.1:49664/story
+{"story":"Том hostPath спільний для всіх подів вузла.\nПостійний том не залежить ні від пода, ні від Deployment.\n"}
+

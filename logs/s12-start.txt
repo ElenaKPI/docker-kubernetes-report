@@ -1,0 +1,42 @@
+$ minikube start --driver=docker
+* minikube v1.39.0 на Darwin 26.6.2 (arm64)
+* Используется драйвер docker на основе конфига пользователя
+* Using Docker Desktop driver with root privileges
+* Starting "minikube" primary control-plane node in "minikube" cluster
+* Pulling base image v0.0.51 ...
+* Подготавливается Kubernetes v1.37.0 на containerd 2.3.4 ...
+* Configuring CNI (Container Networking Interface) ...
+* Компоненты Kubernetes проверяются ...
+  - Используется образ gcr.io/k8s-minikube/storage-provisioner:v5
+* Включенные дополнения: storage-provisioner, default-storageclass
+* Готово! kubectl настроен для использования кластера "minikube" и "default" пространства имён по умолчанию
+
+$ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+$ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   60s   v1.37.0
+
+$ kubectl cluster-info
+Kubernetes control plane is running at https://127.0.0.1:32771
+CoreDNS is running at https://127.0.0.1:32771/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+$ kubectl get pods --namespace kube-system
+NAME                               READY   STATUS    RESTARTS   AGE
+coredns-559f6c778d-qfm4c           1/1     Running   0          51s
+etcd-minikube                      1/1     Running   0          58s
+kindnet-m5z4d                      1/1     Running   0          51s
+kube-apiserver-minikube            1/1     Running   0          57s
+kube-controller-manager-minikube   1/1     Running   0          57s
+kube-proxy-mgt27                   1/1     Running   0          51s
+kube-scheduler-minikube            1/1     Running   0          58s
+storage-provisioner                1/1     Running   0          56s
+

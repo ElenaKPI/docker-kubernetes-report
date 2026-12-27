@@ -1,0 +1,29 @@
+$ colima start --cpu 4 --memory 8 --disk 40
+INFO  starting colima
+INFO  runtime: docker
+INFO  creating and starting ...  [vm]
+INFO  Terminal is not available, proceeding without opening an editor
+INFO  Starting the instance `colima` with internal VM driver `vz`
+INFO  Decompressing the image (b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3)
+INFO  decompressing  with external "gzip"
+INFO  Downloaded the image from `~/Library/Caches/colima/caches/b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3`
+INFO  Resize instance colima's disk from 3.5GiB to 20GiB
+INFO  [hostagent] hostagent socket created at ~/.colima/_lima/colima/ha.sock
+INFO  [hostagent] Starting VZ (hint: to watch the boot progress, see `~/.colima/_lima/colima/serial*.log`)
+# … пропущено рядків: 30 …
+INFO  provisioning ...  [docker]
+colima
+Successfully created context "colima"
+colima
+Current context is now "colima"
+INFO  starting ...  [docker]
+INFO  done
+
+$ colima status
+INFO  colima is running using macOS Virtualization.Framework
+INFO  arch: aarch64
+INFO  runtime: docker
+INFO  mountType: virtiofs
+INFO  docker socket: unix://~/.colima/default/docker.sock
+INFO  containerd socket: unix://~/.colima/default/containerd.sock
+

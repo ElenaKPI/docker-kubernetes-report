@@ -1,0 +1,26 @@
+$ docker run -d --rm -p 3000:80 --name feedback-app -v feedback:/app/feedback feedback-node
+2c4c2b85cfb187522d0b2729997969bfc3ca5c78debbedf1458d2d2208733f6e
+
+$ sleep 2; curl -s -o /dev/null -w '%{http_code}\n' -X POST --data-urlencode 'title=docker' --data-urlencode 'text=Контейнери — це зручно!' http://localhost:3000/create
+302
+
+$ docker stop feedback-app
+feedback-app
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     df3abf063fe34be06017757497d1f6df1409e5d10972f1b375cc0fc9aecf15ad
+local     feedback
+
+$ docker run -d --rm -p 3000:80 --name feedback-app -v feedback:/app/feedback feedback-node
+358166dbb65b6e38a3921b125240fc4114373f499690b9c7b8a297b6273e05ab
+
+$ sleep 2; curl -s http://localhost:3000/feedback/docker.txt
+Контейнери — це зручно!
+
+$ docker stop feedback-app
+feedback-app
+

@@ -1,0 +1,21 @@
+# видаляю Deployment повністю — поди зникають:
+$ kubectl delete -f deployment.yaml
+deployment.apps "story-deployment" deleted from default namespace
+
+$ sleep 3; kubectl get pv,pvc
+NAME                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM              STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/host-pv   1Gi        RWO            Retain           Bound    default/host-pvc   standard       <unset>                          8s
+
+NAME                             STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/host-pvc   Bound    host-pv   1Gi        RWO            standard       <unset>                 8s
+
+# створюю його знову — дані на місці:
+$ kubectl apply -f deployment.yaml
+deployment.apps/story-deployment created
+
+$ kubectl rollout status deployment/story-deployment | tail -n 1
+deployment "story-deployment" successfully rolled out
+
+$ sleep 3; curl -s -m 5 http://127.0.0.1:49664/story
+{"story":"Том hostPath спільний для всіх подів вузла.\nПостійний том не залежить ні від пода, ні від Deployment.\n"}
+

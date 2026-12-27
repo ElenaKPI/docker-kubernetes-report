@@ -1,0 +1,17 @@
+$ docker run -d --rm -p 3000:3000 --name nodeapp node-demo:1
+db7fa6ea5877fb4967f3410f9d734068421f8fa0bb8ba4050cd3bd8ac2a0e591
+
+$ printf '1\n1.68\n58\n' | docker run -i --rm --name pythonapp python-demo:1
+(1) Метричні одиниці (м, кг) чи (2) неметричні (фути, дюйми, фунти)?
+Оберіть одиниці: Ваш зріст (м): Ваша вага (кг): Ваш індекс маси тіла: 20.5
+
+$ docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED        STATUS                  PORTS                                         NAMES
+db7fa6ea5877   node-demo:1   "docker-entrypoint.s…"   1 second ago   Up Less than a second   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   nodeapp
+
+$ docker stop nodeapp
+nodeapp
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+

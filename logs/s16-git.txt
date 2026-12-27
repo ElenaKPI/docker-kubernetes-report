@@ -1,0 +1,12 @@
+# репозиторій практичних завдань
+$ git -C ../docker-kubernetes-practice remote -v
+origin	git@github.com:ElenaKPI/docker-kubernetes-practice.git (fetch)
+origin	git@github.com:ElenaKPI/docker-kubernetes-practice.git (push)
+
+$ git -C ../docker-kubernetes-practice log --oneline
+e8e0eed Практичні завдання: фактично виконані варіанти коду, маніфестів і Laravel-проєкт
+5df9b70 Практичні завдання курсу Docker & Kubernetes: код застосунків, Dockerfile, Compose, маніфести
+
+$ git -C ../docker-kubernetes-practice status --short --branch
+## main...origin/main
+

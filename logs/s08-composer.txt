@@ -1,0 +1,53 @@
+$ docker compose run --rm composer create-project --prefer-dist laravel/laravel . 2>&1 | grep -v -E "^#|^ *$| Downloading | Extracting archive|Installing .*: Extracting"
+ Network section-08-laravel_default Creating 
+ Network section-08-laravel_default Created 
+ Image section-08-laravel-composer Building 
+ Image section-08-laravel-composer Built 
+ Container section-08-laravel-composer-run-93c9777da9f4 Creating 
+ Container section-08-laravel-composer-run-93c9777da9f4 Created 
+Creating a "laravel/laravel" project at "./"
+Ignoring the "home" config set in the root package, use the COMPOSER_HOME env var to change it.
+Installing laravel/laravel (v13.11.0)
+Created project in /var/www/html/.
+> @php -r "file_exists('.env') || copy('.env.example', '.env');"
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 109 installs, 0 updates, 0 removals
+  - Locking brick/math (1.0.0)
+  - Locking carbonphp/carbon-doctrine-types (3.2.1)
+  - Locking dflydev/dot-access-data (v3.0.3)
+  - Locking doctrine/inflector (2.1.1)
+# … пропущено рядків: 209 …
+   INFO  No publishable resources for tag [laravel-assets].  
+No security vulnerability advisories found.
+> @php artisan key:generate --ansi
+   INFO  Application key set successfully.  
+> @php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+> @php artisan migrate --graceful --ansi
+   INFO  Preparing database.  
+  Creating migration table ....................................... 4.85ms DONE
+   INFO  Running migrations.  
+  0001_01_01_000000_create_users_table ........................... 8.46ms DONE
+  0001_01_01_000001_create_cache_table ........................... 5.08ms DONE
+  0001_01_01_000002_create_jobs_table ............................ 7.77ms DONE
+
+$ ls src
+AGENTS.md
+README.md
+app
+artisan
+bootstrap
+composer.json
+composer.lock
+config
+database
+package.json
+phpunit.xml
+public
+resources
+routes
+storage
+tests
+vendor
+vite.config.js
+

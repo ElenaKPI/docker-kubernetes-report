@@ -1,0 +1,47 @@
+$ docker compose up -d --build server
+ Image section-08-laravel-server Building 
+ Image section-08-laravel-php Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.39kB done
+#1 DONE 0.0s
+#2 [php internal] load build definition from php.dockerfile
+#2 DONE 0.0s
+#3 [server internal] load build definition from nginx.dockerfile
+#3 DONE 0.0s
+#4 [server internal] load metadata for docker.io/library/nginx:stable-alpine
+#4 ...
+#5 [php internal] load metadata for docker.io/library/php:8.4-fpm
+#5 DONE 0.6s
+#6 [php internal] load .dockerignore
+#6 DONE 0.0s
+#7 [php 1/5] FROM docker.io/library/php:8.4-fpm@sha256:5361cdab417e1b2b01e23634a5e093b12ad3a8c1fbcac4ee9e0e954fad2ba5d7
+#7 DONE 0.0s
+#8 [php internal] load build context
+#8 DONE 0.4s
+#9 [php 2/5] WORKDIR /var/www/html
+#9 CACHED
+#10 [php 3/5] COPY src .
+#10 CACHED
+#11 [php 4/5] RUN docker-php-ext-install pdo pdo_mysql
+#11 CACHED
+#12 [php 5/5] RUN chown -R www-data:www-data /var/www/html
+# … пропущено рядків: 28 …
+#23 [server] resolving provenance for metadata file
+#23 DONE 0.0s
+ Image section-08-laravel-php Built 
+ Image section-08-laravel-server Built 
+ Network section-08-laravel_default Creating 
+ Network section-08-laravel_default Created 
+ Container section-08-laravel-php-1 Creating 
+ Container section-08-laravel-mysql-1 Creating 
+ Container section-08-laravel-php-1 Created 
+ Container section-08-laravel-mysql-1 Created 
+ Container section-08-laravel-server-1 Creating 
+ Container section-08-laravel-server-1 Created 
+ Container section-08-laravel-mysql-1 Starting 
+ Container section-08-laravel-php-1 Starting 
+ Container section-08-laravel-mysql-1 Started 
+ Container section-08-laravel-php-1 Started 
+ Container section-08-laravel-server-1 Starting 
+ Container section-08-laravel-server-1 Started 
+

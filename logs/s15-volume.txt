@@ -1,0 +1,33 @@
+$ curl -s -m 8 http://127.0.0.1:50131/logs
+{"logs":["2026-12-27T05:53:36.886Z - 6b30a7e0e3280152b0f0a98d - olena@example.com"]}
+
+# видаляю под Users API — Deployment одразу створює новий:
+$ kubectl delete pod -l app=users
+pod "users-deployment-5d46b965bd-rk78h" deleted from default namespace
+
+$ kubectl rollout status deployment/users-deployment | tail -n 1
+deployment "users-deployment" successfully rolled out
+
+$ sleep 3; kubectl get pods -l app=users
+NAME                                READY   STATUS    RESTARTS   AGE
+users-deployment-5d46b965bd-b6v2t   1/1     Running   0          34s
+
+$ curl -s -m 8 http://127.0.0.1:50131/logs
+{"logs":["2026-12-27T05:53:36.886Z - 6b30a7e0e3280152b0f0a98d - olena@example.com"]}
+
+# те саме з подом MongoDB — користувач залишається в базі, вхід працює:
+$ kubectl delete pod -l app=mongodb
+pod "mongodb-deployment-5556776b69-9k6zl" deleted from default namespace
+
+$ kubectl rollout status deployment/mongodb-deployment | tail -n 1
+deployment "mongodb-deployment" successfully rolled out
+
+$ sleep 6; curl -s -m 8 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "kubernetes2026"}' http://127.0.0.1:50131/login | cut -c1-60; echo ' …'
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2Y
+ …
+
+$ kubectl get pv
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-ea4d0d5c-60cf-4275-840a-2ab450228a8e   1Gi        RWO            Delete           Bound    default/mongodb-pvc      standard       <unset>                          107s
+pvc-f8fdd6ed-a60a-48f4-830e-e88fe6b058db   1Gi        RWO            Delete           Bound    default/users-logs-pvc   standard       <unset>                          107s
+

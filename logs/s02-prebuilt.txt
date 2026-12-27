@@ -1,0 +1,19 @@
+$ docker pull node:22-alpine
+22-alpine: Pulling from library/node
+Digest: sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+Status: Downloaded newer image for node:22-alpine
+docker.io/library/node:22-alpine
+
+$ docker run node:22-alpine
+
+$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED                  STATUS                              PORTS     NAMES
+a9578c71af4b   node:22-alpine   "docker-entrypoint.s…"   Less than a second ago   Exited (0) Less than a second ago             funny_euler
+74eaaee41b70   hello-world      "/hello"                 About a minute ago       Exited (0) About a minute ago                 elated_lewin
+
+$ echo 'console.log("2 + 2 =", 2 + 2)' | docker run -i node:22-alpine
+2 + 2 = 4
+
+$ docker run --rm node:22-alpine node --version
+v22.24.0
+

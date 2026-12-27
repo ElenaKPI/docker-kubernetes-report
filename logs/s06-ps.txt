@@ -1,0 +1,15 @@
+$ sleep 6; docker compose ps --format "table {{.Name}}\t{{.Service}}\t{{.Status}}\t{{.Ports}}"
+NAME                            SERVICE    STATUS         PORTS
+section-06-compose-backend-1    backend    Up 6 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+section-06-compose-frontend-1   frontend   Up 6 seconds   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+section-06-compose-mongodb-1    mongodb    Up 6 seconds   27017/tcp
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text": "Описати застосунок одним файлом docker-compose.yaml"}' http://localhost/goals
+{"message":"Ціль збережено","goal":{"id":"6b3099a29da0071da72f20b7","text":"Описати застосунок одним файлом docker-compose.yaml"}}
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text": "Запускати все однією командою"}' http://localhost/goals
+{"message":"Ціль збережено","goal":{"id":"6b3099a29da0071da72f20b9","text":"Запускати все однією командою"}}
+
+$ curl -s http://localhost/goals
+{"goals":[{"id":"6b3099a29da0071da72f20b7","text":"Описати застосунок одним файлом docker-compose.yaml"},{"id":"6b3099a29da0071da72f20b9","text":"Запускати все однією командою"}]}
+

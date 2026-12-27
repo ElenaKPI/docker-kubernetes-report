@@ -1,0 +1,28 @@
+$ docker network create favorites-net
+06b34801a34c4696684fc9118224e9cd31cb933ebd8cf70c6e89e92933b8d87f
+
+$ docker network ls
+NETWORK ID     NAME            DRIVER    SCOPE
+2f2990651a2c   bridge          bridge    local
+06b34801a34c   favorites-net   bridge    local
+9d5a9509800c   host            host      local
+8283fd0a2c0e   none            null      local
+
+$ docker run -d --name mongodb --network favorites-net mongo:7
+acd39c28488fc8b61f026c48615b3131cc4909aae5956805f65d322ff175b61d
+
+$ docker run -d --rm --name favorites --network favorites-net -p 3000:3000 -e MONGODB_HOST=mongodb favorites-node
+052e1d1b2fa4f3823bd27bf319ed5fc2b2e0b86787a426861e3a96f957953a2e
+
+$ sleep 4; docker logs favorites
+Підключено до MongoDB: mongodb
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"name": "The Empire Strikes Back", "type": "movie", "url": "https://swapi.dev/api/films/2/"}' http://localhost:3000/favorites
+{"message":"Збережено!","favorite":{"type":"movie","name":"The Empire Strikes Back","url":"https://swapi.dev/api/films/2/","_id":"6b309883b036966d7647de13","__v":0}}
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"name": "Luke Skywalker", "type": "character", "url": "https://swapi.dev/api/people/1/"}' http://localhost:3000/favorites
+{"message":"Збережено!","favorite":{"type":"character","name":"Luke Skywalker","url":"https://swapi.dev/api/people/1/","_id":"6b309883b036966d7647de16","__v":0}}
+
+$ curl -s http://localhost:3000/favorites
+{"favorites":[{"_id":"6b309883b036966d7647de13","type":"movie","name":"The Empire Strikes Back","url":"https://swapi.dev/api/films/2/","__v":0},{"_id":"6b309883b036966d7647de16","type":"character","name":"Luke Skywalker","url":"https://swapi.dev/api/people/1/","__v":0}]}
+

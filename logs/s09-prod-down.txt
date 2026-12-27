@@ -1,0 +1,18 @@
+$ docker compose -f docker-compose.prod.yaml down -v
+ Container goals-prod-frontend-1 Stopping 
+ Container goals-prod-frontend-1 Stopped 
+ Container goals-prod-frontend-1 Removing 
+ Container goals-prod-frontend-1 Removed 
+ Container goals-prod-backend-1 Stopping 
+ Container goals-prod-backend-1 Stopped 
+ Container goals-prod-backend-1 Removing 
+ Container goals-prod-backend-1 Removed 
+ Container goals-prod-mongodb-1 Stopping 
+ Container goals-prod-mongodb-1 Stopped 
+ Container goals-prod-mongodb-1 Removing 
+ Container goals-prod-mongodb-1 Removed 
+ Volume goals-prod_data Removing 
+ Network goals-prod_default Removing 
+ Volume goals-prod_data Removed 
+ Network goals-prod_default Removed 
+

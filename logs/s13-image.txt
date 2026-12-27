@@ -1,0 +1,16 @@
+$ docker tag story-app-stories kub-data-demo:1
+
+$ minikube image load kub-data-demo:1
+
+$ kubectl apply -f service.yaml -f deployment-1-no-volume.yaml
+service/story-service created
+deployment.apps/story-deployment created
+
+$ sleep 8; kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+story-deployment-7b9564bd84-pqwss   1/1     Running   0          8s
+
+$ minikube service story-service --url
+http://127.0.0.1:49664
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+

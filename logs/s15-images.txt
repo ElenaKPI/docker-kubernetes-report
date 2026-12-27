@@ -1,0 +1,12 @@
+$ for i in auth users tasks; do docker build -q -t kub-dep-$i ./$i-api; done
+sha256:7eb431e5a5993c5505fe311a5dc692a668e49897f86745c2de56f713ff4517ff
+sha256:653c0f3fe2deeb15ed134da63a250de3eabd44e0109c2e018252a898e3ca20f8
+sha256:db79b409071bd0bdc6f79907efebb76430e87bb61c50df5ed012dbb30648e2c8
+
+$ for i in auth users tasks; do minikube image load kub-dep-$i:latest; done
+
+$ minikube image ls | grep kub-dep
+docker.io/library/kub-dep-users:latest
+docker.io/library/kub-dep-tasks:latest
+docker.io/library/kub-dep-auth:latest
+

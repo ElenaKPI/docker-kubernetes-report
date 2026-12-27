@@ -1,0 +1,15 @@
+$ docker run -d --rm --name node-dep -p 80:80 node-dep-example:1
+a199aefe30f4c6667f3a0b68843c693bd23f5bf9e5a65fdeaffa94f7eab541e6
+
+$ sleep 2; docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Ports}}"
+NAMES      IMAGE                PORTS
+node-dep   node-dep-example:1   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+
+$ curl -s http://localhost | grep -E '<h1>|<p'
+      <h1>Це працює!</h1>
+      <p>Застосунок запущено з продакшен-образу: увесь код усередині, жодного bind mount.</p>
+      <p class="version">Версія образу: 1</p>
+
+$ docker stop node-dep
+node-dep
+

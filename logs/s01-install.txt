@@ -1,0 +1,6 @@
+$ brew install colima docker docker-compose docker-buildx kubernetes-cli minikube
+# … початок виводу пропущено …
+==> Pouring kubernetes-cli--1.38.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/kubernetes-cli/1.38.0: 261 files, 59.2MB
+==> Pouring minikube--1.39.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/minikube/1.39.0: 11 files, 143.4MB

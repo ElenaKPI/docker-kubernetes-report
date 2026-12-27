@@ -1,0 +1,14 @@
+$ kubectl delete -f deployment.yaml -f service.yaml -f host-pvc.yaml -f host-pv.yaml -f environment.yaml
+deployment.apps "story-deployment" deleted from default namespace
+service "story-service" deleted from default namespace
+persistentvolumeclaim "host-pvc" deleted from default namespace
+persistentvolume "host-pv" deleted
+configmap "data-store-env" deleted from default namespace
+
+$ kubectl get all,pv,pvc,configmap
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   10m
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      10m
+

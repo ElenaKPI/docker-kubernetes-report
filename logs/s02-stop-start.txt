@@ -1,0 +1,27 @@
+$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+c17b930de717   9c6519145d87   "docker-entrypoint.s…"   23 seconds ago   Up 22 seconds   0.0.0.0:3001->80/tcp, [::]:3001->80/tcp   stoic_blackwell
+981ec846cebc   f942dd5f7d8f   "docker-entrypoint.s…"   27 seconds ago   Up 26 seconds   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp   relaxed_lederberg
+
+$ docker stop 981ec846cebc c17b930de717
+981ec846cebc
+c17b930de717
+
+$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                                PORTS     NAMES
+c17b930de717   9c6519145d87     "docker-entrypoint.s…"   33 seconds ago   Exited (137) Less than a second ago             stoic_blackwell
+981ec846cebc   f942dd5f7d8f     "docker-entrypoint.s…"   37 seconds ago   Exited (137) Less than a second ago             relaxed_lederberg
+daee678707db   node:22-alpine   "docker-entrypoint.s…"   44 seconds ago   Exited (0) 44 seconds ago                       nice_wu
+a9578c71af4b   node:22-alpine   "docker-entrypoint.s…"   44 seconds ago   Exited (0) 44 seconds ago                       funny_euler
+74eaaee41b70   hello-world      "/hello"                 2 minutes ago    Exited (0) 2 minutes ago                        elated_lewin
+
+$ docker start 981ec846cebc
+981ec846cebc
+
+$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS                  PORTS                                     NAMES
+981ec846cebc   f942dd5f7d8f   "docker-entrypoint.s…"   37 seconds ago   Up Less than a second   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp   relaxed_lederberg
+

@@ -1,0 +1,28 @@
+$ minikube image load docker-kubernetes-report:1
+
+$ kubectl apply -f k8s/
+deployment.apps/report-deployment created
+service/report-service created
+
+$ kubectl rollout status deployment/report-deployment | tail -n 1
+deployment "report-deployment" successfully rolled out
+
+$ kubectl get pods -l app=report -o wide
+NAME                                 READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+report-deployment-7cf64f65fb-pbpph   1/1     Running   0          0s    10.244.0.53   minikube   <none>           <none>
+report-deployment-7cf64f65fb-sjbck   1/1     Running   0          0s    10.244.0.52   minikube   <none>           <none>
+
+$ kubectl get services
+NAME             TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kubernetes       ClusterIP      10.96.0.1       <none>        443/TCP        19m
+report-service   LoadBalancer   10.108.89.190   <pending>     80:32512/TCP   0s
+
+$ minikube service report-service --url
+http://127.0.0.1:50309
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+
+$ curl -sI http://127.0.0.1:50309 | head -n 3
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+Date: Sun, 27 Dec 2026 05:57:26 GMT
+

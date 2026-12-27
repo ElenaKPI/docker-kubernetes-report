@@ -1,0 +1,9 @@
+$ docker logs 981ec846cebc
+Скласти залік з Docker і Kubernetes
+Навчитися керувати контейнерами
+
+$ docker run -d -p 3001:80 9c6519145d87 > /dev/null && docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+CONTAINER ID   IMAGE          STATUS                  PORTS
+0390d43e065c   9c6519145d87   Up Less than a second   0.0.0.0:3001->80/tcp, [::]:3001->80/tcp
+981ec846cebc   f942dd5f7d8f   Up Less than a second   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+

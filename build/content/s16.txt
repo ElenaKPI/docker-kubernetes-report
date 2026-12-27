@@ -1,0 +1,119 @@
+@section 16 | Roundup & Next Steps | Підсумки курсу та розгортання цього звіту в Docker і Kubernetes
+@intro
+Завершальний розділ: короткий підсумок усього курсу і поради, що вивчати далі. Практичних завдань у ньому немає, тому як підсумкову роботу я розгорнула сам цей звітний вебзастосунок — спочатку в контейнері Docker, потім у кластері Kubernetes.
+
+@h Що вивчено за курс
+
+@table Частина курсу | Розділи | Головне
+Основи Docker || 1–4 || Образи й контейнери, `Dockerfile`, шари та кеш, томи й bind mount, змінні оточення, мережі
+«Справжні» застосунки || 5–8 || Кілька контейнерів разом, Docker Compose, службові контейнери, проєкт на Laravel із шести сервісів
+Розгортання || 9–10 || Продакшен-образи, реєстр, віддалений сервер, керовані сервіси, багатоетапне збирання
+Kubernetes || 11–15 || Архітектура кластера, Deployment і Service, імперативний і декларативний підходи, томи та постійні томи, ConfigMap, мережі кластера, розгортання в хмарі
+
+@h Що радять вивчати далі (лекція «Related Topics You Could Explore»)
+
+- Глибше — обраного хмарного провайдера (AWS, Google Cloud, Azure) та його сервіси для контейнерів.
+- Docker Swarm як альтернативу Kubernetes; інші об'єкти Kubernetes (StatefulSet, Ingress, Secrets, Job).
+- Автоматизацію: CI/CD — збирання, тестування й розгортання образів без ручних кроків.
+- Пакувальник Helm, моніторинг і журнали в кластері, безпеку контейнерів.
+
+@h Головний висновок
+
+Контейнер — це спосіб упакувати застосунок разом із середовищем так, щоб він однаково працював будь-де. Docker створює такі пакунки й керує ними на одній машині, Docker Compose описує кілька контейнерів одним файлом, а Kubernetes керує контейнерами на багатьох машинах: стежить за ними, перезапускає, масштабує й оновлює без зупинки сервісу.
+
+@task Звіт у контейнері Docker: Dockerfile, образ, запуск
+Звіт — це статичний сайт: один файл `index.html`, стилі, скрипт і зображення. Його зручно роздавати вебсервером nginx, як фронтенд у розділах 9 і 14.
+
+@h Як зібрано сам звіт
+
+Сторінку генерує невеликий скрипт на Python: він читає текст розділів, вставляє лістинги коду з репозиторію практичних завдань, записаний вивід термінала (тека `logs`) і знімки екрана (тека `img`).
+
+@rcode build/build.py
+
+@h Dockerfile звіту
+
+@rcode Dockerfile
+@rcode .dockerignore
+
+@h Збирання образу
+
+@log s16-build
+
+@h Запуск контейнера
+
+@log s16-run
+
+@img s16-docker.png | http://localhost:8080 | Цей звіт, запущений у контейнері Docker (nginx).
+
+Те саме можна зробити однією командою через Docker Compose:
+
+@rcode docker-compose.yaml
+
+@task Звіт у кластері Kubernetes: Deployment і Service
+Той самий образ розгорнула в кластері minikube декларативним способом — як у розділі 12.
+
+@h Маніфести
+
+@rcode k8s/deployment.yaml
+@rcode k8s/service.yaml
+
+Дві репліки, перевірка життєздатності та сервіс типу `LoadBalancer`.
+
+@h Розгортання
+
+@log s16-k8s
+
+@img s16-k8s.png | http://127.0.0.1:50309 | Цей звіт, розгорнутий у Kubernetes: його віддають два поди за одним сервісом.
+
+@h Перевірка можливостей Kubernetes на власному застосунку
+
+Масштабувала розгортання до трьох реплік і видалила один под — Kubernetes одразу створив новий, сайт при цьому залишався доступним.
+
+@log s16-k8s-check
+
+@task Публікація: репозиторії GitHub і GitHub Pages
+За вимогами до звіту створено два репозиторії на GitHub і склоновано їх на свій комп'ютер.
+
+@table Репозиторій | Вміст | Посилання
+Практичні завдання || Код застосунків, `Dockerfile`, файли Compose і маніфести Kubernetes — по теці на кожен розділ || [github.com/ElenaKPI/docker-kubernetes-practice](https://github.com/ElenaKPI/docker-kubernetes-practice)
+Звітний HTML-документ || Цей сайт, генератор, журнали термінала, знімки екрана, `Dockerfile` і маніфести для його розгортання || [github.com/ElenaKPI/docker-kubernetes-report](https://github.com/ElenaKPI/docker-kubernetes-report)
+
+@h Клонування та надсилання змін
+
+@log s16-git
+
+@h GitHub Pages
+
+Оскільки звіт — статичний сайт, його безкоштовно публікує GitHub Pages прямо з гілки `main` репозиторію звіту. Адреса: [elenakpi.github.io/docker-kubernetes-report](https://elenakpi.github.io/docker-kubernetes-report/).
+
+@img s16-pages.png | https://elenakpi.github.io/docker-kubernetes-report/ | Звіт, опублікований через GitHub Pages.
+
+@h Де працює звіт
+
+@table Середовище | Адреса | Примітка
+GitHub Pages || [elenakpi.github.io/docker-kubernetes-report](https://elenakpi.github.io/docker-kubernetes-report/) || Доступний усім за посиланням
+Docker (локально) || `http://localhost:8080` || Контейнер `report` з образу `docker-kubernetes-report:1` на моєму комп'ютері
+Kubernetes (локально) || адреса з `minikube service report-service --url` || Deployment `report-deployment` у кластері minikube на моєму комп'ютері
+
+@pending Образ звіту ще не надіслано на Docker Hub (немає облікового запису), тому посилання на образ у реєстрі з'явиться тут пізніше. Локальні розгортання в Docker і Kubernetes доступні лише з мого комп'ютера.
+
+@extra Сертифікат
+Сертифікат про завершення курсу видає Udemy після перегляду всіх лекцій.
+
+@shot certificate.png | Сертифікат про завершення курсу «Docker & Kubernetes: The Practical Guide»
+
+@extra Особистий кабінет
+Знімок особистого кабінету Udemy з курсом і перебігом його проходження.
+
+@shot cabinet.png | Особистий кабінет Udemy: курс «Docker & Kubernetes: The Practical Guide»
+
+@tests
+У завершальному розділі тестів немає. Усього в курсі шість тестів — вони розміщені у вкладках відповідних розділів:
+
+@table Тест | Назва | Розділ
+№ 1 || Images & Containers || Розділ 2
+№ 2 || Managing Images & Containers || Розділ 2
+№ 3 || Volumes & Bind Mounts || Розділ 3
+№ 4 || Docker Container Communication & Networks || Розділ 4
+№ 5 || Docker Compose || Розділ 6
+№ 6 || Kubernetes Core Concepts || Розділ 11

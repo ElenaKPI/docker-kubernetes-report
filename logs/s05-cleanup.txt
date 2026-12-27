@@ -1,0 +1,19 @@
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Networks}}\t{{.Ports}}"
+NAMES            IMAGE         NETWORKS    PORTS
+goals-frontend   goals-react   bridge      0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+goals-backend    goals-node    goals-net   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+mongodb          mongo:7       goals-net   27017/tcp
+
+$ docker stop goals-frontend goals-backend mongodb
+goals-frontend
+goals-backend
+mongodb
+
+$ docker network rm goals-net
+goals-net
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     data
+local     logs
+

@@ -1,0 +1,47 @@
+$ docker compose down
+ Container section-06-compose-frontend-1 Stopping 
+ Container section-06-compose-frontend-1 Stopped 
+ Container section-06-compose-frontend-1 Removing 
+ Container section-06-compose-frontend-1 Removed 
+ Container section-06-compose-backend-1 Stopping 
+ Container section-06-compose-backend-1 Stopped 
+ Container section-06-compose-backend-1 Removing 
+ Container section-06-compose-backend-1 Removed 
+ Container section-06-compose-mongodb-1 Stopping 
+ Container section-06-compose-mongodb-1 Stopped 
+ Container section-06-compose-mongodb-1 Removing 
+ Container section-06-compose-mongodb-1 Removed 
+ Network section-06-compose_default Removing 
+ Network section-06-compose_default Removed 
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     96dee43a06f2d0a7d631cbceb0750e1e86e104a95cd013985c067d1ae06a9c1f
+local     d6aecfb8897ed55ad18be7c06f7032481033d7fe8c5a5d11e74e0a63b94b6534
+local     data
+local     logs
+local     section-06-compose_data
+local     section-06-compose_logs
+
+$ docker compose up -d
+ Network section-06-compose_default Creating 
+ Network section-06-compose_default Created 
+ Container section-06-compose-mongodb-1 Creating 
+ Container section-06-compose-mongodb-1 Created 
+ Container section-06-compose-backend-1 Creating 
+ Container section-06-compose-backend-1 Created 
+ Container section-06-compose-frontend-1 Creating 
+ Container section-06-compose-frontend-1 Created 
+ Container section-06-compose-mongodb-1 Starting 
+ Container section-06-compose-mongodb-1 Started 
+ Container section-06-compose-backend-1 Starting 
+ Container section-06-compose-backend-1 Started 
+ Container section-06-compose-frontend-1 Starting 
+ Container section-06-compose-frontend-1 Started 
+
+$ sleep 7; curl -s http://localhost/goals
+{"goals":[{"id":"6b3099a29da0071da72f20b7","text":"Описати застосунок одним файлом docker-compose.yaml"},{"id":"6b3099a29da0071da72f20b9","text":"Запускати все однією командою"}]}
+

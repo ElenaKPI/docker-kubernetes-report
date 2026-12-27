@@ -1,0 +1,16 @@
+$ docker build -q -t kub-demo-users ./users-api
+sha256:58ea0f5a209be57af7ff97ef8562681efd3ea53d8726ea45caa1d426dac89884
+
+$ docker build -q -t kub-demo-auth ./auth-api
+sha256:2071d9c609bcbe5106999977c54b621c7d1e36a82ab368252815f87832f90706
+
+$ docker build -q -t kub-demo-tasks ./tasks-api
+sha256:c93f64548f1349ab40ecb22ef2e492a8a4532683f478df55a0b28231470ab1eb
+
+$ for i in users auth tasks; do minikube image load kub-demo-$i:latest; done
+
+$ minikube image ls | grep kub-demo
+docker.io/library/kub-demo-users:latest
+docker.io/library/kub-demo-tasks:latest
+docker.io/library/kub-demo-auth:latest
+

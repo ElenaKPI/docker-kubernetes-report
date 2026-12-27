@@ -1,0 +1,9 @@
+$ docker run -d -p 3000:80 --name feedback-app feedback-node
+ce954a539bb07f26811bb2b8adca21457baa3a9dcda84e2ea99daa48b79ddfde
+
+$ sleep 2; curl -s -o /dev/null -w '%{http_code}\n' -X POST --data-urlencode 'title=docker' --data-urlencode 'text=Контейнери — це зручно!' http://localhost:3000/create
+302
+
+$ curl -s http://localhost:3000/feedback/docker.txt
+Контейнери — це зручно!
+

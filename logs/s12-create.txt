@@ -1,0 +1,11 @@
+$ kubectl create deployment first-app --image=kub-first-app:1
+deployment.apps/first-app created
+
+$ sleep 8; kubectl get deployments
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+first-app   1/1     1            1           8s
+
+$ kubectl get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+first-app-6cc5db9495-zbzdm   1/1     Running   0          8s
+

@@ -1,0 +1,24 @@
+$ docker build .
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 DONE 0.0s
+#5 [1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#5 DONE 0.0s
+#6 [2/5] WORKDIR /app
+#6 CACHED
+#7 [3/5] COPY package.json /app
+#7 CACHED
+#8 [4/5] RUN npm install
+#8 CACHED
+#9 [5/5] COPY . /app
+#9 DONE 0.0s
+#10 exporting to image
+#10 naming to moby-dangling@sha256:9c6519145d87fe7c951f5b2303b4d01f08e2320b49642b6f6fa8427e37a47f0f done
+#10 DONE 0.0s
+

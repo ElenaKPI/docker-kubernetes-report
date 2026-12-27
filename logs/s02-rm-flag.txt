@@ -1,0 +1,6 @@
+$ docker stop goal-app
+goal-app
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+

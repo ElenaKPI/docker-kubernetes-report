@@ -1,0 +1,20 @@
+$ kubectl apply -f deployment-3-hostpath.yaml
+deployment.apps/story-deployment configured
+
+$ kubectl rollout status deployment/story-deployment | tail -n 1
+deployment "story-deployment" successfully rolled out
+
+$ sleep 3; curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"text": "Том hostPath спільний для всіх подів вузла."}' http://127.0.0.1:49664/story
+{"message":"Текст додано до історії!"}
+
+$ for i in 1 2 3 4 5 6; do curl -s -m 5 http://127.0.0.1:49664/story; echo; done
+{"story":"Том hostPath спільний для всіх подів вузла.\n"}
+{"story":"Том hostPath спільний для всіх подів вузла.\n"}
+{"story":"Том hostPath спільний для всіх подів вузла.\n"}
+{"story":"Том hostPath спільний для всіх подів вузла.\n"}
+{"story":"Том hostPath спільний для всіх подів вузла.\n"}
+{"story":"Том hostPath спільний для всіх подів вузла.\n"}
+
+$ minikube ssh -- cat /data/text.txt
+Том hostPath спільний для всіх подів вузла.
+

@@ -1,0 +1,13 @@
+$ docker run -d --rm --name first-demo -p 3000:3000 first-demo
+a101540e33bdcd9c48ecc74dbfe1cb12828cb2a5856f8ad9e919dd886d30ed12
+
+$ docker ps
+CONTAINER ID   IMAGE        COMMAND                  CREATED                  STATUS                  PORTS                                         NAMES
+a101540e33bd   first-demo   "docker-entrypoint.s…"   Less than a second ago   Up Less than a second   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   first-demo
+
+$ sleep 2; curl -s http://localhost:3000
+
+    <h2>Привіт із Docker-контейнера!</h2>
+    <p>Версія Node.js усередині контейнера: v22.24.0</p>
+  
+

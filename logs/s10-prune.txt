@@ -1,0 +1,21 @@
+$ docker system prune -af 2>&1 | tail -n 3
+u09wjsjjnckdbeqsaretw0kl0
+
+Total reclaimed space: 3.741GB
+
+$ docker volume prune -af | tail -n 2
+
+Total reclaimed space: 411MB
+
+$ docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          2         1         1.831GB   430B (0%)
+Containers      1         1         3.969MB   0B (0%)
+Local Volumes   1         1         2.977GB   0B (0%)
+Build Cache     0         0         0B        0B
+
+$ docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}"
+REPOSITORY       TAG       SIZE
+kicbase/stable   v0.0.51   1.83GB
+kicbase/stable   <none>    1.83GB
+

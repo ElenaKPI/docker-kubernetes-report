@@ -1,0 +1,13 @@
+$ minikube service users-service --url
+http://127.0.0.1:50131
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+
+$ curl -s -m 8 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "kubernetes2026"}' http://127.0.0.1:50131/signup
+{"message":"Користувача створено.","user":{"id":"6b30a7e0e3280152b0f0a98d","email":"olena@example.com"}}
+
+$ curl -s -m 8 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "kubernetes2026"}' http://127.0.0.1:50131/login
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ…","userId":"6b30a7e0e3280152b0f0a98d"}
+
+$ curl -s -m 8 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "wrong-password"}' http://127.0.0.1:50131/login
+{"message":"Пароль неправильний."}
+

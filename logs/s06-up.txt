@@ -1,0 +1,47 @@
+$ docker compose up -d --build
+ Image section-06-compose-frontend Building 
+ Image section-06-compose-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.44kB done
+#1 DONE 0.0s
+#2 [backend internal] load build definition from Dockerfile
+#2 WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "MONGODB_PASSWORD") (line 15)
+#2 DONE 0.0s
+#3 [frontend internal] load build definition from Dockerfile
+#3 DONE 0.0s
+#4 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.0s
+#5 [backend internal] load .dockerignore
+#5 DONE 0.0s
+#6 [frontend internal] load .dockerignore
+#6 DONE 0.0s
+#7 [backend internal] load build context
+#7 DONE 0.0s
+#8 [frontend internal] load build context
+#8 DONE 0.0s
+#9 [frontend 1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#9 DONE 0.0s
+#10 [frontend 3/5] COPY package.json .
+#10 CACHED
+#11 [frontend 4/5] RUN npm install
+#11 CACHED
+# … пропущено рядків: 22 …
+ Volume section-06-compose_logs Creating 
+ Network section-06-compose_default Creating 
+ Volume section-06-compose_data Creating 
+ Volume section-06-compose_logs Created 
+ Volume section-06-compose_data Created 
+ Network section-06-compose_default Created 
+ Container section-06-compose-mongodb-1 Creating 
+ Container section-06-compose-mongodb-1 Created 
+ Container section-06-compose-backend-1 Creating 
+ Container section-06-compose-backend-1 Created 
+ Container section-06-compose-frontend-1 Creating 
+ Container section-06-compose-frontend-1 Created 
+ Container section-06-compose-mongodb-1 Starting 
+ Container section-06-compose-mongodb-1 Started 
+ Container section-06-compose-backend-1 Starting 
+ Container section-06-compose-backend-1 Started 
+ Container section-06-compose-frontend-1 Starting 
+ Container section-06-compose-frontend-1 Started 
+

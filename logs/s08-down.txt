@@ -1,0 +1,20 @@
+$ docker compose down
+ Container section-08-laravel-server-1 Stopping 
+ Container section-08-laravel-server-1 Stopped 
+ Container section-08-laravel-server-1 Removing 
+ Container section-08-laravel-server-1 Removed 
+ Container section-08-laravel-mysql-1 Stopping 
+ Container section-08-laravel-php-1 Stopping 
+ Container section-08-laravel-php-1 Stopped 
+ Container section-08-laravel-php-1 Removing 
+ Container section-08-laravel-php-1 Removed 
+ Container section-08-laravel-mysql-1 Stopped 
+ Container section-08-laravel-mysql-1 Removing 
+ Container section-08-laravel-mysql-1 Removed 
+ Network section-08-laravel_default Removing 
+ Network section-08-laravel_default Removed 
+
+$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS     NAMES
+01cc879f0645   node:22-alpine   "docker-entrypoint.s…"   5 minutes ago   Up 5 minutes             nice_morse
+

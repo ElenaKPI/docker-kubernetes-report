@@ -1,0 +1,21 @@
+# контейнер PHP без bind mount — код уже всередині образу:
+$ docker run --rm section-08-laravel-php ls -l /var/www/html | head -n 12
+total 384
+-rw-r--r-- 1 www-data www-data   1446 Sep 30 13:56 AGENTS.md
+-rw-r--r-- 1 www-data www-data   3700 Sep 30 13:56 README.md
+drwxr-xr-x 1 www-data www-data   4096 Sep 30 13:56 app
+-rwxr-xr-x 1 www-data www-data    425 Sep 30 13:56 artisan
+drwxr-xr-x 1 www-data www-data   4096 Sep 30 13:56 bootstrap
+-rw-r--r-- 1 www-data www-data   2678 Sep 30 13:56 composer.json
+-rw-r--r-- 1 www-data www-data 318838 Dec 27 04:59 composer.lock
+drwxr-xr-x 1 www-data www-data   4096 Sep 30 13:56 config
+drwxr-xr-x 1 www-data www-data   4096 Dec 27 05:02 database
+-rw-r--r-- 1 www-data www-data    461 Sep 30 13:56 package.json
+
+# контейнер nginx без bind mount — конфігурація всередині образу:
+$ docker run --rm section-08-laravel-server sh -c "ls /etc/nginx/conf.d && ls /var/www/html/public"
+default.conf
+favicon.ico
+index.php
+robots.txt
+

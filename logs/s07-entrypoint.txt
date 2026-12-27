@@ -1,0 +1,49 @@
+$ docker build -t mynpm .
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [1/2] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#4 DONE 0.0s
+#5 [2/2] WORKDIR /app
+#5 CACHED
+#6 exporting to image
+#6 naming to docker.io/library/mynpm:latest done
+#6 DONE 0.0s
+
+# тепер після імені образу пишу лише те, що йде після «npm»:
+$ docker run --rm -v "$(pwd)/project:/app" mynpm install express --save 2>&1 | grep -v "^npm notice"
+
+added 65 packages, and audited 66 packages in 8s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ ls -A project
+.gitkeep
+node_modules
+package-lock.json
+package.json
+
+$ cat project/package.json
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
+

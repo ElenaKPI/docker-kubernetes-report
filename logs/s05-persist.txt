@@ -1,0 +1,22 @@
+$ docker stop mongodb goals-backend
+mongodb
+goals-backend
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     5d5beb46861bbaa09a1892d15cac7dba831384a7709a69fc03f076cb2de34de0
+local     93e694c00cc961c8dff50aa10b87da761688c55356735608ea3d0a1754aad790
+local     6771e16e52bcae23f209def4ab64de4493de2191d9770d7fc24da9159e9c027d
+local     994511fac4da75660951e211315417ae8fc141eabe82ad0b0dbdbbbbbfeccc70
+local     data
+local     logs
+
+$ docker run --name mongodb -d --rm --network goals-net -v data:/data/db -e MONGO_INITDB_ROOT_USERNAME=olena -e MONGO_INITDB_ROOT_PASSWORD=secret mongo:7
+add24f6c47a58ca756392f89ebe0facb9c3a686cf3a3fd32674f30920eacdfa8
+
+$ docker run --name goals-backend -d --rm --network goals-net -p 80:80 -e MONGODB_USERNAME=olena -e MONGODB_PASSWORD=secret -v logs:/app/logs goals-node
+adb036d0bd445a8f889297e1a3c9d4e86e82a9ff5f0673a4c787eeb83396f957
+
+$ sleep 6; curl -s http://localhost/goals
+{"goals":[{"id":"6b3098dc176724ef902d9a23","text":"Розібратися з Docker Compose"},{"id":"6b309900176724ef902d9a26","text":"Запустити три контейнери разом"}]}
+

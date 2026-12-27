@@ -1,0 +1,15 @@
+$ colima ssh -- sh -c 'printf "nameserver 8.8.8.8\nnameserver 1.1.1.1\n" | sudo tee /etc/resolv.conf' 2>&1 | grep -v level=
+nameserver 8.8.8.8
+nameserver 1.1.1.1
+
+$ docker network create test-net
+f89a9b13249859e3b8fb25dd8f429eb340fc6c2c55d304d8626a7aad70e54b57
+
+$ docker run --rm --network test-net node:22-alpine nslookup registry.npmjs.org 2>&1 | tail -n 3
+Name:	registry.npmjs.org
+Address: 104.16.11.34
+
+
+$ docker network rm test-net
+test-net
+

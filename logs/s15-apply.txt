@@ -1,0 +1,38 @@
+$ kubectl apply -f mongodb.yaml
+persistentvolumeclaim/mongodb-pvc created
+service/mongodb-service created
+deployment.apps/mongodb-deployment created
+
+$ kubectl apply -f auth.yaml
+service/auth-service created
+deployment.apps/auth-deployment created
+
+$ kubectl apply -f users-pv.yaml -f users.yaml
+persistentvolumeclaim/users-logs-pvc created
+service/users-service created
+deployment.apps/users-deployment created
+
+$ kubectl rollout status deployment/mongodb-deployment --timeout=240s | tail -n 1
+deployment "mongodb-deployment" successfully rolled out
+
+$ kubectl rollout status deployment/users-deployment --timeout=120s | tail -n 1
+deployment "users-deployment" successfully rolled out
+
+$ kubectl get pods
+NAME                                  READY   STATUS    RESTARTS      AGE
+auth-deployment-5cb6fcf659-6tshl      1/1     Running   0             47s
+mongodb-deployment-5556776b69-9k6zl   1/1     Running   0             47s
+users-deployment-5d46b965bd-rk78h     1/1     Running   2 (25s ago)   47s
+
+$ kubectl get services
+NAME              TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+auth-service      ClusterIP      10.104.150.131   <none>        3000/TCP       47s
+kubernetes        ClusterIP      10.96.0.1        <none>        443/TCP        15m
+mongodb-service   ClusterIP      10.108.192.186   <none>        27017/TCP      47s
+users-service     LoadBalancer   10.99.61.6       <pending>     80:30157/TCP   47s
+
+$ kubectl get pvc
+NAME             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mongodb-pvc      Bound    pvc-ea4d0d5c-60cf-4275-840a-2ab450228a8e   1Gi        RWO            standard       <unset>                 47s
+users-logs-pvc   Bound    pvc-f8fdd6ed-a60a-48f4-830e-e88fe6b058db   1Gi        RWO            standard       <unset>                 47s
+

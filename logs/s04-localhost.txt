@@ -1,0 +1,14 @@
+# адреса бази за замовчуванням — localhost
+$ docker run -d --name favorites -p 3000:3000 favorites-node
+cc344ea038a234d551bcb052ad1e6cf58ed494ad9896b678d152044121aac35c
+
+$ sleep 7; docker ps -a --format "table {{.Names}}\t{{.Status}}"
+NAMES       STATUS
+favorites   Exited (1) 1 second ago
+
+$ docker logs favorites
+Не вдалося підключитися до MongoDB (localhost): connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+
+$ docker rm favorites
+favorites
+

@@ -1,0 +1,47 @@
+$ docker compose up -d --build
+ Image story-app-stories Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 754B done
+#1 DONE 0.0s
+#2 [internal] load build definition from Dockerfile
+#2 DONE 0.0s
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.0s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#6 DONE 0.0s
+#7 [2/5] WORKDIR /app
+#7 CACHED
+#8 [3/5] COPY package.json .
+#8 DONE 0.0s
+# … пропущено рядків: 18 …
+#11 DONE 0.3s
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image story-app-stories Built 
+ Volume story-app_stories Creating 
+ Network story-app_default Creating 
+ Volume story-app_stories Created 
+ Network story-app_default Created 
+ Container story-app-stories-1 Creating 
+ Container story-app-stories-1 Created 
+ Container story-app-stories-1 Starting 
+ Container story-app-stories-1 Started 
+
+$ sleep 2; curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"text": "Жила-була студентка, яка вивчала Docker."}' http://localhost:3000/story
+{"message":"Текст додано до історії!"}
+
+$ curl -s http://localhost:3000/story
+{"story":"Жила-була студентка, яка вивчала Docker.\n"}
+
+$ docker compose down
+ Container story-app-stories-1 Stopping 
+ Container story-app-stories-1 Stopped 
+ Container story-app-stories-1 Removing 
+ Container story-app-stories-1 Removed 
+ Network story-app_default Removing 
+ Network story-app_default Removed 
+

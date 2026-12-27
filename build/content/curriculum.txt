@@ -1,0 +1,301 @@
+## 1 | Getting Started
+L|1|Welcome to the Course|3
+L|2|What Is Docker?|5
+L|3|Why Docker & Containers?|6
+A|4|Join Our Learning Community|0
+L|5|Virtual Machines vs Docker Containers|9
+L|6|Docker Setup - Overview|5
+L|7|Docker Setup - macOS|4
+L|8|Docker Setup - Windows|10
+L|9|Docker Setup - Docker Toolbox for Older Systems|7
+A|10|Docker Playground|0
+L|11|An Overview of the Docker Tools|3
+L|12|Installing & Configuring an IDE|2
+L|13|Getting Our Hands Dirty!|9
+L|14|Course Outline|4
+L|15|How To Get The Most Out Of This Course|3
+A|16|Course Resources|0
+
+## 2 | Docker Images & Containers: The Core Building Blocks
+L|17|Module Introduction|1
+L|18|Images & Containers: What and Why?|2
+L|19|Using & Running External (Pre-Built) Images|8
+L|20|Our Goal: A NodeJS App|7
+L|21|Building our own Image with a Dockerfile|11
+L|22|Running a Container based on our own Image|8
+A|23|EXPOSE & A Little Utility Functionality|1
+L|24|Images are Read-Only!|6
+L|25|Understanding Image Layers|8
+L|26|A First Summary|3
+Q|1|Images & Containers
+L|27|Managing Images & Containers|2
+L|28|Stopping & Restarting Containers|5
+L|29|Understanding Attached & Detached Containers|8
+A|30|Attaching to an already-running Container|0
+L|31|Entering Interactive Mode|11
+L|32|Deleting Images & Containers|6
+L|33|Removing Stopped Containers Automatically|3
+L|34|A Look Behind the Scenes: Inspecting Images|4
+L|35|Copying Files Into & From A Container|5
+L|36|Naming & Tagging Containers and Images|9
+P|1|Time to Practice: Images & Containers
+L|37|Sharing Images - Overview|7
+L|38|Pushing Images to DockerHub|11
+L|39|Pulling & Using Shared Images|5
+Q|2|Managing Images & Containers
+L|40|Module Summary|5
+A|41|Module Resources|0
+
+## 3 | Managing Data & Working with Volumes
+L|42|Module Introduction|1
+L|43|Understanding Data Categories / Different Kinds of Data|7
+L|44|Analyzing a Real App|3
+L|45|Building & Understanding the Demo App|9
+L|46|Understanding the Problem|5
+L|47|Introducing Volumes|3
+L|48|A First, Unsuccessful Try|8
+L|49|Named Volumes To The Rescue!|9
+A|50|Removing Anonymous Volumes|1
+L|51|Getting Started With Bind Mounts (Code Sharing)|11
+A|52|Bind Mounts - Shortcuts|0
+L|53|Combining & Merging Different Volumes|8
+L|54|A NodeJS-specific Adjustment: Using Nodemon in a Container|7
+L|55|Volumes & Bind Mounts: Summary|6
+Q|3|Volumes & Bind Mounts
+L|56|A Look at Read-Only Volumes|6
+L|57|Managing Docker Volumes|8
+L|58|Using "COPY" vs Bind Mounts|3
+L|59|Don't COPY Everything: Using "dockerignore" Files|3
+A|60|Adding more to the .dockerignore File|0
+L|61|Working with Environment Variables & ".env" Files|9
+A|62|Environment Variables & Security|1
+L|63|Using Build Arguments (ARG)|5
+L|64|Module Summary|5
+A|65|Module Resources|0
+
+## 4 | Networking: (Cross-)Container Communication
+L|66|Module Introduction|1
+L|67|Case 1: Container to WWW Communication|4
+L|68|Case 2: Container to Local Host Machine Communication|2
+L|69|Case 3: Container to Container Communication|3
+L|70|Analyzing the Demo App|8
+L|71|Creating a Container & Communicating to the Web (WWW)|7
+L|72|Making Container to Host Communication Work|5
+L|73|Container to Container Communication: A Basic Solution|7
+L|74|Introducing Docker Networks: Elegant Container to Container Communication|10
+L|75|How Docker Resolves IP Addresses|2
+Q|4|Docker Container Communication & Networks
+A|76|Docker Network Drivers|1
+L|77|Module Summary|1
+A|78|Module Resources|0
+
+## 5 | Building Multi-Container Applications with Docker
+L|79|Module Introduction|2
+L|80|Our Target App & Setup|11
+L|81|Dockerizing the MongoDB Service|4
+L|82|Dockerizing the Node App|8
+L|83|Moving the React SPA into a Container|8
+L|84|Adding Docker Networks for Efficient Cross-Container Communication|12
+A|85|Fixing MongoDB Authentication Errors (relevant for next lecture)|0
+L|86|Adding Data Persistence to MongoDB with Volumes|8
+L|87|Volumes, Bind Mounts & Polishing for the NodeJS Container|15
+L|88|Live Source Code Updates for the React Container (with Bind Mounts)|7
+L|89|Module Summary|5
+A|90|Module Resources|0
+
+## 6 | Docker Compose: Elegant Multi-Container Orchestration
+L|91|Module Introduction|3
+L|92|Docker-Compose: What & Why?|5
+L|93|Creating a Compose File|6
+L|94|Diving into the Compose File Configuration|11
+A|95|Installing Docker Compose on Linux|0
+L|96|Docker Compose Up & Down|4
+L|97|Working with Multiple Containers|15
+L|98|Adding Another Container|6
+L|99|Building Images & Understanding Container Names|5
+Q|5|Docker Compose
+L|100|Module Summary|2
+A|101|Module Resources|0
+
+## 7 | Working with "Utility Containers" & Executing Commands In Containers
+L|102|Module Introduction & What are "Utility Containers"?|3
+L|103|Utility Containers: Why would you use them?|3
+L|104|Different Ways of Running Commands in Containers|6
+L|105|Building a First Utility Container|5
+L|106|Utilizing ENTRYPOINT|5
+L|107|Using Docker Compose|6
+A|108|Utility Containers, Permissions & Linux|0
+L|109|Module Summary|2
+A|110|Module Resources|0
+
+## 8 | A More Complex Setup: A Laravel & PHP Dockerized Project
+L|111|Module Introduction|2
+L|112|The Target Setup|7
+L|113|Adding a Nginx (Web Server) Container|8
+L|114|Adding a PHP Container|11
+L|115|Adding a MySQL Container|3
+L|116|Adding a Composer Utility Container|4
+L|117|Creating a Laravel App via the Composer Utility Container|4
+A|118|Fixing Errors With The Next Lecture|1
+L|119|Launching Only Some Docker Compose Services|12
+L|120|Adding More Utility Containers|6
+L|121|Docker Compose with and without Dockerfiles|4
+L|122|Bind Mounts and COPY: When To Use What|14
+A|123|Module Resources|0
+
+## 9 | Deploying Docker Containers
+L|124|Module Introduction|4
+L|125|From Development To Production|7
+L|126|Deployment Process & Providers|6
+L|127|Getting Started With An Example|4
+L|128|Bind Mounts In Production|5
+L|129|Introducing AWS & EC2|3
+L|130|Connecting to an EC2 Instance|8
+A|131|Important: Installing Docker on a Virtual Machine|0
+L|132|Installing Docker on a Virtual Machine|2
+A|133|Installing Docker on Linux in General|0
+L|134|Pushing our local Image to the Cloud|6
+L|135|Running & Publishing the App (on EC2)|10
+L|136|Managing & Updating the Container / Image|6
+L|137|Disadvantages of our Current Approach|5
+L|138|From Manual Deployment to Managed Services|6
+A|139|Important: AWS, Pricing and ECS|0
+L|140|Deploying with AWS ECS: A Managed Docker Container Service|14
+L|141|More on AWS|4
+L|142|Updating Managed Containers|3
+L|143|Preparing a Multi-Container App|11
+L|144|Configuring the NodeJS Backend Container|11
+L|145|Deploying a Second Container & A Load Balancer|9
+L|146|Using a Load Balancer for a Stable Domain|5
+L|147|Using EFS Volumes with ECS|18
+L|148|Our Current Architecture|2
+L|149|Databases & Containers: An Important Consideration|5
+L|150|Moving to MongoDB Atlas|14
+L|151|Using MongoDB Atlas in Production|8
+L|152|Our Updated & Target Architecture|2
+L|153|Understanding a Common Problem|6
+L|154|Creating a "build-only" Container|5
+L|155|Introducing Multi-Stage Builds|8
+L|156|Building a Multi-Stage Image|6
+L|157|Deploying a Standalone Frontend App|16
+L|158|Development vs Production: Differences|4
+L|159|Understanding Multi-Stage Build Targets|3
+L|160|Beyond AWS|2
+L|161|Module Summary|7
+A|162|Module Resources|0
+
+## 10 | Docker & Containers - A Summary
+L|163|Module Introduction|1
+L|164|Images & Containers|4
+L|165|Key Commands|2
+L|166|Data, Volumes & Networking|3
+L|167|Docker Compose|1
+L|168|Local vs Remote|3
+L|169|Deployment|4
+A|170|Module Resources|0
+
+## 11 | Getting Started with Kubernetes
+L|171|Module Introduction|2
+L|172|More Problems with Manual Deployment|8
+L|173|Why Kubernetes?|5
+L|174|What Is Kubernetes Exactly?|7
+L|175|Kubernetes: Architecture & Core Concepts|8
+L|176|Kubernetes will NOT manage your Infrastructure!|4
+L|177|A Closer Look at the Worker Nodes|4
+L|178|A Closer Look at the Master Node|3
+L|179|Important Terms & Concepts|3
+Q|6|Kubernetes Core Concepts
+A|180|Module Resources|0
+
+## 12 | Kubernetes in Action - Diving into the Core Concepts
+L|181|Module Introduction|1
+L|182|Kubernetes does NOT manage your Infrastructure|9
+L|183|Kubernetes: Required Setup & Installation Steps|6
+L|184|macOS Setup|7
+L|185|Windows Setup|12
+L|186|Understanding Kubernetes Objects (Resources)|9
+L|187|The "Deployment" Object (Resource)|4
+L|188|A First Deployment - Using the Imperative Approach|13
+L|189|kubectl: Behind The Scenes|2
+L|190|The "Service" Object (Resource)|3
+L|191|Exposing a Deployment with a Service|6
+L|192|Restarting Containers|3
+L|193|Scaling in Action|3
+L|194|Updating Deployments|6
+L|195|Deployment Rollbacks & History|6
+L|196|The Imperative vs The Declarative Approach|4
+L|197|Creating a Deployment Configuration File (Declarative Approach)|6
+L|198|Adding Pod and Container Specs|9
+L|199|Working with Labels & Selectors|5
+L|200|Creating a Service Declaratively|9
+L|201|Updating & Deleting Resources|4
+L|202|Multiple vs Single Config Files|4
+L|203|More on Labels & Selectors|8
+L|204|Liveness Probes|4
+L|205|A Closer Look at the Configuration Options|5
+L|206|Summary|4
+A|207|Module Resources|0
+
+## 13 | Managing Data & Volumes with Kubernetes
+L|208|Module Introduction|2
+L|209|Starting Project & What We Know Already|5
+L|210|Kubernetes & Volumes - More Than Docker Volumes|4
+L|211|Kubernetes Volumes: Theory & Docker Comparison|6
+L|212|Creating a New Deployment & Service|10
+L|213|Getting Started with Kubernetes Volumes|4
+L|214|A First Volume: The "emptyDir" Type|10
+L|215|A Second Volume: The "hostPath" Type|8
+L|216|Understanding the "CSI" Volume Type|4
+L|217|From Volumes to Persistent Volumes|9
+L|218|Defining a Persistent Volume|9
+L|219|Creating a Persistent Volume Claim|8
+L|220|Using a Claim in a Pod|7
+L|221|Volumes vs Persistent Volumes|7
+L|222|Using Environment Variables|5
+L|223|Environment Variables & ConfigMaps|6
+L|224|Module Summary|3
+A|225|Module Resources|0
+
+## 14 | Kubernetes Networking
+L|226|Module Introduction|1
+L|227|Starting Project & Our Goal|6
+L|228|Creating a First Deployment|7
+L|229|Another Look at Services|10
+L|230|Multiple Containers in One Pod|9
+L|231|Pod-internal Communication|4
+L|232|Creating Multiple Deployments|6
+L|233|Pod-to-Pod Communication with IP Addresses & Environment Variables|7
+L|234|Using DNS for Pod-to-Pod Communication|5
+L|235|Which Approach Is Best? And a Challenge!|3
+A|236|Important Hint: Create a tasks.txt File|0
+L|237|Challenge Solution|10
+L|238|Adding a Containerized Frontend|14
+L|239|Deploying the Frontend with Kubernetes|8
+L|240|Using a Reverse Proxy for the Frontend|14
+L|241|Module Summary|2
+A|242|Module Resources|0
+
+## 15 | Kubernetes - Deployment (AWS EKS)
+L|243|Module Introduction|2
+L|244|Deployment Options & Steps|6
+L|245|AWS EKS vs AWS ECS|3
+L|246|Preparing the Starting Project|8
+A|247|A Note on AWS EKS Pricing|0
+L|248|Diving Into AWS|3
+L|249|Creating & Configuring the Kubernetes Cluster with EKS|16
+L|250|Adding Worker Nodes|9
+L|251|Applying Our Kubernetes Config|8
+L|252|Getting Started with Volumes|5
+L|253|Adding EFS as a Volume (with the CSI Volume Type)|5
+L|254|Creating a Persistent Volume for EFS|8
+L|255|Using the EFS Volume|8
+L|256|A Challenge!|3
+L|257|Challenge Solution|15
+A|258|Module Resources|0
+
+## 16 | Roundup & Next Steps
+L|259|You Learned A Lot!|3
+L|260|Related Topics You Could Explore|7
+L|261|Next Steps!|3
+L|262|Course Roundup|1
+A|263|Bonus!|0

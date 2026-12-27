@@ -1,0 +1,7 @@
+$ docker tag kub-first-app kub-first-app:1
+
+$ minikube image load kub-first-app:1
+
+$ minikube image ls | grep kub-first-app
+docker.io/library/kub-first-app:1
+

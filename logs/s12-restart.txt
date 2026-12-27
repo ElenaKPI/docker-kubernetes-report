@@ -1,0 +1,11 @@
+$ curl -s -m 5 http://127.0.0.1:49288/error; echo "(з'єднання розірвано — процес у контейнері завершився)"
+(з'єднання розірвано — процес у контейнері завершився)
+
+$ kubectl get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+first-app-6cc5db9495-zbzdm   1/1     Running   0          33s
+
+$ sleep 6; kubectl get pods
+NAME                         READY   STATUS    RESTARTS     AGE
+first-app-6cc5db9495-zbzdm   1/1     Running   1 (6s ago)   39s
+

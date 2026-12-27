@@ -1,0 +1,16 @@
+$ kubectl delete -f .
+service "auth-service" deleted from default namespace
+deployment.apps "auth-deployment" deleted from default namespace
+persistentvolumeclaim "mongodb-pvc" deleted from default namespace
+service "mongodb-service" deleted from default namespace
+deployment.apps "mongodb-deployment" deleted from default namespace
+service "tasks-service" deleted from default namespace
+deployment.apps "tasks-deployment" deleted from default namespace
+persistentvolumeclaim "users-logs-pvc" deleted from default namespace
+service "users-service" deleted from default namespace
+deployment.apps "users-deployment" deleted from default namespace
+
+$ kubectl get all,pvc
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   17m
+

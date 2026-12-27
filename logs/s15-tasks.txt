@@ -1,0 +1,30 @@
+$ kubectl apply -f tasks.yaml
+service/tasks-service created
+deployment.apps/tasks-deployment created
+
+$ kubectl rollout status deployment/tasks-deployment | tail -n 1
+deployment "tasks-deployment" successfully rolled out
+
+$ kubectl get deployments
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+auth-deployment      1/1     1            1           109s
+mongodb-deployment   1/1     1            1           109s
+tasks-deployment     1/1     1            1           1s
+users-deployment     1/1     1            1           109s
+
+$ minikube service tasks-service --url
+http://127.0.0.1:50179
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+
+# отримую токен (JWT) через Users API та одразу використовую його в запитах до Tasks API:
+$ TOKEN=$(curl -s -m 8 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "kubernetes2026"}' http://127.0.0.1:50131/login | sed -E 's/.*"token":"([^"]+)".*/\1/'); echo "${TOKEN:0:40}…"; curl -s -m 8 -X POST -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" -d '{"title": "Розгорнути три сервіси", "text": "Users, Auth і Tasks у кластері Kubernetes"}' http://127.0.0.1:50179/tasks; echo; curl -s -m 8 -H "Authorization: Bearer $TOKEN" http://127.0.0.1:50179/tasks
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ…
+{"task":{"id":"6b30a80fabdf450a20bfda22","title":"Розгорнути три сервіси","text":"Users, Auth і Tasks у кластері Kubernetes"}}
+{"tasks":[{"id":"6b30a80fabdf450a20bfda22","title":"Розгорнути три сервіси","text":"Users, Auth і Tasks у кластері Kubernetes"}]}
+
+$ curl -s -m 8 -H 'Authorization: Bearer not-a-valid-token' http://127.0.0.1:50179/tasks
+{"message":"Токен недійсний."}
+
+$ curl -s -m 8 http://127.0.0.1:50179/tasks
+{"message":"Потрібна автентифікація."}
+

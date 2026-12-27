@@ -1,0 +1,26 @@
+$ docker network ls
+NETWORK ID     NAME                         DRIVER    SCOPE
+2f2990651a2c   bridge                       bridge    local
+9d5a9509800c   host                         host      local
+8283fd0a2c0e   none                         null      local
+19b9045975d4   section-06-compose_default   bridge    local
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     96dee43a06f2d0a7d631cbceb0750e1e86e104a95cd013985c067d1ae06a9c1f
+local     d6aecfb8897ed55ad18be7c06f7032481033d7fe8c5a5d11e74e0a63b94b6534
+local     data
+local     logs
+local     section-06-compose_data
+local     section-06-compose_logs
+
+$ docker compose logs backend | tail -n 8
+backend-1  | ЗБЕРЕЖЕННЯ ЦІЛІ
+backend-1  | НОВУ ЦІЛЬ ЗБЕРЕЖЕНО
+backend-1  | ЗБЕРЕЖЕННЯ ЦІЛІ
+backend-1  | НОВУ ЦІЛЬ ЗБЕРЕЖЕНО
+backend-1  | ОТРИМАННЯ ЦІЛЕЙ
+backend-1  | ЦІЛІ ОТРИМАНО
+backend-1  | ОТРИМАННЯ ЦІЛЕЙ
+backend-1  | ЦІЛІ ОТРИМАНО
+

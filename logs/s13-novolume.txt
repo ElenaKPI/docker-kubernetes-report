@@ -1,0 +1,16 @@
+$ curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"text": "Потім вона дісталася Kubernetes."}' http://127.0.0.1:49664/story
+{"message":"Текст додано до історії!"}
+
+$ curl -s -m 5 http://127.0.0.1:49664/story
+{"story":"Потім вона дісталася Kubernetes.\n"}
+
+$ curl -s -m 5 http://127.0.0.1:49664/error; echo '(контейнер аварійно завершився)'
+(контейнер аварійно завершився)
+
+$ sleep 6; kubectl get pods
+NAME                                READY   STATUS    RESTARTS     AGE
+story-deployment-7b9564bd84-pqwss   1/1     Running   1 (6s ago)   17s
+
+$ curl -s -m 5 http://127.0.0.1:49664/story
+{"message":"Не вдалося відкрити файл з історією."}
+

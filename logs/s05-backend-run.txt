@@ -1,0 +1,21 @@
+$ docker run --name goals-backend -d --rm --network goals-net -p 80:80 -e MONGODB_USERNAME=olena -e MONGODB_PASSWORD=secret -v logs:/app/logs goals-node
+d8853cde95cff675bcc82861fefbd28ca515364980b4058eda2b33fbd12188c3
+
+$ sleep 5; docker logs goals-backend
+
+> goals-backend@1.0.0 start
+> nodemon -L app.js
+
+[nodemon] 3.1.14
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,cjs,json
+[nodemon] starting `node app.js`
+ПІДКЛЮЧЕНО ДО MONGODB
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text": "Розібратися з Docker Compose"}' http://localhost/goals
+{"message":"Ціль збережено","goal":{"id":"6b3098dc176724ef902d9a23","text":"Розібратися з Docker Compose"}}
+
+$ curl -s http://localhost/goals
+{"goals":[{"id":"6b3098dc176724ef902d9a23","text":"Розібратися з Docker Compose"}]}
+

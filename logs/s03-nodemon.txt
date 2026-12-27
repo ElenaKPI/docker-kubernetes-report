@@ -1,0 +1,15 @@
+# додала рядок console.log(...) у server.js — nodemon сам перезапустив сервер:
+$ docker logs feedback-app
+
+> data-volume-example@1.0.0 start
+> nodemon -L server.js
+
+[nodemon] 3.1.14
+[nodemon] to restart at any time, enter `rs`
+[nodemon] watching path(s): *.*
+[nodemon] watching extensions: js,mjs,cjs,json
+[nodemon] starting `node server.js`
+[nodemon] restarting due to changes...
+[nodemon] starting `node server.js`
+Сервер перезапущено після зміни коду
+

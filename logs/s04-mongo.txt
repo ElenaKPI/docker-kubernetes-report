@@ -1,0 +1,39 @@
+$ docker run -d --name mongodb mongo:7
+Unable to find image 'mongo:7' locally
+7: Pulling from library/mongo
+d19a6d0792c3: Pulling fs layer
+3d9716806771: Pulling fs layer
+d16681ab741a: Pulling fs layer
+f45b198fc353: Pulling fs layer
+c37a91f445a9: Pulling fs layer
+# … пропущено рядків: 19 …
+028271d5c9dd: Pull complete
+f45b198fc353: Pull complete
+Digest: sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
+Status: Downloaded newer image for mongo:7
+bb44f2ff20b53d48e59539572a55697ec10b951975436eaf0086c1b95b39775d
+
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES     IMAGE     STATUS                  PORTS
+mongodb   mongo:7   Up Less than a second   27017/tcp
+
+$ docker container inspect mongodb --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
+172.17.0.2
+
+$ docker run -d --rm --name favorites -p 3000:3000 -e MONGODB_HOST=172.17.0.2 favorites-node
+1176fab8d53e41db8b4065c3de94b6b71cf75e4644be9c9c7146a49fc938e569
+
+$ sleep 4; docker logs favorites
+Підключено до MongoDB: 172.17.0.2
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"name": "Leia Organa", "type": "character", "url": "https://swapi.dev/api/people/5/"}' http://localhost:3000/favorites
+{"message":"Збережено!","favorite":{"type":"character","name":"Leia Organa","url":"https://swapi.dev/api/people/5/","_id":"6b30987402eea941a3b30a12","__v":0}}
+
+$ curl -s http://localhost:3000/favorites
+{"favorites":[{"_id":"6b30987402eea941a3b30a12","type":"character","name":"Leia Organa","url":"https://swapi.dev/api/people/5/","__v":0}]}
+
+$ docker stop favorites mongodb && docker rm mongodb
+favorites
+mongodb
+mongodb
+

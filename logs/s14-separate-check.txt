@@ -1,0 +1,5 @@
+$ curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "kubernetes123"}' http://127.0.0.1:49857/signup
+{"message":"Користувача створено!"}
+
+$ curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "kubernetes123"}' http://127.0.0.1:49857/login
+{"token":"abc"}

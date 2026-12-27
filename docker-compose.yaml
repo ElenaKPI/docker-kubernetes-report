@@ -1,0 +1,7 @@
+# Локальний запуск звіту в контейнері:  docker compose up -d --build
+services:
+  report:
+    build: .
+    image: docker-kubernetes-report:1
+    ports:
+      - '8080:80'

@@ -1,0 +1,20 @@
+$ docker run --name goals-frontend -d --rm -p 3000:3000 goals-react
+06e8975a17a7155e369f69dc87bec9210dbd5548f01a051e09d5b65757960f61
+
+$ sleep 5; docker logs goals-frontend
+
+> goals-frontend@1.0.0 start
+> vite
+
+
+  VITE v5.4.21  ready in 104 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://172.17.0.2:3000/
+
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Ports}}"
+NAMES            IMAGE         PORTS
+goals-frontend   goals-react   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+goals-backend    goals-node    0.0.0.0:80->80/tcp, [::]:80->80/tcp
+mongodb          mongo:7       27017/tcp
+

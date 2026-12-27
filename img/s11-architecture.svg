@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16202e"/></marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+  <!-- cluster -->
+  <rect x="150" y="20" width="730" height="430" rx="12" fill="#f1f4f9" stroke="#326ce5" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="170" y="44" font-weight="700" fill="#326ce5">Кластер Kubernetes</text>
+  <!-- user -->
+  <rect x="14" y="170" width="104" height="64" rx="8" fill="#fff" stroke="#16202e" stroke-width="1.5"/>
+  <text x="66" y="197" text-anchor="middle" font-weight="700">Розробниця</text>
+  <text x="66" y="216" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12">kubectl</text>
+  <line x1="118" y1="202" x2="186" y2="202" stroke="#16202e" stroke-width="1.5" marker-end="url(#a)"/>
+  <!-- master -->
+  <rect x="190" y="60" width="250" height="370" rx="10" fill="#e6eeff" stroke="#1d63ed" stroke-width="1.5"/>
+  <text x="315" y="84" text-anchor="middle" font-weight="700">Master Node (Control Plane)</text>
+  <g fill="#fff" stroke="#16202e" stroke-width="1.2">
+    <rect x="210" y="100" width="210" height="58" rx="6"/>
+    <rect x="210" y="170" width="210" height="58" rx="6"/>
+    <rect x="210" y="240" width="210" height="72" rx="6"/>
+    <rect x="210" y="324" width="210" height="58" rx="6"/>
+  </g>
+  <text x="315" y="124" text-anchor="middle" font-weight="700">API Server</text>
+  <text x="315" y="143" text-anchor="middle" fill="#5b6878" font-size="12">приймає команди kubectl і kubelet</text>
+  <text x="315" y="194" text-anchor="middle" font-weight="700">Scheduler</text>
+  <text x="315" y="213" text-anchor="middle" fill="#5b6878" font-size="12">обирає вузол для нового пода</text>
+  <text x="315" y="264" text-anchor="middle" font-weight="700">Kube-Controller-Manager</text>
+  <text x="315" y="283" text-anchor="middle" fill="#5b6878" font-size="12">стежить за кількістю подів,</text>
+  <text x="315" y="299" text-anchor="middle" fill="#5b6878" font-size="12">за станом вузлів</text>
+  <text x="315" y="348" text-anchor="middle" font-weight="700">etcd</text>
+  <text x="315" y="367" text-anchor="middle" fill="#5b6878" font-size="12">сховище стану кластера</text>
+  <text x="315" y="412" text-anchor="middle" fill="#5b6878" font-size="12">+ Cloud-Controller-Manager (у хмарі)</text>
+  <!-- workers -->
+  <g>
+    <rect x="490" y="60" width="370" height="175" rx="10" fill="#fff" stroke="#16202e" stroke-width="1.5"/>
+    <text x="675" y="84" text-anchor="middle" font-weight="700">Worker Node 1</text>
+    <rect x="506" y="98" width="160" height="88" rx="8" fill="#dff5e6" stroke="#17643a" stroke-width="1.2"/>
+    <text x="586" y="118" text-anchor="middle" font-weight="700" fill="#17643a">Pod</text>
+    <rect x="520" y="128" width="132" height="24" rx="4" fill="#fff" stroke="#17643a"/><text x="586" y="145" text-anchor="middle" font-size="12">контейнер</text>
+    <rect x="520" y="156" width="132" height="22" rx="4" fill="#fff" stroke="#17643a" stroke-dasharray="3 3"/><text x="586" y="172" text-anchor="middle" font-size="12">том (volume)</text>
+    <rect x="684" y="98" width="160" height="88" rx="8" fill="#dff5e6" stroke="#17643a" stroke-width="1.2"/>
+    <text x="764" y="118" text-anchor="middle" font-weight="700" fill="#17643a">Pod</text>
+    <rect x="698" y="128" width="132" height="24" rx="4" fill="#fff" stroke="#17643a"/><text x="764" y="145" text-anchor="middle" font-size="12">контейнер</text>
+    <rect x="698" y="156" width="132" height="22" rx="4" fill="#fff" stroke="#17643a"/><text x="764" y="172" text-anchor="middle" font-size="12">контейнер</text>
+    <text x="675" y="216" text-anchor="middle" font-size="12" fill="#16202e">kubelet · kube-proxy · Docker / containerd</text>
+  </g>
+  <g>
+    <rect x="490" y="255" width="370" height="175" rx="10" fill="#fff" stroke="#16202e" stroke-width="1.5"/>
+    <text x="675" y="279" text-anchor="middle" font-weight="700">Worker Node 2</text>
+    <rect x="506" y="293" width="160" height="88" rx="8" fill="#dff5e6" stroke="#17643a" stroke-width="1.2"/>
+    <text x="586" y="313" text-anchor="middle" font-weight="700" fill="#17643a">Pod</text>
+    <rect x="520" y="323" width="132" height="24" rx="4" fill="#fff" stroke="#17643a"/><text x="586" y="340" text-anchor="middle" font-size="12">контейнер</text>
+    <rect x="684" y="293" width="160" height="88" rx="8" fill="#f6f8fb" stroke="#9aa6b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="764" y="333" text-anchor="middle" fill="#5b6878" font-size="12">місце для нових</text>
+    <text x="764" y="350" text-anchor="middle" fill="#5b6878" font-size="12">подів (масштабування)</text>
+    <text x="675" y="411" text-anchor="middle" font-size="12" fill="#16202e">kubelet · kube-proxy · Docker / containerd</text>
+  </g>
+  <line x1="440" y1="148" x2="486" y2="148" stroke="#16202e" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="440" y1="342" x2="486" y2="342" stroke="#16202e" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+</svg>

@@ -1,0 +1,14 @@
+$ docker run -d --rm -p 3000:80 --name feedback-app -v feedback:/app/feedback -v "$(pwd):/app" -v /app/node_modules feedback-node
+c95de267194e5e1e9db7d3e059c371df72047162ab899637863377cc80fc4c8b
+
+$ sleep 3; docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+NAMES          STATUS         PORTS
+feedback-app   Up 3 seconds   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+
+$ curl -s http://localhost:3000 | grep "<h2>"
+        <h2>Ваш відгук</h2>
+
+# змінила заголовок у pages/feedback.html на своєму комп'ютері — образ НЕ перезбирала:
+$ curl -s http://localhost:3000 | grep "<h2>"
+        <h2>Ваш відгук про курс</h2>
+

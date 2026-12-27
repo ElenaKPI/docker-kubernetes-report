@@ -1,0 +1,11 @@
+$ curl -s http://localhost:3000/movies | head -c 600; echo " …"
+{"movies":{"count":6,"next":null,"previous":null,"results":[{"title":"A New Hope","episode_id":4,"opening_crawl":"It is a period of civil war.\r\nRebel spaceships, striking\r\nfrom a hidden base, have won\r\ntheir first victory against\r\nthe evil Galactic Empire.\r\n\r\nDuring the battle, Rebel\r\nspies managed to steal secret\r\nplans to the Empire's\r\nultimate weapon, the DEATH\r\nSTAR, an armored space\r\nstation with enough power\r\nto destroy an entire planet.\r\n\r\nPursued by the Empire's\r\nsinister agents, Princess\r\nLeia races home aboard her\r\nstarship, custodian of the\r\nstole …
+
+$ curl -s http://localhost:3000/people | python3 -c "import json,sys; d=json.load(sys.stdin)[\"people\"]; print(\"Усього персонажів:\", d[\"count\"]); [print(\" -\", p[\"name\"]) for p in d[\"results\"][:5]]"
+Усього персонажів: 82
+ - Luke Skywalker
+ - C-3PO
+ - R2-D2
+ - Darth Vader
+ - Leia Organa
+

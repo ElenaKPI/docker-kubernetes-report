@@ -1,0 +1,52 @@
+$ docker stop 0390d43e065c 981ec846cebc 
+0390d43e065c
+981ec846cebc
+
+$ docker ps -a
+CONTAINER ID   IMAGE            COMMAND                  CREATED              STATUS                                PORTS     NAMES
+ac73f6c4166b   rng-app          "python rng.py"          11 seconds ago       Exited (0) 10 seconds ago                       rng
+0390d43e065c   9c6519145d87     "docker-entrypoint.s…"   19 seconds ago       Exited (137) Less than a second ago             sweet_cohen
+c17b930de717   9c6519145d87     "docker-entrypoint.s…"   52 seconds ago       Exited (137) 18 seconds ago                     stoic_blackwell
+981ec846cebc   f942dd5f7d8f     "docker-entrypoint.s…"   56 seconds ago       Exited (137) Less than a second ago             relaxed_lederberg
+daee678707db   node:22-alpine   "docker-entrypoint.s…"   About a minute ago   Exited (0) About a minute ago                   nice_wu
+a9578c71af4b   node:22-alpine   "docker-entrypoint.s…"   About a minute ago   Exited (0) About a minute ago                   funny_euler
+74eaaee41b70   hello-world      "/hello"                 2 minutes ago        Exited (0) 2 minutes ago                        elated_lewin
+
+$ docker rm ac73f6c4166b 0390d43e065c c17b930de717 981ec846cebc daee678707db a9578c71af4b 74eaaee41b70 
+ac73f6c4166b
+0390d43e065c
+c17b930de717
+981ec846cebc
+daee678707db
+a9578c71af4b
+74eaaee41b70
+
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+first-demo:latest    ae0e22af9717        253MB         64.2MB        
+hello-world:latest   8c1bdbe92e92       22.6kB         10.3kB        
+node:22-alpine       83d923b3c744        235MB         61.6MB        
+rng-app:latest       ad41e6d032d7         74MB         17.4MB        
+
+$ docker rmi 9c6519145d87
+Deleted: sha256:9c6519145d87fe7c951f5b2303b4d01f08e2320b49642b6f6fa8427e37a47f0f
+
+$ docker image prune -f
+Deleted Images:
+untagged: sha256:f942dd5f7d8f7fb6dcc84c47230fb54ade3f0f41750447602555affb088bf2fc
+deleted: sha256:f942dd5f7d8f7fb6dcc84c47230fb54ade3f0f41750447602555affb088bf2fc
+deleted: sha256:158f64c33fae35876f921e7b3c14f19c69a8e12a3c02dcb2e1694dfc91796a66
+deleted: sha256:30d10e3851a3eebb5796fa119a2681b362cf0d8bde0d4b6d492fa01de0b52cd8
+
+Total reclaimed space: 12.8kB
+
+$ docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+first-demo:latest    ae0e22af9717        253MB         64.2MB        
+hello-world:latest   8c1bdbe92e92       22.6kB         10.3kB        
+node:22-alpine       83d923b3c744        235MB         61.6MB        
+rng-app:latest       ad41e6d032d7         74MB         17.4MB        
+

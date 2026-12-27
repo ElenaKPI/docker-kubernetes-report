@@ -1,0 +1,13 @@
+$ docker images
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+first-demo:latest    ae0e22af9717        253MB         64.2MB        
+hello-world:latest   8c1bdbe92e92       22.6kB         10.3kB   U    
+node:22-alpine       83d923b3c744        235MB         61.6MB   U    
+
+$ docker run -d -p 3000:80 f942dd5f7d8f
+981ec846cebcc52a1abe29766cca456d71548773f7b8ba8d4870a2558024de85
+
+$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED                  STATUS                  PORTS                                     NAMES
+981ec846cebc   f942dd5f7d8f   "docker-entrypoint.s…"   Less than a second ago   Up Less than a second   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp   relaxed_lederberg
+

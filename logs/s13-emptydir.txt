@@ -1,0 +1,38 @@
+# спершу одна репліка (replicas: 1):
+$ kubectl get pods
+NAME                                READY   STATUS        RESTARTS      AGE
+story-deployment-6d758678c6-8b9m2   1/1     Running       0             3s
+story-deployment-7b9564bd84-pqwss   1/1     Terminating   1 (23s ago)   34s
+
+$ curl -s -m 5 -X POST -H 'Content-Type: application/json' -d '{"text": "Том emptyDir зберігає дані, доки живе под."}' http://127.0.0.1:49664/story
+{"message":"Текст додано до історії!"}
+
+$ curl -s -m 5 http://127.0.0.1:49664/error; echo '(контейнер аварійно завершився)'
+(контейнер аварійно завершився)
+
+$ sleep 6; kubectl get pods
+NAME                                READY   STATUS        RESTARTS      AGE
+story-deployment-6d758678c6-8b9m2   1/1     Running       1 (6s ago)    9s
+story-deployment-7b9564bd84-pqwss   1/1     Terminating   1 (29s ago)   40s
+
+$ curl -s -m 5 http://127.0.0.1:49664/story
+{"story":"Том emptyDir зберігає дані, доки живе под.\n"}
+
+# тепер дві репліки (replicas: 2), як у файлі:
+$ kubectl apply -f deployment-2-emptydir.yaml
+deployment.apps/story-deployment configured
+
+$ sleep 8; kubectl get pods
+NAME                                READY   STATUS        RESTARTS      AGE
+story-deployment-6d758678c6-6nvxf   1/1     Running       0             8s
+story-deployment-6d758678c6-8b9m2   1/1     Running       1 (14s ago)   17s
+story-deployment-7b9564bd84-pqwss   1/1     Terminating   1 (37s ago)   48s
+
+$ for i in 1 2 3 4 5 6; do curl -s -m 5 http://127.0.0.1:49664/story; echo; done
+{"message":"Не вдалося відкрити файл з історією."}
+{"message":"Не вдалося відкрити файл з історією."}
+{"message":"Не вдалося відкрити файл з історією."}
+{"message":"Не вдалося відкрити файл з історією."}
+{"story":"Том emptyDir зберігає дані, доки живе под.\n"}
+{"story":"Том emptyDir зберігає дані, доки живе под.\n"}
+

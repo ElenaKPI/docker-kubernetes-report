@@ -1,0 +1,125 @@
+@section 13 | Managing Data & Volumes with Kubernetes | Дані й томи в Kubernetes: Volumes, Persistent Volumes, ConfigMap
+@intro
+Розділ переносить тему збереження даних із Docker у Kubernetes. Проблема та сама — дані в контейнері зникають, — але розв'язується вона складніше, бо контейнерами керує Kubernetes, а поди можуть працювати на різних вузлах.
+
+@h Томи Kubernetes і томи Docker
+
+- У Docker том додають параметром `-v` у `docker run`. У Kubernetes контейнери запускаю не я, тому том описується **в шаблоні пода**: розділ `volumes` на рівні пода і `volumeMounts` у контейнері.
+- Том Kubernetes є **частиною пода**: він переживає перезапуск контейнера, але зникає, коли видаляють под.
+- Kubernetes підтримує багато **типів** томів (драйверів): локальні теки, мережеві сховища, хмарні диски. Docker такої різноманітності не має.
+
+@table Тип тому | Де зберігаються дані | Обмеження
+`emptyDir` || Порожня тека, створюється разом із подом || Зникає з подом; кожна репліка має власну теку
+`hostPath` || Тека на вузлі, де працює под || Спільна лише для подів одного вузла — у кластері з кількох вузлів дані будуть різні
+`csi` || Будь-яке сховище, для якого є драйвер CSI (наприклад, AWS EFS) || Потрібен драйвер відповідного сховища
+
+@h Постійні томи (Persistent Volumes)
+
+Щоб дані не залежали ні від пода, ні від вузла, сховище описують окремими ресурсами кластера:
+
+- **PersistentVolume (PV)** — саме сховище: обсяг, режими доступу, тип. Його створює адміністратор кластера.
+- **PersistentVolumeClaim (PVC)** — заявка пода на сховище: «мені потрібно стільки-то місця з таким-то доступом». Поди посилаються на заявку, а не на конкретне сховище.
+- **StorageClass** — клас зберігання: описує, як саме надається сховище.
+
+@table | Звичайний том | Постійний том
+Де описаний || У шаблоні пода || Окремий ресурс кластера (PV + PVC)
+Життєвий цикл || Зникає разом із подом || Не залежить від подів і Deployment
+Повторне використання || Описується в кожному поді заново || Один раз описаний — доступний багатьом подам
+
+@h Змінні оточення та ConfigMap
+
+Значення змінних оточення можна записати прямо в шаблоні контейнера (`env` → `value`) або винести в окремий ресурс **ConfigMap** і посилатися на його ключі (`valueFrom` → `configMapKeyRef`). Тоді одну конфігурацію можна використати в багатьох подах і змінювати окремо від Deployment.
+
+@task Стартовий проєкт: застосунок «Історія» в Docker Compose та в Kubernetes
+Завдання за лекціями «Starting Project & What We Know Already» та «Creating a New Deployment & Service».
+
+@h Застосунок
+
+API з двома маршрутами: `POST /story` дописує текст у файл, `GET /story` повертає вміст файлу. Маршрут `/error` навмисно «ламає» контейнер.
+
+@code section-13-kubernetes-volumes/story-app/app.js
+@code section-13-kubernetes-volumes/story-app/Dockerfile
+
+@h Перевірка в Docker Compose
+
+Тут усе знайоме: іменований том зберігає теку з файлом.
+
+@code section-13-kubernetes-volumes/story-app/docker-compose.yaml
+@log s13-compose
+
+@h Перенесення в Kubernetes — поки без тому
+
+@code section-13-kubernetes-volumes/story-app/deployment-1-no-volume.yaml
+@code section-13-kubernetes-volumes/story-app/service.yaml
+@log s13-image
+
+@h Проблема
+
+Зберегла текст, потім «зламала» контейнер. Kubernetes перезапустив його (`RESTARTS: 1`), але файл з історією зник — новий контейнер почав із чистого образу.
+
+@log s13-novolume
+
+@task Перший том: emptyDir
+Завдання за лекціями «Getting Started with Kubernetes Volumes» та «A First Volume: The "emptyDir" Type».
+
+@code section-13-kubernetes-volumes/story-app/deployment-2-emptydir.yaml
+
+З однією реплікою том `emptyDir` допоміг: після аварії контейнера дані залишилися, бо том належить поду, а под не видалявся. Але з двома репліками проявився недолік: у кожного пода **своя** порожня тека, тож запит, який потрапив на другий под, історії не знаходить.
+
+@log s13-emptydir
+
+@task Другий том: hostPath
+Завдання за лекціями «A Second Volume: The "hostPath" Type» та «Understanding the "CSI" Volume Type».
+
+@code section-13-kubernetes-volumes/story-app/deployment-3-hostpath.yaml
+
+Тепер обидва поди під'єднані до однієї теки `/data` на вузлі, і всі шість запитів повертають ту саму історію. Останньою командою зазирнула на сам вузол minikube — файл справді лежить там.
+
+@log s13-hostpath
+
+@note `hostPath` працює лише тому, що в minikube один вузол. У справжньому кластері поди опиняться на різних вузлах, і в кожного буде своя тека. Для таких випадків призначений тип `csi` — універсальний інтерфейс, через який до кластера підключаються зовнішні сховища (у розділі 15 курсу так підключають AWS EFS).
+
+@task Постійний том: PersistentVolume і PersistentVolumeClaim
+Завдання за лекціями «From Volumes to Persistent Volumes», «Defining a Persistent Volume», «Creating a Persistent Volume Claim» та «Using a Claim in a Pod».
+
+@h Опис сховища і заявки
+
+@code section-13-kubernetes-volumes/story-app/host-pv.yaml
+@code section-13-kubernetes-volumes/story-app/host-pvc.yaml
+
+- `capacity` — обсяг сховища; `accessModes: ReadWriteOnce` — том може бути під'єднаний для читання й запису подами одного вузла;
+- `storageClassName: standard` — клас зберігання, який у minikube є за замовчуванням;
+- заявка посилається на конкретний том через `volumeName` і запитує не більше, ніж він має.
+
+@log s13-pv
+
+Статус `Bound` в обох ресурсів означає, що заявку пов'язано з томом.
+
+@h Використання заявки в поді
+
+@code section-13-kubernetes-volumes/story-app/deployment.yaml
+@log s13-final
+
+@img s13-story.png | http://127.0.0.1:49664/story | Відповідь застосунку з кластера: історія читається з постійного тому.
+
+@h Дані не залежать від подів
+
+Повністю видалила Deployment (а з ним усі поди), переконалася, що PV і PVC залишилися, і створила Deployment заново — історія на місці.
+
+@log s13-independent
+
+@task Змінні оточення та ConfigMap
+Завдання за лекціями «Using Environment Variables» та «Environment Variables & ConfigMaps».
+
+У коді тека з даними задається змінною оточення: `process.env.STORY_FOLDER`. Її значення винесено в окремий ресурс ConfigMap, а в Deployment (див. файл вище) вказано лише посилання: `valueFrom.configMapKeyRef` з іменем ConfigMap і ключем.
+
+@code section-13-kubernetes-volumes/story-app/environment.yaml
+
+У журналі попереднього завдання видно обидві перевірки: `kubectl get configmap` показує збережене значення, а `kubectl exec ... printenv STORY_FOLDER` — що контейнер його отримав.
+
+Наприкінці видалила всі ресурси розділу:
+
+@log s13-cleanup
+
+@tests
+У цьому розділі курсу тестів немає.

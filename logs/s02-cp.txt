@@ -1,0 +1,15 @@
+$ cat dummy/test.txt
+Файл, скопійований у працюючий контейнер
+
+$ docker cp dummy/. goal-app:/test
+
+$ docker exec goal-app ls -l /test
+total 4
+-rw-r--r--    1 501      dialout         76 Dec 27 04:40 test.txt
+
+$ docker cp goal-app:/app/package.json dummy/package-from-container.json
+
+$ ls dummy
+package-from-container.json
+test.txt
+

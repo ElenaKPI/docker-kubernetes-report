@@ -1,0 +1,26 @@
+$ kubectl get all
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/auth-deployment-5cb6fcf659-6tshl      1/1     Running   0          113s
+pod/mongodb-deployment-5556776b69-4jczn   1/1     Running   0          13s
+pod/tasks-deployment-7d57df464f-bz87q     1/1     Running   0          5s
+pod/users-deployment-5d46b965bd-b6v2t     1/1     Running   0          47s
+
+NAME                      TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/auth-service      ClusterIP      10.104.150.131   <none>        3000/TCP       113s
+service/kubernetes        ClusterIP      10.96.0.1        <none>        443/TCP        16m
+service/mongodb-service   ClusterIP      10.108.192.186   <none>        27017/TCP      113s
+service/tasks-service     LoadBalancer   10.103.189.42    <pending>     80:30645/TCP   5s
+service/users-service     LoadBalancer   10.99.61.6       <pending>     80:30157/TCP   113s
+
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/auth-deployment      1/1     1            1           113s
+deployment.apps/mongodb-deployment   1/1     1            1           113s
+deployment.apps/tasks-deployment     1/1     1            1           5s
+deployment.apps/users-deployment     1/1     1            1           113s
+
+NAME                                            DESIRED   CURRENT   READY   AGE
+replicaset.apps/auth-deployment-5cb6fcf659      1         1         1       113s
+replicaset.apps/mongodb-deployment-5556776b69   1         1         1       113s
+replicaset.apps/tasks-deployment-7d57df464f     1         1         1       5s
+replicaset.apps/users-deployment-5d46b965bd     1         1         1       113s
+

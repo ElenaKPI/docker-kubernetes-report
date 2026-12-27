@@ -1,0 +1,21 @@
+$ kubectl apply -f master-deployment.yaml
+service/backend created
+deployment.apps/second-app-deployment created
+
+$ sleep 8; kubectl get deployments,services --show-labels
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE   LABELS
+deployment.apps/second-app-deployment   3/3     3            3           8s    group=example
+
+NAME                 TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE     LABELS
+service/backend      LoadBalancer   10.106.207.7   <pending>     80:31261/TCP   8s      group=example
+service/kubernetes   ClusterIP      10.96.0.1      <none>        443/TCP        6m43s   component=apiserver,provider=kubernetes
+
+# видалення за міткою (label) — одразу всіх ресурсів групи:
+$ kubectl delete deployments,services -l group=example
+deployment.apps "second-app-deployment" deleted from default namespace
+service "backend" deleted from default namespace
+
+$ sleep 35; kubectl get all
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   7m19s
+

@@ -1,0 +1,34 @@
+$ docker image inspect goals:latest --format "Ідентифікатор: {{.Id}}{{println}}Створено: {{.Created}}{{println}}ОС/архітектура: {{.Os}}/{{.Architecture}}{{println}}Робоча тека: {{.Config.WorkingDir}}{{println}}Команда: {{.Config.Cmd}}{{println}}Порти: {{.Config.ExposedPorts}}{{println}}Кількість шарів: {{len .RootFS.Layers}}"
+Ідентифікатор: sha256:e850bc27d25026363384ef83d092330ca65eb04027cc7397eb44c098d03d4c99
+Створено: 2026-12-27T09:39:38.035434588+05:00
+ОС/архітектура: linux/arm64
+Робоча тека: /app
+Команда: [node server.js]
+Порти: map[80/tcp:map[]]
+Кількість шарів: 8
+
+$ docker image inspect goals:latest
+[
+    {
+        "Id": "sha256:e850bc27d25026363384ef83d092330ca65eb04027cc7397eb44c098d03d4c99",
+        "RepoTags": [
+            "goals:latest"
+        ],
+        "RepoDigests": [
+            "goals@sha256:e850bc27d25026363384ef83d092330ca65eb04027cc7397eb44c098d03d4c99"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-27T09:39:38.035434588+05:00",
+        "Config": {
+            "ExposedPorts": {
+# … пропущено рядків: 42 …
+            "Build": [
+                {
+                    "Ref": "f6atsswkquw8i6v3n1t3oo5mq",
+                    "CreatedAt": "2026-12-27T09:40:34.606121281+05:00"
+                }
+            ]
+        }
+    }
+]
+

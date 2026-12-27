@@ -1,0 +1,28 @@
+# MongoDB встановлена й працює на моєму комп'ютері (поза Docker):
+$ mongosh --quiet --eval 'db.version()'
+8.0.23
+
+$ docker run -d --rm --name favorites -p 3000:3000 --add-host=host.docker.internal:host-gateway -e MONGODB_HOST=host.docker.internal favorites-node
+ac32b9e4a8f9e307e821cd1dca1b1e3c6116d8144a9e854e0c2509a0ad417bd9
+
+$ sleep 4; docker logs favorites
+Підключено до MongoDB: host.docker.internal
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"name": "A New Hope", "type": "movie", "url": "https://swapi.dev/api/films/1/"}' http://localhost:3000/favorites
+{"message":"Збережено!","favorite":{"type":"movie","name":"A New Hope","url":"https://swapi.dev/api/films/1/","_id":"6b30981b0e5c02e2beb0df2e","__v":0}}
+
+$ curl -s http://localhost:3000/favorites
+{"favorites":[{"_id":"6b30981b0e5c02e2beb0df2e","type":"movie","name":"A New Hope","url":"https://swapi.dev/api/films/1/","__v":0}]}
+
+$ mongosh --quiet swfavorites --eval 'db.favorites.find({}, {_id: 0, __v: 0}).toArray()'
+[
+  {
+    type: 'movie',
+    name: 'A New Hope',
+    url: 'https://swapi.dev/api/films/1/'
+  }
+]
+
+$ docker stop favorites
+favorites
+

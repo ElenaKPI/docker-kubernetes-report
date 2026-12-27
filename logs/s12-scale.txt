@@ -1,0 +1,17 @@
+$ kubectl scale deployment/first-app --replicas=3
+deployment.apps/first-app scaled
+
+$ sleep 6; kubectl get pods
+NAME                         READY   STATUS    RESTARTS      AGE
+first-app-6cc5db9495-h56cc   1/1     Running   0             6s
+first-app-6cc5db9495-nrqcj   1/1     Running   0             6s
+first-app-6cc5db9495-zbzdm   1/1     Running   1 (12s ago)   45s
+
+$ for i in 1 2 3 4 5 6; do curl -s -m 5 http://127.0.0.1:49288 | grep 'Под, який'; done
+    <p>Под, який відповів: first-app-6cc5db9495-h56cc</p>
+    <p>Под, який відповів: first-app-6cc5db9495-h56cc</p>
+    <p>Под, який відповів: first-app-6cc5db9495-h56cc</p>
+    <p>Под, який відповів: first-app-6cc5db9495-zbzdm</p>
+    <p>Под, який відповів: first-app-6cc5db9495-nrqcj</p>
+    <p>Под, який відповів: first-app-6cc5db9495-zbzdm</p>
+

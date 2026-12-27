@@ -1,0 +1,128 @@
+@section 14 | Kubernetes Networking | Мережі в Kubernetes: взаємодія контейнерів у поді, між подами та із зовнішнім світом
+@intro
+Розділ відповідає на ті самі запитання, що й розділ 4 про мережі Docker, але для Kubernetes: як контейнерам знайти один одного й бути доступними ззовні.
+
+@h Демонстраційний проєкт
+
+Три окремі API та вебінтерфейс:
+
+@table Сервіс | Що робить | Хто до нього звертається
+Users API || Реєстрація та вхід користувача || Клієнт ззовні кластера
+Auth API || Створює хеш пароля, видає і перевіряє токен || Лише Users API і Tasks API — зсередини кластера
+Tasks API || Зберігає і віддає список завдань; перевіряє токен через Auth API || Клієнт ззовні (через фронтенд)
+Frontend || React-застосунок, який роздає nginx || Браузер
+
+@h Три види взаємодії
+
+@table Випадок | Як звертатися | Що потрібно
+Контейнери в **одному поді** || `localhost` + порт контейнера || Нічого: контейнери пода мають спільну мережу
+Под → под **усередині кластера** || IP-адреса сервісу, автоматична змінна оточення або DNS-ім'я сервісу || Сервіс типу `ClusterIP`
+Клієнт **ззовні** → под || Адреса сервісу || Сервіс типу `LoadBalancer` (або `NodePort`)
+
+@h Головні ідеї розділу
+
+- IP-адреси подів непостійні, тому поди завжди спілкуються **через сервіси**.
+- `ClusterIP` — сервіс, доступний лише всередині кластера; він теж розподіляє запити між подами. Так закривають від зовнішнього світу внутрішні частини застосунку (тут — Auth API).
+- Для кожного сервісу Kubernetes сам створює в подах змінні оточення вигляду `ІМ'Я_СЕРВІСУ_SERVICE_HOST`.
+- У кластері працює DNS-сервер **CoreDNS**: сервіс доступний за іменем `ім'я-сервісу.простір-імен`, наприклад `auth-service.default`. Це найзручніший спосіб.
+- Код фронтенда виконується в браузері, який не знає внутрішніх імен кластера. Розв'язання — **зворотний проксі**: браузер звертається до того самого сервера, що віддав сторінку, а nginx уже всередині кластера пересилає запит потрібному сервісу.
+
+@task Стартовий проєкт: три API локально та образи для кластера
+Завдання за лекцією «Starting Project & Our Goal».
+
+@h Код
+
+@code section-14-kubernetes-networking/users-api/users-app.js
+@code section-14-kubernetes-networking/auth-api/auth-app.js
+@code section-14-kubernetes-networking/tasks-api/tasks-app.js
+
+Адреса Auth API ніде не записана в коді — вона приходить зі змінної оточення `AUTH_ADDRESS`. Тому той самий образ працює і в Docker Compose, і в Kubernetes за будь-якого способу зв'язку.
+
+@h Перевірка в Docker Compose
+
+@code section-14-kubernetes-networking/docker-compose.yaml
+@log s14-compose
+
+@h Образи для кластера
+
+@log s14-images
+
+@task Два контейнери в одному поді: зв'язок через localhost
+Завдання за лекціями «Creating a First Deployment», «Another Look at Services», «Multiple Containers in One Pod» та «Pod-internal Communication».
+
+У шаблоні пода два контейнери — Users API та Auth API. Вони тісно пов'язані, тому на цьому кроці розміщені разом. Контейнери одного пода спілкуються через `localhost`, отже `AUTH_ADDRESS` = `localhost`. Назовні опубліковано лише Users API.
+
+@code section-14-kubernetes-networking/kubernetes/users-auth-one-pod.yaml
+@code section-14-kubernetes-networking/kubernetes/users-service.yaml
+@log s14-onepod
+
+У стовпчику `READY` стоїть `2/2` — у поді два контейнери. Реєстрація і вхід пройшли: Users API звернувся до Auth API за хешем пароля і токеном. У журналі контейнера `users` видно отриманий хеш.
+
+@task Окремі поди: сервіс ClusterIP, змінні оточення та DNS
+Завдання за лекціями «Creating Multiple Deployments», «Pod-to-Pod Communication with IP Addresses & Environment Variables», «Using DNS for Pod-to-Pod Communication» та «Which Approach Is Best?».
+
+До Auth API звертатиметься ще й Tasks API, тому його треба винести в окремий под з власним сервісом. Назовні він бути доступним не повинен — тому тип сервісу `ClusterIP`.
+
+@code section-14-kubernetes-networking/kubernetes/auth-deployment.yaml
+@code section-14-kubernetes-networking/kubernetes/auth-service.yaml
+@code section-14-kubernetes-networking/kubernetes/users-deployment.yaml
+@log s14-separate
+
+У сервісу `auth-service` немає зовнішньої адреси (`EXTERNAL-IP: <none>`) — він існує тільки всередині кластера.
+
+@h Три способи дізнатися адресу сервісу
+
+- вручну підставити IP-адресу сервісу з `kubectl get services` — працює, але адресу треба шукати й оновлювати;
+- узяти її з автоматичної змінної оточення `AUTH_SERVICE_SERVICE_HOST` — у коді це `process.env.AUTH_SERVICE_SERVICE_HOST`;
+- вказати DNS-ім'я `auth-service.default` — саме так зроблено в моєму файлі.
+
+@log s14-env
+
+@h Перевірка
+
+@log s14-separate-check
+
+@task Завдання-виклик: Tasks API в кластері
+Завдання за лекціями «Which Approach Is Best? And a Challenge!», «Important Hint: Create a tasks.txt File» та «Challenge Solution»: самостійно додати до кластера третій сервіс.
+
+Tasks API має бути доступний ззовні (тип `LoadBalancer`) і звертатися до Auth API за DNS-іменем. Змінна `TASKS_FOLDER` задає теку з файлом завдань; порожній файл `tasks.txt` має існувати заздалегідь — про це попереджає стаття-підказка.
+
+@code section-14-kubernetes-networking/kubernetes/tasks-deployment.yaml
+@code section-14-kubernetes-networking/kubernetes/tasks-service.yaml
+@log s14-tasks
+
+Запит із правильним токеном проходить, з неправильним — відхиляється: отже, Tasks API справді звертається до Auth API всередині кластера.
+
+@task Контейнеризований фронтенд і зворотний проксі
+Завдання за лекціями «Adding a Containerized Frontend», «Deploying the Frontend with Kubernetes» та «Using a Reverse Proxy for the Frontend».
+
+@h Код фронтенда
+
+Запити надсилаються на відносну адресу `/api/tasks` — тобто на той самий сервер, з якого завантажено сторінку. Жодної адреси кластера в коді немає.
+
+@code section-14-kubernetes-networking/frontend/src/App.jsx
+
+@h Конфігурація nginx — зворотний проксі
+
+Ця конфігурація виконується **в кластері**, тому в ній можна вжити DNS-ім'я сервісу. Усе, що починається з `/api/`, nginx пересилає на `tasks-service.default:8000`. Скісна риска в кінці `proxy_pass` важлива: завдяки їй частина `/api` відкидається, і до Tasks API запит приходить як `/tasks`.
+
+@code section-14-kubernetes-networking/frontend/conf/nginx.conf
+@code section-14-kubernetes-networking/frontend/Dockerfile
+@log s14-frontend-build
+
+@h Розгортання
+
+@code section-14-kubernetes-networking/kubernetes/frontend-deployment.yaml
+@code section-14-kubernetes-networking/kubernetes/frontend-service.yaml
+@log s14-frontend
+
+@img s14-frontend.png | http://127.0.0.1:49965 | Фронтенд працює в кластері та показує завдання, отримані через зворотний проксі.
+
+@h Прибирання
+
+@log s14-cleanup
+
+@note Повідомлення `NotFound` наприкінці — не помилка розгортання: у теці є два файли, що описують той самий Deployment `users-deployment` (варіант «два контейнери в поді» і варіант «окремий под»), тому друга спроба видалити його вже нічого не знайшла.
+
+@tests
+У цьому розділі курсу тестів немає.

@@ -1,0 +1,31 @@
+$ kubectl apply -f deployment.yaml
+deployment.apps/second-app-deployment created
+
+$ kubectl apply -f service.yaml
+service/backend created
+
+$ sleep 10; kubectl get deployments
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+second-app-deployment   3/3     3            3           11s
+
+$ kubectl get pods --show-labels
+NAME                                    READY   STATUS    RESTARTS   AGE   LABELS
+second-app-deployment-b846bdb8b-78zjr   1/1     Running   0          11s   app=second-app,pod-template-hash=b846bdb8b,tier=backend
+second-app-deployment-b846bdb8b-nzfs4   1/1     Running   0          11s   app=second-app,pod-template-hash=b846bdb8b,tier=backend
+second-app-deployment-b846bdb8b-vtm4q   1/1     Running   0          11s   app=second-app,pod-template-hash=b846bdb8b,tier=backend
+
+$ kubectl get services
+NAME         TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+backend      LoadBalancer   10.108.16.247   <pending>     80:30353/TCP   11s
+kubernetes   ClusterIP      10.96.0.1       <none>        443/TCP        6m12s
+
+$ minikube service backend --url
+http://127.0.0.1:49500
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+
+$ curl -s -m 5 http://127.0.0.1:49500 | grep -E '<h1>|<p>'
+    <h1>Привіт із Kubernetes!</h1>
+    <p>Спробуйте надіслати запит на /error і подивіться, що станеться.</p>
+    <p>Це версія 2: застосунок оновлено без зупинки сервісу.</p>
+    <p>Под, який відповів: second-app-deployment-b846bdb8b-78zjr</p>
+

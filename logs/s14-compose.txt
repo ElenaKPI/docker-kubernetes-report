@@ -1,0 +1,42 @@
+$ docker compose up -d --build 2>&1 | tail -n 12
+ Container section-14-kubernetes-networking-auth-1 Creating 
+ Container section-14-kubernetes-networking-users-1 Creating 
+ Container section-14-kubernetes-networking-tasks-1 Creating 
+ Container section-14-kubernetes-networking-users-1 Created 
+ Container section-14-kubernetes-networking-tasks-1 Created 
+ Container section-14-kubernetes-networking-auth-1 Created 
+ Container section-14-kubernetes-networking-users-1 Starting 
+ Container section-14-kubernetes-networking-auth-1 Starting 
+ Container section-14-kubernetes-networking-tasks-1 Starting 
+ Container section-14-kubernetes-networking-users-1 Started 
+ Container section-14-kubernetes-networking-auth-1 Started 
+ Container section-14-kubernetes-networking-tasks-1 Started 
+
+$ sleep 3; curl -s -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "docker123"}' http://localhost:8080/signup
+{"message":"Користувача створено!"}
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"email": "olena@example.com", "password": "docker123"}' http://localhost:8080/login
+{"token":"abc"}
+
+$ curl -s -X POST -H 'Content-Type: application/json' -H 'Authorization: Bearer abc' -d '{"title": "Перше завдання", "text": "Перевірити три API локально"}' http://localhost:8000/tasks
+{"message":"Завдання збережено.","createdTask":{"title":"Перше завдання","text":"Перевірити три API локально"}}
+
+$ curl -s -H 'Authorization: Bearer abc' http://localhost:8000/tasks
+{"message":"Завдання завантажено.","tasks":[{"title":"Перше завдання","text":"Перевірити три API локально"}]}
+
+$ docker compose down
+ Container section-14-kubernetes-networking-tasks-1 Stopping 
+ Container section-14-kubernetes-networking-users-1 Stopping 
+ Container section-14-kubernetes-networking-auth-1 Stopping 
+ Container section-14-kubernetes-networking-auth-1 Stopped 
+ Container section-14-kubernetes-networking-auth-1 Removing 
+ Container section-14-kubernetes-networking-auth-1 Removed 
+ Container section-14-kubernetes-networking-tasks-1 Stopped 
+ Container section-14-kubernetes-networking-tasks-1 Removing 
+ Container section-14-kubernetes-networking-tasks-1 Removed 
+ Container section-14-kubernetes-networking-users-1 Stopped 
+ Container section-14-kubernetes-networking-users-1 Removing 
+ Container section-14-kubernetes-networking-users-1 Removed 
+ Network section-14-kubernetes-networking_default Removing 
+ Network section-14-kubernetes-networking_default Removed 
+

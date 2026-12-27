@@ -1,0 +1,7 @@
+$ docker stop first-demo
+first-demo
+
+$ docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
+74eaaee41b70   hello-world   "/hello"   39 seconds ago   Exited (0) 38 seconds ago             elated_lewin
+

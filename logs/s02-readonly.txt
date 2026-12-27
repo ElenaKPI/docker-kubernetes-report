@@ -1,0 +1,10 @@
+# код у server.js змінено, але контейнер працює зі «знімком» коду з образу:
+$ curl -s http://localhost:3000 | grep "<h2>"
+          <h2>Моя навчальна ціль</h2>
+
+$ docker run -d -p 3001:80 9c6519145d87
+c17b930de7173d21c3b23da495f86a396e5dea6fc165e76322173cb258e5eed5
+
+$ sleep 2; curl -s http://localhost:3001 | grep "<h2>"
+          <h2>Моя навчальна ціль на цей курс</h2>
+

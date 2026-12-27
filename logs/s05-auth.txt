@@ -1,0 +1,13 @@
+# неправильний пароль:
+$ docker run --name goals-backend -d --network goals-net -p 80:80 -e MONGODB_USERNAME=olena -e MONGODB_PASSWORD=wrong goals-node
+112a19266d4de493d4301662cb02c54b476222daf6932429ae928516c3db6d08
+
+$ sleep 6; docker logs goals-backend 2>&1 | tail -4
+[nodemon] starting `node app.js`
+НЕ ВДАЛОСЯ ПІДКЛЮЧИТИСЯ ДО MONGODB
+Authentication failed.
+[nodemon] app crashed - waiting for file changes before starting...
+
+$ docker rm -f goals-backend
+goals-backend
+

@@ -1,0 +1,39 @@
+# лише зібрати образи, не запускаючи контейнери:
+$ docker compose build 2>&1 | tail -n 4
+#20 [frontend] resolving provenance for metadata file
+#20 DONE 0.0s
+ Image section-06-compose-backend Built 
+ Image section-06-compose-frontend Built 
+
+$ docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.Size}}" | grep -E "REPOSITORY|section-06"
+REPOSITORY                    TAG         SIZE
+section-06-compose-frontend   latest      462MB
+section-06-compose-backend    latest      308MB
+
+$ docker compose down -v
+ Container section-06-compose-frontend-1 Stopping 
+ Container section-06-compose-frontend-1 Stopped 
+ Container section-06-compose-frontend-1 Removing 
+ Container section-06-compose-frontend-1 Removed 
+ Container section-06-compose-backend-1 Stopping 
+ Container section-06-compose-backend-1 Stopped 
+ Container section-06-compose-backend-1 Removing 
+ Container section-06-compose-backend-1 Removed 
+ Container section-06-compose-mongodb-1 Stopping 
+ Container section-06-compose-mongodb-1 Stopped 
+ Container section-06-compose-mongodb-1 Removing 
+ Container section-06-compose-mongodb-1 Removed 
+ Volume section-06-compose_data Removing 
+ Volume section-06-compose_logs Removing 
+ Network section-06-compose_default Removing 
+ Volume section-06-compose_data Removed 
+ Volume section-06-compose_logs Removed 
+ Network section-06-compose_default Removed 
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     96dee43a06f2d0a7d631cbceb0750e1e86e104a95cd013985c067d1ae06a9c1f
+local     d6aecfb8897ed55ad18be7c06f7032481033d7fe8c5a5d11e74e0a63b94b6534
+local     data
+local     logs
+

@@ -1,0 +1,25 @@
+$ kubectl apply -f tasks-deployment.yaml -f tasks-service.yaml
+deployment.apps/tasks-deployment created
+service/tasks-service created
+
+$ sleep 8; kubectl get pods
+NAME                                READY   STATUS        RESTARTS   AGE
+auth-deployment-67cc7bf8f6-wbfnl    1/1     Running       0          13s
+tasks-deployment-cc8cf8956-b75jh    1/1     Running       0          8s
+users-deployment-5dcbd47fdb-pmwdv   2/2     Terminating   0          41s
+users-deployment-68bf6687b6-tjgwd   1/1     Running       0          13s
+
+$ minikube service tasks-service --url
+http://127.0.0.1:49920
+! Because you are using a Docker driver on darwin, the terminal needs to be open to run it.
+
+$ curl -s -m 5 -X POST -H 'Content-Type: application/json' -H 'Authorization: Bearer abc' -d '{"title": "Вивчити мережі Kubernetes", "text": "Сервіси ClusterIP і LoadBalancer, DNS кластера"}' http://127.0.0.1:49920/tasks
+{"message":"Завдання збережено.","createdTask":{"title":"Вивчити мережі Kubernetes","text":"Сервіси ClusterIP і LoadBalancer, DNS кластера"}}
+
+$ curl -s -m 5 -H 'Authorization: Bearer abc' http://127.0.0.1:49920/tasks
+{"message":"Завдання завантажено.","tasks":[{"title":"Вивчити мережі Kubernetes","text":"Сервіси ClusterIP і LoadBalancer, DNS кластера"}]}
+
+# без токена Tasks API звертається до Auth API й отримує відмову:
+$ curl -s -m 5 -H 'Authorization: Bearer wrong' http://127.0.0.1:49920/tasks
+{"message":"Токен недійсний."}
+

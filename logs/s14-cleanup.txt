@@ -1,0 +1,29 @@
+$ kubectl get deployments,services
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/auth-deployment       1/1     1            1           54s
+deployment.apps/frontend-deployment   1/1     1            1           12s
+deployment.apps/tasks-deployment      1/1     1            1           49s
+deployment.apps/users-deployment      1/1     1            1           82s
+
+NAME                       TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/auth-service       ClusterIP      10.99.156.172    <none>        80/TCP           54s
+service/frontend-service   LoadBalancer   10.107.94.160    <pending>     80:31869/TCP     12s
+service/kubernetes         ClusterIP      10.96.0.1        <none>        443/TCP          13m
+service/tasks-service      LoadBalancer   10.101.12.124    <pending>     8000:31044/TCP   49s
+service/users-service      LoadBalancer   10.111.197.159   <pending>     8080:31110/TCP   82s
+
+$ kubectl delete -f .
+deployment.apps "auth-deployment" deleted from default namespace
+service "auth-service" deleted from default namespace
+deployment.apps "frontend-deployment" deleted from default namespace
+service "frontend-service" deleted from default namespace
+deployment.apps "tasks-deployment" deleted from default namespace
+service "tasks-service" deleted from default namespace
+deployment.apps "users-deployment" deleted from default namespace
+service "users-service" deleted from default namespace
+Error from server (NotFound): error when deleting "users-deployment.yaml": deployments.apps "users-deployment" not found
+
+$ sleep 3; kubectl get deployments,services
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   13m
+

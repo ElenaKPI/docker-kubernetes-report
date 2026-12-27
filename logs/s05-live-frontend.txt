@@ -1,0 +1,8 @@
+$ docker run --name goals-frontend -d --rm -p 3000:3000 -v "$(pwd)/src:/app/src" goals-react
+8d6c8ea9c9ac13c295f6ba31d14746c2067785936f1bfc4a0f2dba1d1cce3c00
+
+# змінила заголовок у src/components/CourseGoals.jsx — сервер розробки помітив зміну:
+$ docker logs goals-frontend 2>&1 | tail -2
+  ➜  Network: http://172.17.0.2:3000/
+4:52:02 AM [vite] hmr update /src/components/CourseGoals.jsx
+

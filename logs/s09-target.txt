@@ -1,0 +1,41 @@
+$ docker build --target build -f frontend.Dockerfile -t goals-frontend:build-stage ../../section-05-multi-container/frontend
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from frontend.Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [build 5/6] COPY . .
+#6 CACHED
+#7 [build 2/6] WORKDIR /app
+#7 CACHED
+#8 [build 3/6] COPY package.json .
+#8 CACHED
+#9 [build 4/6] RUN npm install
+#9 CACHED
+#10 [build 6/6] RUN npm run build
+#10 CACHED
+#11 exporting to image
+#11 naming to docker.io/library/goals-frontend:build-stage done
+#11 DONE 0.1s
+
+$ docker run --rm goals-frontend:build-stage ls /app/build /app/build/assets
+/app/build:
+assets
+index.html
+
+/app/build/assets:
+index-B88gvaaW.css
+index-CP1kE2Vy.js
+
+$ docker run --rm goals-frontend:build-stage node --version
+v22.24.0
+
+$ docker compose -f docker-compose.prod.yaml exec frontend node --version
+OCI runtime exec failed: exec failed: unable to start container process: exec: "node": executable file not found in $PATH
+

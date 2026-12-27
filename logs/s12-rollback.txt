@@ -1,0 +1,59 @@
+$ kubectl set image deployment/first-app kub-first-app=kub-first-app:3
+deployment.apps/first-app image updated
+
+$ kubectl rollout status deployment/first-app --timeout=20s
+Waiting for deployment "first-app" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+
+$ kubectl get pods
+NAME                         READY   STATUS             RESTARTS   AGE
+first-app-69d7896cdf-9dlsc   0/1     ImagePullBackOff   0          20s
+first-app-6d4ff9b67d-sbk8l   1/1     Running            0          58s
+first-app-6d4ff9b67d-tdmv5   1/1     Running            0          59s
+first-app-6d4ff9b67d-wgdcv   1/1     Running            0          59s
+
+$ kubectl rollout undo deployment/first-app
+deployment.apps/first-app rolled back
+
+$ sleep 5; kubectl get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+first-app-6d4ff9b67d-sbk8l   1/1     Running   0          63s
+first-app-6d4ff9b67d-tdmv5   1/1     Running   0          64s
+first-app-6d4ff9b67d-wgdcv   1/1     Running   0          64s
+
+$ kubectl rollout history deployment/first-app
+deployment.apps/first-app 
+REVISION  CHANGE-CAUSE
+1         <none>
+3         <none>
+4         <none>
+
+
+$ kubectl rollout history deployment/first-app --revision=1 | grep -E "revision|Image"
+deployment.apps/first-app with revision #1
+    Image:	kub-first-app:1
+
+$ kubectl rollout undo deployment/first-app --to-revision=1
+deployment.apps/first-app rolled back
+
+$ kubectl rollout status deployment/first-app
+Waiting for deployment "first-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "first-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "first-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "first-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "first-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "first-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "first-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "first-app" rollout to finish: 1 old replicas are pending termination...
+deployment "first-app" successfully rolled out
+
+$ sleep 35; kubectl get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+first-app-6cc5db9495-57hnv   1/1     Running   0          36s
+first-app-6cc5db9495-7wkgh   1/1     Running   0          36s
+first-app-6cc5db9495-q7fsj   1/1     Running   0          36s
+
+$ curl -s -m 5 http://127.0.0.1:49412 | grep -E '<p>'
+    <p>Спробуйте надіслати запит на /error і подивіться, що станеться.</p>
+    <p>Под, який відповів: first-app-6cc5db9495-57hnv</p>
+

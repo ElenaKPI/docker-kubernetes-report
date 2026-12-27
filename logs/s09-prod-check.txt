@@ -1,0 +1,26 @@
+$ sleep 8; docker compose -f docker-compose.prod.yaml ps --format "table {{.Name}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAME                    IMAGE                         STATUS         PORTS
+goals-prod-backend-1    local/goals-backend:latest    Up 8 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+goals-prod-frontend-1   local/goals-frontend:latest   Up 8 seconds   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+goals-prod-mongodb-1    mongo:7                       Up 8 seconds   27017/tcp
+
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text": "Зібрати фронтенд багатоетапним Dockerfile"}' http://localhost/goals
+{"message":"Ціль збережено","goal":{"id":"6b30a34562900f9bf6cd2ac1","text":"Зібрати фронтенд багатоетапним Dockerfile"}}
+
+$ curl -s http://localhost/goals
+{"goals":[{"id":"6b30a34562900f9bf6cd2ac1","text":"Зібрати фронтенд багатоетапним Dockerfile"}]}
+
+$ curl -sI http://localhost:3000 | grep -i -E "^HTTP|^server"
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+
+$ docker compose -f docker-compose.prod.yaml exec frontend ls /usr/share/nginx/html /usr/share/nginx/html/assets
+/usr/share/nginx/html:
+50x.html
+assets
+index.html
+
+/usr/share/nginx/html/assets:
+index-B88gvaaW.css
+index-CP1kE2Vy.js
+

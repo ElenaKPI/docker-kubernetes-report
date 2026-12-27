@@ -1,0 +1,12 @@
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     c3bb2d8f41ce41067d17eea692421a750ded2c6ac0f96e5ba04d8eaf04ef7954
+local     df3abf063fe34be06017757497d1f6df1409e5d10972f1b375cc0fc9aecf15ad
+
+$ docker stop feedback-app
+feedback-app
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     df3abf063fe34be06017757497d1f6df1409e5d10972f1b375cc0fc9aecf15ad
+

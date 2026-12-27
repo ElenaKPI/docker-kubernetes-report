@@ -5,13 +5,14 @@
   var sections = Array.prototype.slice.call(document.querySelectorAll('.sec'));
   var lastPane = {}; // остання відкрита панель кожного розділу
 
+  // Ідентифікатори елементів мають префікси (sec-, p-), щоб адреса #s3-2
+  // не збігалася з id елемента і браузер сам не прокручував сторінку до нього.
   function show(secId, paneId, push) {
-    var sec = document.getElementById(secId) || sections[0];
-    secId = sec.id;
+    var sec = document.getElementById('sec-' + secId) || sections[0];
+    secId = sec.dataset.id;
     var panes = Array.prototype.slice.call(sec.querySelectorAll('.pane'));
-    var pane = (paneId && document.getElementById(paneId)) ||
-               (lastPane[secId] && document.getElementById(lastPane[secId])) || panes[0];
-    if (pane.parentNode.parentNode.parentNode !== sec) { pane = panes[0]; }
+    var wanted = paneId || lastPane[secId];
+    var pane = panes.filter(function (p) { return p.dataset.id === wanted; })[0] || panes[0];
 
     sections.forEach(function (s) { s.hidden = s !== sec; });
     tabs.forEach(function (t) {
@@ -21,10 +22,10 @@
     });
     panes.forEach(function (p) { p.hidden = p !== pane; });
     Array.prototype.forEach.call(sec.querySelectorAll('.side'), function (b) {
-      b.classList.toggle('active', b.dataset.pane === pane.id);
+      b.classList.toggle('active', b.dataset.pane === pane.dataset.id);
     });
-    lastPane[secId] = pane.id;
-    if (push) { history.replaceState(null, '', '#' + pane.id); }
+    lastPane[secId] = pane.dataset.id;
+    if (push) { history.replaceState(null, '', '#' + pane.dataset.id); }
   }
 
   tabs.forEach(function (t) {
@@ -49,8 +50,6 @@
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
-  // після початкового завантаження з #адресою не «стрибаємо» вниз до панелі
-  if (location.hash) { setTimeout(function () { window.scrollTo(0, 0); }, 0); }
 
   // Висота панелі вкладок потрібна, щоб «липке» бічне меню не ховалося під нею
   function measureTabs() {

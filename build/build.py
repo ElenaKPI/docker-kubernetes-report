@@ -303,10 +303,10 @@ def build():
             pid = f'{sid}-{k}'
             side.append(f'<button class="side {p["kind"]}" data-pane="{pid}">{esc(p["label"])}</button>')
             kicker = '' if p['kind'] in ('toc', 'tests') else f'<p class="kicker">{esc(p["label"])}</p>'
-            panes.append(f'<article class="pane" id="{pid}" hidden>{kicker}'
+            panes.append(f'<article class="pane" id="p-{pid}" data-id="{pid}" hidden>{kicker}'
                          f'<h2>{inline(p["title"])}</h2>{p["html"]}</article>')
         bodies.append(
-            f'<section class="sec" id="{sid}" hidden>'
+            f'<section class="sec" id="sec-{sid}" data-id="{sid}" hidden>'
             f'<header class="sechead"><span class="secno">Розділ {s["n"]}</span>'
             f'<h1>{esc(s["en"])}</h1><p>{esc(s["uk"])}</p></header>'
             f'<div class="layout"><nav class="sidenav" aria-label="Зміст розділу">{"".join(side)}</nav>'
@@ -325,6 +325,11 @@ def build():
     }
     for k, v in repl.items():
         page = page.replace(k, v)
+    # версія в адресі стилів і скрипта, щоб браузер не брав застарілі файли з кешу
+    import hashlib
+    for asset in ('assets/style.css', 'assets/app.js'):
+        ver = hashlib.md5((ROOT / asset).read_bytes()).hexdigest()[:8]
+        page = page.replace(f'"{asset}"', f'"{asset}?v={ver}"')
     (ROOT / 'index.html').write_text(page, encoding='utf-8')
     print(f'index.html: {len(page) // 1024} КБ, розділів: {len(sections)}')
     if warnings:

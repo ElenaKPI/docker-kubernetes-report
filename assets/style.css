@@ -57,7 +57,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; }
 .sechead p { margin: 0; color: var(--muted); flex-basis: 100%; }
 .secno { font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
 .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 20px; align-items: start; }
-.sidenav { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 64px; }
+.sidenav { display: flex; flex-direction: column; gap: 10px; position: sticky; top: calc(var(--tabs-h, 112px) + 6px); }
 .side {
   font: inherit; font-weight: 600; font-size: 0.92rem; text-align: left; cursor: pointer;
   padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 12px;

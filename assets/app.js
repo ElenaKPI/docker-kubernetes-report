@@ -30,7 +30,7 @@
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       show(t.dataset.sec, null, true);
-      window.scrollTo({ top: document.querySelector('.tabs').offsetTop - 8 });
+      window.scrollTo({ top: Math.min(window.scrollY, document.querySelector('.tabs').offsetTop) });
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.side'), function (b) {
@@ -51,6 +51,13 @@
   fromHash();
   // після початкового завантаження з #адресою не «стрибаємо» вниз до панелі
   if (location.hash) { setTimeout(function () { window.scrollTo(0, 0); }, 0); }
+
+  // Висота панелі вкладок потрібна, щоб «липке» бічне меню не ховалося під нею
+  function measureTabs() {
+    document.documentElement.style.setProperty('--tabs-h', document.querySelector('.tabs').offsetHeight + 'px');
+  }
+  window.addEventListener('resize', measureTabs);
+  measureTabs();
 
   // Знімки, які додаються вручну: якщо файлу ще немає — показуємо підписану рамку
   Array.prototype.forEach.call(document.querySelectorAll('img[data-placeholder]'), function (img) {

@@ -49,6 +49,20 @@ Kubernetes || 11–15 || Архітектура кластера, Deployment і 
 
 @rcode docker-compose.yaml
 
+@h Образ звіту на Docker Hub
+
+Образ надіслала до реєстру під іменем `olenakpi41/docker-kubernetes-report:1` — у файлі Compose вище вказано вже це ім'я.
+
+@log s16-hub-push
+
+Мій комп'ютер має процесор архітектури arm64, тому і зібраний на ньому образ — лише для `linux/arm64`. На звичайному ПК чи сервері (amd64) такий образ не запуститься. Тому зібрала образ одразу для двох архітектур і надіслала його однією командою `docker buildx build --platform ... --push`: у реєстрі під одним тегом лежать обидва варіанти, і Docker сам обирає потрібний.
+
+@log s16-hub-multiarch
+
+Образ доступний усім: [hub.docker.com/r/olenakpi41/docker-kubernetes-report](https://hub.docker.com/r/olenakpi41/docker-kubernetes-report). Запустити звіт на будь-якому комп'ютері з Docker можна однією командою: `docker run -d -p 8080:80 olenakpi41/docker-kubernetes-report:1`. Після кожного оновлення звіту образ збирається й надсилається заново з тим самим тегом, тому його дайджест у реєстрі новіший, ніж у записах вище.
+
+@img s16-hub.png | https://hub.docker.com/r/olenakpi41/docker-kubernetes-report/tags | Образ звіту в реєстрі Docker Hub: один тег, два варіанти — `linux/amd64` і `linux/arm64`.
+
 @task Звіт у кластері Kubernetes: Deployment і Service
 Той самий образ розгорнула в кластері minikube декларативним способом — як у розділі 12.
 
@@ -61,9 +75,17 @@ Kubernetes || 11–15 || Архітектура кластера, Deployment і 
 
 @h Розгортання
 
+Спершу, поки не було облікового запису Docker Hub, образ потрапляв у кластер із локального Docker командою `minikube image load`, а в маніфесті стояло ім'я `docker-kubernetes-report:1` — це видно в записі нижче. У маніфесті вище вже остаточний варіант: образ із Docker Hub.
+
 @log s16-k8s
 
 @img s16-k8s.png | http://127.0.0.1:50309 | Цей звіт, розгорнутий у Kubernetes: його віддають два поди за одним сервісом.
+
+@h Перехід на образ із Docker Hub
+
+Після публікації образу змінила в `k8s/deployment.yaml` поле `image` на `olenakpi41/docker-kubernetes-report:1` і застосувала маніфест ще раз. Kubernetes поступово замінив поди, а образ для них кластер завантажив із реєстру сам — так, як це зроблено в курсі.
+
+@log s16-hub-k8s
 
 @h Перевірка можливостей Kubernetes на власному застосунку
 
@@ -92,10 +114,20 @@ Kubernetes || 11–15 || Архітектура кластера, Deployment і 
 
 @table Середовище | Адреса | Примітка
 GitHub Pages || [elenakpi.github.io/docker-kubernetes-report](https://elenakpi.github.io/docker-kubernetes-report/) || Доступний усім за посиланням
-Docker (локально) || `http://localhost:8080` || Контейнер `report` з образу `docker-kubernetes-report:1` на моєму комп'ютері
-Kubernetes (локально) || адреса з `minikube service report-service --url` || Deployment `report-deployment` у кластері minikube на моєму комп'ютері
+Docker Hub || [hub.docker.com/r/olenakpi41/docker-kubernetes-report](https://hub.docker.com/r/olenakpi41/docker-kubernetes-report) || Образ звіту в реєстрі: `docker run -d -p 8080:80 olenakpi41/docker-kubernetes-report:1`
+Docker (локально) || `http://localhost:8080` || Контейнер `report` з цього образу на моєму комп'ютері
+Kubernetes (локально) || адреса з `minikube service report-service --url` || Deployment `report-deployment` (2 репліки) у кластері minikube на моєму комп'ютері; образ кластер завантажує з Docker Hub
 
-@pending Образ звіту ще не надіслано на Docker Hub (немає облікового запису), тому посилання на образ у реєстрі з'явиться тут пізніше. Локальні розгортання в Docker і Kubernetes доступні лише з мого комп'ютера.
+@note Контейнер Docker і кластер Kubernetes працюють на моєму комп'ютері, тому їхні адреси відкриваються лише з нього. Зовні доступні сторінка на GitHub Pages і образ на Docker Hub, з якого звіт можна запустити де завгодно.
+
+@h Усі образи, опубліковані на Docker Hub
+
+@table Образ | Розділ | Посилання
+`olenakpi41/node-hello-world:1` || 2 || [hub.docker.com/r/olenakpi41/node-hello-world](https://hub.docker.com/r/olenakpi41/node-hello-world)
+`olenakpi41/node-dep-example` || 9 || [hub.docker.com/r/olenakpi41/node-dep-example](https://hub.docker.com/r/olenakpi41/node-dep-example)
+`olenakpi41/docker-kubernetes-report:1` || 16 || [hub.docker.com/r/olenakpi41/docker-kubernetes-report](https://hub.docker.com/r/olenakpi41/docker-kubernetes-report)
+
+Образи розділів 2 і 9 зібрано лише для `linux/arm64` (архітектура мого комп'ютера); образ звіту — для `linux/amd64` і `linux/arm64`.
 
 @extra Сертифікат
 Сертифікат про завершення курсу видає Udemy після перегляду всіх лекцій.

@@ -5,11 +5,12 @@
 #   build/rec.sh [-a] [-C тека] [-m макс_рядків] <id> 'команда 1' 'команда 2' ...
 #     -a  дописати до наявного файлу      -C  робоча тека для команд
 #     -b  стислий вивід docker build (без рядків перебігу завантаження шарів)
+#     -p  стислий вивід docker push / pull (без проміжних рядків Waiting, Downloading тощо)
 #     -m  скільки рядків виводу однієї команди залишати (за замовчуванням 30)
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APPEND=0; DIR="$PWD"; MAX=30; BUILD=0
-while getopts "abC:m:" opt; do
-  case $opt in a) APPEND=1 ;; b) BUILD=1 ;; C) DIR="$OPTARG" ;; m) MAX="$OPTARG" ;; esac
+APPEND=0; DIR="$PWD"; MAX=30; BUILD=0; PUSH=0
+while getopts "abpC:m:" opt; do
+  case $opt in a) APPEND=1 ;; b) BUILD=1 ;; p) PUSH=1 ;; C) DIR="$OPTARG" ;; m) MAX="$OPTARG" ;; esac
 done
 shift $((OPTIND - 1))
 ID="$1"; shift
@@ -23,6 +24,7 @@ for CMD in "$@"; do
     | perl -pe 's/\e\[[0-9;?]*[A-Za-z]//g; s/\e\][^\a]*\a//g; s/^.*\r(?!$)//; s/\r$//' \
     | sed -e "s|$HOME|~|g" \
     | if [ "$BUILD" = 1 ]; then grep -v -E '^$|^#[0-9]+ (sha256:|extracting|resolve |transferring|exporting (manifest|config|attestation|layers)|unpacking|naming to .* [0-9.]+s$)|^#[0-9]+ \\.\\.\\.$'; else cat; fi \
+    | if [ "$PUSH" = 1 ]; then grep -v -E '^[0-9a-f]{12}: (Waiting|Preparing|Pushing|Pulling fs layer|Downloading|Verifying Checksum|Download complete|Extracting|Retrying)'; else cat; fi \
     | awk -v max="$MAX" '
         { line[NR] = $0 }
         END {

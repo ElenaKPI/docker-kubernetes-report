@@ -13,7 +13,7 @@
     <p class="subject">«Інфраструктура програмного забезпечення Web застосувань»</p>
     <p class="course">Курс «Docker &amp; Kubernetes: The Practical Guide»</p>
     <p class="student">Студентки гр. ЗПІ-зп41 Руських Олени</p>
-    <p class="links"><a href="https://github.com/ElenaKPI/docker-kubernetes-practice" target="_blank" rel="noopener">Репозиторій практичних завдань</a><a href="https://github.com/ElenaKPI/docker-kubernetes-report" target="_blank" rel="noopener">Репозиторій звіту</a></p>
+    <p class="links"><a href="https://github.com/ElenaKPI/docker-kubernetes-practice" target="_blank" rel="noopener">Репозиторій практичних завдань</a><a href="https://github.com/ElenaKPI/docker-kubernetes-report" target="_blank" rel="noopener">Репозиторій звіту</a><a href="https://hub.docker.com/u/olenakpi41" target="_blank" rel="noopener">Образи на Docker Hub</a></p>
   </div>
   <figure class="photo">
     <img src="img/photo.jpg" alt="Фото студентки" data-placeholder="ФОТО" data-file="img/photo.jpg">
@@ -988,8 +988,63 @@ nodeapp
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES</pre></figure></article><article class="pane" id="p-s2-5" data-id="s2-5" hidden><p class="kicker">Практичне завдання № 5</p><h2>Обмін образами: Docker Hub (push і pull)</h2><p>Завдання за лекціями «Sharing Images — Overview», «Pushing Images to DockerHub» та «Pulling &amp; Using Shared Images».</p>
 <p>Поділитися застосунком можна двома способами: передати <code>Dockerfile</code> разом із кодом (тоді отримувач сам збирає образ) або передати готовий образ через реєстр. Другий спосіб зручніший: отримувачу потрібна лише одна команда.</p>
 <h3>Як це робиться</h3>
-<ul><li>На Docker Hub створюється репозиторій, наприклад <code>користувач/node-hello-world</code>.</li><li>Локальний образ отримує таке саме ім'я: <code>docker tag node-demo:1 користувач/node-hello-world:1</code> (або одразу збирається з ним через <code>-t</code>).</li><li><code>docker login</code> — вхід до облікового запису.</li><li><code>docker push користувач/node-hello-world:1</code> надсилає образ. Передаються лише ті шари, яких ще немає в реєстрі: шари базового образу <code>node</code> Docker Hub уже має.</li><li><code>docker pull користувач/node-hello-world:1</code> завантажує образ на будь-якій машині. <code>docker run</code> зробить це сам, якщо образу немає локально, але <strong>не перевіряє</strong>, чи з'явилася в реєстрі новіша версія — для оновлення потрібен явний <code>docker pull</code>.</li></ul>
-<div class="pending"><strong>Крок ще не виконано.</strong> Надсилання образу на Docker Hub (<code>docker tag</code>, <code>docker login</code>, <code>docker push</code>) і завантаження з нього (<code>docker pull</code>) буде виконано після створення облікового запису Docker Hub; тут з'являться вивід команд і посилання на репозиторій образу.</div></article><article class="pane" id="p-s2-6" data-id="s2-6" hidden><h2>Тести розділу</h2><p>У розділі два тести: № 1 «Images &amp; Containers» (після лекції «A First Summary») і № 2 «Managing Images &amp; Containers» (наприкінці розділу).</p>
+<ul><li>На Docker Hub створюється репозиторій, у моєму випадку <code>olenakpi41/node-hello-world</code>.</li><li>Локальний образ отримує таке саме ім'я: <code>docker tag node-demo:1 olenakpi41/node-hello-world:1</code> (або одразу збирається з ним через <code>-t</code>).</li><li><code>docker login</code> — вхід до облікового запису.</li><li><code>docker push olenakpi41/node-hello-world:1</code> надсилає образ. Передаються лише ті шари, яких ще немає в реєстрі: шари базового образу <code>node</code> Docker Hub уже має.</li><li><code>docker pull olenakpi41/node-hello-world:1</code> завантажує образ на будь-якій машині. <code>docker run</code> зробить це сам, якщо образу немає локально, але <strong>не перевіряє</strong>, чи з'явилася в реєстрі новіша версія — для оновлення потрібен явний <code>docker pull</code>.</li></ul>
+<h3>Надсилання образу (push)</h3>
+<p>Обліковий запис на Docker Hub — <code>olenakpi41</code>. Вхід виконала командою <code>docker login</code>: вона показує одноразовий код, який підтверджується в браузері. Окремо створювати репозиторій не довелося — Docker Hub створив його під час першого <code>docker push</code>.</p>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="tc"># Локальний образ отримує ім’я у форматі «обліковий запис/репозиторій:тег»</span>
+<span class="p">$</span> <span class="cmd">docker tag node-demo:1 olenakpi41/node-hello-world:1</span>
+
+<span class="p">$</span> <span class="cmd">docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.Size}}" | grep -E "REPOSITORY|node-"</span>
+REPOSITORY                    TAG         IMAGE ID       SIZE
+node-demo                     1           e842ab36db3a   253MB
+olenakpi41/node-hello-world   1           e842ab36db3a   253MB
+
+<span class="p">$</span> <span class="cmd">docker push olenakpi41/node-hello-world:1</span>
+The push refers to repository [docker.io/olenakpi41/node-hello-world]
+<span class="tc"># … проміжні рядки перебігу («Waiting») пропущено …</span>
+ca0cd44826f1: Mounted from library/node
+a41bd753a09b: Mounted from library/node
+e798ed349ecc: Pushed
+513f5a62f030: Pushed
+54e3955290fb: Mounted from library/node
+81daae83be7b: Pushed
+767e836f4d47: Pushed
+36003e031e19: Pushed
+1: digest: sha256:e842ab36db3a1db88f9574b2fc14d392c0484b5c535f601460fea8c8c327abd8 size: 856</pre></figure>
+<p>Шари базового образу <code>node</code> не передавалися («Mounted from library/node») — Docker Hub уже має їх; надіслано лише шари з моїм кодом і залежностями.</p>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">https://hub.docker.com/r/olenakpi41/node-hello-world/tags</span></div><img loading="lazy" src="img/s02-hub.png" alt="Репозиторій образу на Docker Hub: тег `1` і команда для завантаження."><figcaption>Репозиторій образу на Docker Hub: тег <code>1</code> і команда для завантаження.</figcaption></figure>
+<h3>Завантаження образу (pull)</h3>
+<p>Щоб переконатися, що образ справді береться з реєстру, видалила його локально, завантажила з Docker Hub і запустила контейнер.</p>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="tc"># Видаляю локальні копії образу, щоб перевірити завантаження з реєстру</span>
+<span class="p">$</span> <span class="cmd">docker rmi node-demo:1 olenakpi41/node-hello-world:1</span>
+Untagged: node-demo:1
+Untagged: olenakpi41/node-hello-world:1
+Deleted: sha256:e842ab36db3a1db88f9574b2fc14d392c0484b5c535f601460fea8c8c327abd8
+
+<span class="p">$</span> <span class="cmd">docker pull olenakpi41/node-hello-world:1</span>
+1: Pulling from olenakpi41/node-hello-world
+513f5a62f030: Already exists
+36003e031e19: Already exists
+767e836f4d47: Already exists
+81daae83be7b: Already exists
+513f5a62f030: Pull complete
+767e836f4d47: Pull complete
+36003e031e19: Pull complete
+81daae83be7b: Pull complete
+Digest: sha256:e842ab36db3a1db88f9574b2fc14d392c0484b5c535f601460fea8c8c327abd8
+Status: Downloaded newer image for olenakpi41/node-hello-world:1
+docker.io/olenakpi41/node-hello-world:1
+
+<span class="p">$</span> <span class="cmd">docker run -d --rm --name hub-demo -p 3000:80 olenakpi41/node-hello-world:1</span>
+b6d40c46873cd4257be94d166d1b9c114cd5cebcc1da3889cc18dbafcd4c1642
+
+<span class="p">$</span> <span class="cmd">sleep 2; curl -s --noproxy "*" http://localhost:3000 | grep -o "&lt;h2&gt;.*&lt;/h2&gt;\|&lt;title&gt;.*&lt;/title&gt;" | head -3</span>
+&lt;title&gt;Моя навчальна ціль&lt;/title&gt;
+&lt;h2&gt;Моя навчальна ціль&lt;/h2&gt;
+
+<span class="p">$</span> <span class="cmd">docker stop hub-demo</span>
+hub-demo</pre></figure>
+<p>Образ доступний усім: <a href="https://hub.docker.com/r/olenakpi41/node-hello-world" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/node-hello-world</a>. Будь-хто може запустити застосунок однією командою <code>docker run -p 3000:80 olenakpi41/node-hello-world:1</code>.</p></article><article class="pane" id="p-s2-6" data-id="s2-6" hidden><h2>Тести розділу</h2><p>У розділі два тести: № 1 «Images &amp; Containers» (після лекції «A First Summary») і № 2 «Managing Images &amp; Containers» (наприкінці розділу).</p>
 <figure class="shot"><img loading="lazy" src="img/tests/quiz-1.png" alt="Тест № 1 «Images &amp; Containers» — результат проходження" data-placeholder="Тест № 1 «Images &amp; Containers» — результат проходження" data-file="img/tests/quiz-1.png"><figcaption>Тест № 1 «Images &amp; Containers» — результат проходження</figcaption></figure>
 <figure class="shot"><img loading="lazy" src="img/tests/quiz-2.png" alt="Тест № 2 «Managing Images &amp; Containers» — результат проходження" data-placeholder="Тест № 2 «Managing Images &amp; Containers» — результат проходження" data-file="img/tests/quiz-2.png"><figcaption>Тест № 2 «Managing Images &amp; Containers» — результат проходження</figcaption></figure></article></div></div></section>
 <section class="sec" id="sec-s3" data-id="s3" hidden><header class="sechead"><span class="secno">Розділ 3</span><h1>Managing Data &amp; Working with Volumes</h1><p>Керування даними: томи, bind mount, змінні оточення</p></header><div class="layout"><nav class="sidenav" aria-label="Зміст розділу"><button class="side toc" data-pane="s3-0">Зміст курсу</button><button class="side task" data-pane="s3-1">Практичне завдання № 1</button><button class="side task" data-pane="s3-2">Практичне завдання № 2</button><button class="side task" data-pane="s3-3">Практичне завдання № 3</button><button class="side task" data-pane="s3-4">Практичне завдання № 4</button><button class="side task" data-pane="s3-5">Практичне завдання № 5</button><button class="side tests" data-pane="s3-6">Тести</button></nav><div class="panes"><article class="pane" id="p-s3-0" data-id="s3-0" hidden><h2>Зміст розділу</h2><p>Розділ відповідає на запитання: де живуть дані контейнеризованого застосунку і як зробити, щоб вони не зникали разом із контейнером.</p>
@@ -2890,7 +2945,7 @@ CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS 
 <p>Базу даних <strong>можна</strong> тримати в контейнері, але в продакшені це означає самостійно дбати про масштабування, резервні копії та доступність. Тому в курсі базу переносять у керований сервіс MongoDB Atlas, а в контейнерах залишають лише застосунок.</p>
 <h3>Багатоетапне збирання (multi-stage build)</h3>
 <p>Один <code>Dockerfile</code> може містити кілька етапів <code>FROM</code>. Перший етап збирає застосунок (потребує NodeJS і всіх залежностей), другий бере з першого <strong>лише результат</strong> і кладе його в мінімальний образ із вебсервером. Проміжний етап у фінальний образ не потрапляє, тому той маленький і не містить інструментів розробки.</p>
-<div class="note"><strong>Про AWS.</strong> Лекції про EC2, ECS, балансувальник навантаження, EFS та MongoDB Atlas я опрацювала як теорію (конспект — у завданні № 5), але в хмарі AWS їх <strong>не виконувала</strong>: це платні сервіси, що потребують банківської картки. Практично виконано те, що не залежить від хмари: продакшен-образи, багатоетапне збирання і запуск багатоконтейнерного застосунку в продакшен-режимі. Кроки з реєстром Docker Hub (завдання № 2 і № 3) позначені як ще не виконані.</div><h3>Лекції розділу</h3><p class="lecmeta">Лекцій і статей: 39 · відео ≈ 235 хв</p><ol class="lectures"><li class="lec"><span class="n">124</span><span class="t">Module Introduction</span><span class="badge">Лекція</span><span class="d">4 хв</span></li>
+<div class="note"><strong>Про AWS.</strong> Лекції про EC2, ECS, балансувальник навантаження, EFS та MongoDB Atlas я опрацювала як теорію (конспект — у завданні № 5), але в хмарі AWS їх <strong>не виконувала</strong>: це платні сервіси, що потребують банківської картки. Практично виконано те, що не залежить від хмари: продакшен-образи, надсилання їх на Docker Hub, запуск та оновлення застосунку на окремій Linux-машині (замість EC2 — друга віртуальна машина на моєму комп'ютері), багатоетапне збирання і запуск багатоконтейнерного застосунку в продакшен-режимі.</div><h3>Лекції розділу</h3><p class="lecmeta">Лекцій і статей: 39 · відео ≈ 235 хв</p><ol class="lectures"><li class="lec"><span class="n">124</span><span class="t">Module Introduction</span><span class="badge">Лекція</span><span class="d">4 хв</span></li>
 <li class="lec"><span class="n">125</span><span class="t">From Development To Production</span><span class="badge">Лекція</span><span class="d">7 хв</span></li>
 <li class="lec"><span class="n">126</span><span class="t">Deployment Process &amp; Providers</span><span class="badge">Лекція</span><span class="d">6 хв</span></li>
 <li class="lec"><span class="n">127</span><span class="t">Getting Started With An Example</span><span class="badge">Лекція</span><span class="d">4 хв</span></li>
@@ -2955,7 +3010,7 @@ app.listen(80);</code></pre></figure>
     &lt;main&gt;
       &lt;h1&gt;Це працює!&lt;/h1&gt;
       &lt;p&gt;Застосунок запущено з продакшен-образу: увесь код усередині, жодного bind mount.&lt;/p&gt;
-      &lt;p class="version"&gt;Версія образу: 1&lt;/p&gt;
+      &lt;p class="version"&gt;Версія образу: 2 — оновлено через Docker Hub&lt;/p&gt;
     &lt;/main&gt;
   &lt;/body&gt;
 &lt;/html&gt;</code></pre></figure>
@@ -2975,7 +3030,7 @@ app.listen(80);</code></pre></figure>
 <span class="k">CMD</span> ["node", "app.js"]</code></pre></figure>
 <p>У <code>Dockerfile</code> немає нічого «для розробки»: код потрапляє в образ через <code>COPY</code>, сервер запускається звичайним <code>node</code>, без <code>nodemon</code>.</p>
 <h3>Збирання й локальна перевірка</h3>
-<p>Образ отримав ім'я й тег версії. Щоб надіслати його на Docker Hub, до імені додається обліковий запис: <code>користувач/node-dep-example:1</code>.</p>
+<p>Образ отримав ім'я й тег версії. Щоб надіслати його на Docker Hub, до імені додається обліковий запис: <code>olenakpi41/node-dep-example</code>.</p>
 <figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="p">$</span> <span class="cmd">docker build -t node-dep-example:1 .</span>
 #0 building with "colima" instance using docker driver
 #1 [internal] load build definition from Dockerfile
@@ -3013,16 +3068,134 @@ node-dep   node-dep-example:1   0.0.0.0:80-&gt;80/tcp, [::]:80-&gt;80/tcp
 
 <span class="p">$</span> <span class="cmd">docker stop node-dep</span>
 node-dep</pre></figure>
-<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">http://localhost</span></div><img loading="lazy" src="img/s09-local.png" alt="Застосунок, запущений із продакшен-образу на моєму комп'ютері."><figcaption>Застосунок, запущений із продакшен-образу на моєму комп'ютері.</figcaption></figure></article><article class="pane" id="p-s9-2" data-id="s9-2" hidden><p class="kicker">Практичне завдання № 2</p><h2>Розгортання на віддаленій машині через Docker Hub</h2><p>Завдання за лекціями «Connecting to an EC2 Instance», «Installing Docker on a Virtual Machine», «Pushing our local Image to the Cloud» та «Running &amp; Publishing the App (on EC2)».</p>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">http://localhost</span></div><img loading="lazy" src="img/s09-local.png" alt="Застосунок, запущений із продакшен-образу на моєму комп'ютері."><figcaption>Застосунок, запущений із продакшен-образу на моєму комп'ютері.</figcaption></figure>
+<div class="note">У лістингу <code>welcome.html</code> вище вже стоїть «Версія образу: 2» — цей рядок я змінила пізніше, у завданні № 3. На момент цього запуску там було «Версія образу: 1», як видно з виводу та знімка екрана.</div></article><article class="pane" id="p-s9-2" data-id="s9-2" hidden><p class="kicker">Практичне завдання № 2</p><h2>Розгортання на віддаленій машині через Docker Hub</h2><p>Завдання за лекціями «Connecting to an EC2 Instance», «Installing Docker on a Virtual Machine», «Pushing our local Image to the Cloud» та «Running &amp; Publishing the App (on EC2)».</p>
 <h3>Послідовність дій із курсу</h3>
-<ul><li>На своєму комп'ютері: <code>docker tag node-dep-example:1 користувач/node-dep-example:1</code> і <code>docker push користувач/node-dep-example:1</code>.</li><li>Під'єднатися до віддаленої машини через SSH і встановити на ній Docker.</li><li>На віддаленій машині: <code>docker run -d --rm -p 80:80 користувач/node-dep-example:1</code> — образ завантажиться з Docker Hub автоматично.</li><li>Відкрити порт 80 для вхідних запитів (в AWS — правило групи безпеки) і перевірити застосунок за публічною IP-адресою машини.</li></ul>
+<ul><li>На своєму комп'ютері: <code>docker tag node-dep-example:1 olenakpi41/node-dep-example</code> і <code>docker push olenakpi41/node-dep-example</code>.</li><li>Під'єднатися до віддаленої машини через SSH і встановити на ній Docker.</li><li>На віддаленій машині: <code>docker run -d --rm -p 80:80 olenakpi41/node-dep-example</code> — образ завантажиться з Docker Hub автоматично.</li><li>Відкрити порт 80 для вхідних запитів (в AWS — правило групи безпеки) і перевірити застосунок за публічною IP-адресою машини.</li></ul>
 <p>Вихідний код на сервер не копіюється і нічого там не збирається — туди потрапляє лише готовий образ.</p>
-<div class="pending"><strong>Крок ще не виконано.</strong> Цей крок потребує облікового запису Docker Hub. Після його створення образ буде надіслано до реєстру, завантажено й запущено на окремій Linux-машині (замість платного AWS EC2); тут з'являться вивід команд і знімок екрана.</div></article><article class="pane" id="p-s9-3" data-id="s9-3" hidden><p class="kicker">Практичне завдання № 3</p><h2>Оновлення розгорнутого застосунку</h2><p>Завдання за лекціями «Managing &amp; Updating the Container / Image» та «Disadvantages of our Current Approach».</p>
+<h3>Надсилання образу на Docker Hub</h3>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="p">$</span> <span class="cmd">docker tag node-dep-example:1 olenakpi41/node-dep-example</span>
+
+<span class="p">$</span> <span class="cmd">docker push olenakpi41/node-dep-example</span>
+Using default tag: latest
+The push refers to repository [docker.io/olenakpi41/node-dep-example]
+767e836f4d47: Mounted from olenakpi41/node-hello-world
+a41bd753a09b: Mounted from olenakpi41/node-hello-world
+ca0cd44826f1: Mounted from olenakpi41/node-hello-world
+54e3955290fb: Mounted from olenakpi41/node-hello-world
+13e0f9458c59: Mounted from olenakpi41/node-hello-world
+9d1405df9078: Pushed
+6aa26ea1ab58: Pushed
+5ba99af83e29: Pushed
+22ec284a6beb: Pushed
+latest: digest: sha256:ec24144a78a7f825c3a20fcd56d41b78de6449a8f1f912b7f8a90e1ae247cdb9 size: 856</pre></figure>
+<p>Образ опубліковано: <a href="https://hub.docker.com/r/olenakpi41/node-dep-example" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/node-dep-example</a>. Тег не вказано, тому Docker використав типовий — <code>latest</code>, як у курсі.</p>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">https://hub.docker.com/r/olenakpi41/node-dep-example/tags</span></div><img loading="lazy" src="img/s09-hub.png" alt="Репозиторій образу на Docker Hub."><figcaption>Репозиторій образу на Docker Hub.</figcaption></figure>
+<h3>Віддалена машина</h3>
+<div class="note"><strong>Замість AWS EC2.</strong> У курсі віддаленою машиною є екземпляр EC2 (платний сервіс AWS). Я взяла окрему віртуальну машину з Ubuntu Linux і власним Docker Engine — другий профіль Colima з іменем <code>remote</code> (<code>colima start remote --cpu 1 --memory 2 --disk 10</code>). Вона працює на моєму комп'ютері, тому публічної IP-адреси не має: Colima прокидає її порт 80 на <code>localhost</code>. Усе інше — як у курсі: на машині немає ні вихідного коду, ні образу; я під'єднуюся до неї через SSH (<code>colima ssh -p remote</code>), а застосунок потрапляє туди лише з Docker Hub.</div>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="tc"># «Віддалена машина» — окрема віртуальна машина Linux (профіль Colima «remote»); під’єднання до неї — через SSH</span>
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- sh -c "hostname; grep PRETTY_NAME /etc/os-release; docker --version"</span>
+colima-remote
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+Docker version 29.5.2, build 79eb04c
+
+<span class="tc"># На цій машині немає ні коду застосунку, ні жодного образу</span>
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- docker images</span>
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+<span class="tc"># Запуск: образу локально немає, тому Docker сам завантажує його з Docker Hub</span>
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- docker run -d --rm --name node-dep -p 80:80 olenakpi41/node-dep-example</span>
+Unable to find image 'olenakpi41/node-dep-example:latest' locally
+latest: Pulling from olenakpi41/node-dep-example
+a41bd753a09b: Pull complete
+54e3955290fb: Pull complete
+767e836f4d47: Pull complete
+9d1405df9078: Pull complete
+ca0cd44826f1: Pull complete
+13e0f9458c59: Pull complete
+5ba99af83e29: Pull complete
+22ec284a6beb: Pull complete
+Digest: sha256:ec24144a78a7f825c3a20fcd56d41b78de6449a8f1f912b7f8a90e1ae247cdb9
+Status: Downloaded newer image for olenakpi41/node-dep-example:latest
+ca9ebc31a88d2b8c96b3ade31e66a948371485f74fd7135144d06cffa5826efa
+
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"</span>
+NAMES      IMAGE                         STATUS                  PORTS
+node-dep   olenakpi41/node-dep-example   Up Less than a second   0.0.0.0:80-&gt;80/tcp, [::]:80-&gt;80/tcp
+
+<span class="tc"># Перевірка з мого комп’ютера: порт 80 віддаленої машини</span>
+<span class="p">$</span> <span class="cmd">sleep 2; curl -s --noproxy "*" http://localhost | grep -E "&lt;h1&gt;|&lt;p"</span>
+      &lt;h1&gt;Це працює!&lt;/h1&gt;
+      &lt;p&gt;Застосунок запущено з продакшен-образу: увесь код усередині, жодного bind mount.&lt;/p&gt;
+      &lt;p class="version"&gt;Версія образу: 1&lt;/p&gt;</pre></figure>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">http://localhost</span></div><img loading="lazy" src="img/s09-remote.png" alt="Застосунок працює на віддаленій машині: образ завантажено з Docker Hub."><figcaption>Застосунок працює на віддаленій машині: образ завантажено з Docker Hub.</figcaption></figure></article><article class="pane" id="p-s9-3" data-id="s9-3" hidden><p class="kicker">Практичне завдання № 3</p><h2>Оновлення розгорнутого застосунку</h2><p>Завдання за лекціями «Managing &amp; Updating the Container / Image» та «Disadvantages of our Current Approach».</p>
 <h3>Послідовність дій із курсу</h3>
-<ul><li>Змінити код, зібрати образ заново і надіслати його: <code>docker build</code>, <code>docker push</code>.</li><li>На сервері: <code>docker pull користувач/node-dep-example</code> — обов'язково явно, бо <code>docker run</code> не перевіряє, чи оновився образ у реєстрі.</li><li>Зупинити старий контейнер і запустити новий.</li></ul>
+<ul><li>Змінити код, зібрати образ заново і надіслати його: <code>docker build</code>, <code>docker push</code>.</li><li>На сервері: <code>docker pull olenakpi41/node-dep-example</code> — обов'язково явно, бо <code>docker run</code> не перевіряє, чи оновився образ у реєстрі.</li><li>Зупинити старий контейнер і запустити новий.</li></ul>
 <h3>Недоліки ручного підходу</h3>
 <p>Сервер повністю на моїй відповідальності: його треба створити й налаштувати, стежити за оновленнями системи та безпекою, а під час оновлення застосунку він короткий час недоступний. Саме тому далі в курсі переходять до керованих сервісів, а потім — до Kubernetes.</p>
-<div class="pending"><strong>Крок ще не виконано.</strong> Оновлення через реєстр буде виконано разом із попереднім завданням після створення облікового запису Docker Hub.</div></article><article class="pane" id="p-s9-4" data-id="s9-4" hidden><p class="kicker">Практичне завдання № 4</p><h2>Багатоконтейнерний застосунок у продакшен-режимі: багатоетапне збирання</h2><p>Завдання за лекціями «Preparing a Multi-Container App», «Creating a "build-only" Container», «Introducing Multi-Stage Builds», «Building a Multi-Stage Image» та «Understanding Multi-Stage Build Targets».</p>
+<h3>Виконання</h3>
+<p>У файлі <code>welcome.html</code> змінила рядок із версією, зібрала образ заново й надіслала його з тим самим іменем. Під час <code>docker push</code> передано лише змінені шари — решта вже є в реєстрі («Layer already exists»).</p>
+<p>На віддаленій машині спершу просто перезапустила контейнер — і отримала <strong>стару</strong> версію: <code>docker run</code> бере локальну копію образу і не перевіряє реєстр. Лише після явного <code>docker pull</code> новий контейнер показав оновлену сторінку.</p>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="tc"># На своєму комп’ютері: після зміни welcome.html збираю образ заново</span>
+<span class="p">$</span> <span class="cmd">grep version welcome.html</span>
+      &lt;p class="version"&gt;Версія образу: 2 — оновлено через Docker Hub&lt;/p&gt;
+
+<span class="p">$</span> <span class="cmd">docker build -t olenakpi41/node-dep-example .</span>
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [internal] load build context
+<span class="tc"># … пропущено рядків: 8 …</span>
+#8 CACHED
+#9 [5/5] COPY . .
+#9 DONE 0.0s
+#10 exporting to image
+#10 naming to docker.io/olenakpi41/node-dep-example:latest done
+#10 DONE 0.1s
+
+<span class="p">$</span> <span class="cmd">docker push olenakpi41/node-dep-example</span>
+Using default tag: latest
+The push refers to repository [docker.io/olenakpi41/node-dep-example]
+54e3955290fb: Layer already exists
+767e836f4d47: Layer already exists
+ca0cd44826f1: Layer already exists
+9d1405df9078: Layer already exists
+22ec284a6beb: Layer already exists
+13e0f9458c59: Layer already exists
+a41bd753a09b: Layer already exists
+ed67b1d62f65: Pushed
+e04d489acd39: Pushed
+latest: digest: sha256:8889caa9294a7e91073876d49556f2103b5ab44b3b70fab93ff0f333886a19d5 size: 856
+
+<span class="tc"># На віддаленій машині: перезапуск контейнера БЕЗ docker pull — працює стара версія</span>
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- sh -c "docker stop node-dep &amp;&amp; docker run -d --rm --name node-dep -p 80:80 olenakpi41/node-dep-example"</span>
+node-dep
+09d252626c0a2bd796d4fce9dd831ed05cb7bf83db04ace40422e8f76a053cad
+
+<span class="p">$</span> <span class="cmd">sleep 2; curl -s --noproxy "*" http://localhost | grep version</span>
+      &lt;p class="version"&gt;Версія образу: 1&lt;/p&gt;
+
+<span class="tc"># Явно завантажую оновлений образ і запускаю контейнер заново</span>
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- docker pull olenakpi41/node-dep-example</span>
+Using default tag: latest
+latest: Pulling from olenakpi41/node-dep-example
+e04d489acd39: Pull complete
+Digest: sha256:8889caa9294a7e91073876d49556f2103b5ab44b3b70fab93ff0f333886a19d5
+Status: Downloaded newer image for olenakpi41/node-dep-example:latest
+docker.io/olenakpi41/node-dep-example:latest
+
+<span class="p">$</span> <span class="cmd">colima ssh -p remote -- sh -c "docker stop node-dep &amp;&amp; docker run -d --rm --name node-dep -p 80:80 olenakpi41/node-dep-example"</span>
+node-dep
+cc54a3e6dceb694a81c73169d28b142d16419e44e4f2f6c93ee6993d395e2426
+
+<span class="p">$</span> <span class="cmd">sleep 2; curl -s --noproxy "*" http://localhost | grep version</span>
+      &lt;p class="version"&gt;Версія образу: 2 — оновлено через Docker Hub&lt;/p&gt;</pre></figure>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">http://localhost</span></div><img loading="lazy" src="img/s09-remote-v2.png" alt="Оновлена версія застосунку на віддаленій машині після `docker pull` і перезапуску контейнера."><figcaption>Оновлена версія застосунку на віддаленій машині після <code>docker pull</code> і перезапуску контейнера.</figcaption></figure>
+<p>Між зупинкою старого контейнера і запуском нового застосунок кілька секунд недоступний — це один із недоліків ручного підходу, який у розділі 12 усуває Kubernetes (поступове оновлення).</p></article><article class="pane" id="p-s9-4" data-id="s9-4" hidden><p class="kicker">Практичне завдання № 4</p><h2>Багатоконтейнерний застосунок у продакшен-режимі: багатоетапне збирання</h2><p>Завдання за лекціями «Preparing a Multi-Container App», «Creating a "build-only" Container», «Introducing Multi-Stage Builds», «Building a Multi-Stage Image» та «Understanding Multi-Stage Build Targets».</p>
 <p>Застосунок «Цілі курсу» з розділів 5–6 підготувала до розгортання: окремі продакшен-<code>Dockerfile</code> для бекенда і фронтенда та окремий файл Compose без жодного bind mount.</p>
 <h3>Бекенд</h3>
 <p>Залежності для розробки не встановлюються (<code>--omit=dev</code>), сервер запускається через <code>node</code>, а не <code>nodemon</code>.</p>
@@ -3264,7 +3437,7 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 <h3>MongoDB Atlas</h3>
 <p>Керована хмарна база даних замість контейнера з MongoDB: у рядку підключення змінюється адреса й схема (<code>mongodb+srv://...</code>), а облікові дані й назва бази передаються змінними оточення. Тоді том для даних і контейнер із базою стають непотрібними.</p>
 <h3>Відповідність кроків курсу і виконаного</h3>
-<div class="tablewrap"><table><thead><tr><th>Крок курсу</th><th>Стан у звіті</th></tr></thead><tbody><tr><td>Продакшен-образ без bind mount</td><td>Завдання № 1 — виконано</td></tr><tr><td><code>docker push</code> на Docker Hub; SSH на сервер, <code>docker pull</code>, <code>docker run</code> (EC2)</td><td>Завдання № 2 — ще не виконано (потрібен обліковий запис Docker Hub)</td></tr><tr><td>Оновлення образу й контейнера на сервері</td><td>Завдання № 3 — ще не виконано</td></tr><tr><td>Підготовка багатоконтейнерного застосунку, багатоетапне збирання</td><td>Завдання № 4 — виконано локально</td></tr><tr><td>ECS, балансувальник навантаження, EFS, MongoDB Atlas</td><td>Не виконувалося (платні сервіси) — лише конспект</td></tr></tbody></table></div></article><article class="pane" id="p-s9-6" data-id="s9-6" hidden><h2>Тести розділу</h2><p>У цьому розділі курсу тестів немає.</p></article></div></div></section>
+<div class="tablewrap"><table><thead><tr><th>Крок курсу</th><th>Стан у звіті</th></tr></thead><tbody><tr><td>Продакшен-образ без bind mount</td><td>Завдання № 1 — виконано</td></tr><tr><td><code>docker push</code> на Docker Hub; SSH на сервер, <code>docker pull</code>, <code>docker run</code> (EC2)</td><td>Завдання № 2 — виконано; замість EC2 — окрема віртуальна машина Linux на моєму комп'ютері</td></tr><tr><td>Оновлення образу й контейнера на сервері</td><td>Завдання № 3 — виконано на тій самій машині</td></tr><tr><td>Підготовка багатоконтейнерного застосунку, багатоетапне збирання</td><td>Завдання № 4 — виконано локально</td></tr><tr><td>ECS, балансувальник навантаження, EFS, MongoDB Atlas</td><td>Не виконувалося (платні сервіси) — лише конспект</td></tr></tbody></table></div></article><article class="pane" id="p-s9-6" data-id="s9-6" hidden><h2>Тести розділу</h2><p>У цьому розділі курсу тестів немає.</p></article></div></div></section>
 <section class="sec" id="sec-s10" data-id="s10" hidden><header class="sechead"><span class="secno">Розділ 10</span><h1>Docker &amp; Containers - A Summary</h1><p>Підсумок першої частини курсу: Docker і контейнери</p></header><div class="layout"><nav class="sidenav" aria-label="Зміст розділу"><button class="side toc" data-pane="s10-0">Зміст курсу</button><button class="side task" data-pane="s10-1">Практичне завдання № 1</button><button class="side task" data-pane="s10-2">Практичне завдання № 2</button><button class="side tests" data-pane="s10-3">Тести</button></nav><div class="panes"><article class="pane" id="p-s10-0" data-id="s10-0" hidden><h2>Зміст розділу</h2><p>Короткий розділ-підсумок: нового матеріалу в ньому немає, він збирає докупи все, що було в розділах 1–9, перед переходом до Kubernetes.</p>
 <h3>Образи та контейнери</h3>
 <ul><li><strong>Образ</strong> (image) — шаблон: код, середовище виконання, залежності. Образ незмінний і складається з шарів; створюється командою <code>docker build</code> за файлом <code>Dockerfile</code> або завантажується з реєстру (<code>docker pull</code>).</li><li><strong>Контейнер</strong> — запущений екземпляр образу: до шарів образу додається тонкий шар для запису. З одного образу можна запустити багато незалежних контейнерів.</li><li>Контейнер ізольований і виконує <strong>одне завдання</strong> — один процес на контейнер.</li></ul>
@@ -3410,7 +3583,7 @@ kicbase/stable   &lt;none&gt;    1.83GB</pre></figure>
 <div class="tablewrap"><table><thead><tr><th>Об'єкт</th><th>Призначення</th></tr></thead><tbody><tr><td>Pod</td><td>Найменша одиниця: один або кілька контейнерів зі спільними томами й мережею. Поди <strong>ефемерні</strong> — Kubernetes може будь-коли видалити под і створити новий, а дані в ньому при цьому зникають. Под має внутрішню IP-адресу кластера, яка змінюється при заміні пода</td></tr><tr><td>Deployment</td><td>Контролер подів: я описую бажаний стан (який образ, скільки реплік), а Kubernetes сам створює поди, розміщує їх на вузлах, перезапускає після збоїв. Deployment можна масштабувати, призупиняти, оновлювати й відкочувати</td></tr><tr><td>Service</td><td>Дає групі подів сталу адресу і розподіляє запити між ними. Типи: <code>ClusterIP</code> (лише всередині кластера), <code>NodePort</code> (порт на вузлі), <code>LoadBalancer</code> (доступ ззовні через балансувальник)</td></tr></tbody></table></div>
 <h3>Два підходи</h3>
 <div class="tablewrap"><table><thead><tr><th></th><th>Імперативний</th><th>Декларативний</th></tr></thead><tbody><tr><td>Як виглядає</td><td>Окремі команди: <code>kubectl create deployment ...</code>, <code>kubectl expose ...</code></td><td>Файл YAML з описом ресурсу + <code>kubectl apply -f файл.yaml</code></td></tr><tr><td>Аналогія з Docker</td><td>Як <code>docker run</code> з параметрами</td><td>Як <code>docker compose</code> з файлом</td></tr><tr><td>Зміни</td><td>Нова команда на кожну зміну</td><td>Змінити файл і застосувати його ще раз</td></tr><tr><td>Переваги</td><td>Швидко спробувати</td><td>Конфігурацію можна зберігати в Git, повторювати, переглядати</td></tr></tbody></table></div>
-<div class="note"><strong>Як образи потрапляють у кластер.</strong> У курсі образ надсилають на Docker Hub, а кластер завантажує його звідти. Я образи на Docker Hub ще не надсилала, тому передаю їх у кластер командою <code>minikube image load</code> — вона копіює образ із локального Docker прямо у вузол minikube. Решта дій — така сама, як у курсі.</div><h3>Лекції розділу</h3><p class="lecmeta">Лекцій і статей: 27 · відео ≈ 152 хв</p><ol class="lectures"><li class="lec"><span class="n">181</span><span class="t">Module Introduction</span><span class="badge">Лекція</span><span class="d">1 хв</span></li>
+<div class="note"><strong>Як образи потрапляють у кластер.</strong> У курсі образ надсилають на Docker Hub, а кластер завантажує його звідти. Коли я виконувала розділи 12–15, облікового запису Docker Hub у мене ще не було, тому образи цих розділів передано в кластер командою <code>minikube image load</code> — вона копіює образ із локального Docker прямо у вузол minikube. Решта дій — така сама, як у курсі. Завантаження образу з Docker Hub самим кластером показано в розділі 16 — на образі цього звіту.</div><h3>Лекції розділу</h3><p class="lecmeta">Лекцій і статей: 27 · відео ≈ 152 хв</p><ol class="lectures"><li class="lec"><span class="n">181</span><span class="t">Module Introduction</span><span class="badge">Лекція</span><span class="d">1 хв</span></li>
 <li class="lec"><span class="n">182</span><span class="t">Kubernetes does NOT manage your Infrastructure</span><span class="badge">Лекція</span><span class="d">9 хв</span></li>
 <li class="lec"><span class="n">183</span><span class="t">Kubernetes: Required Setup &amp; Installation Steps</span><span class="badge">Лекція</span><span class="d">6 хв</span></li>
 <li class="lec"><span class="n">184</span><span class="t">macOS Setup</span><span class="badge">Лекція</span><span class="d">7 хв</span></li>
@@ -6185,9 +6358,71 @@ Date: Sun, 27 Dec 2026 05:57:17 GMT</pre></figure>
 <span class="k">services</span>:
   <span class="k">report</span>:
     <span class="k">build</span>: .
-    <span class="k">image</span>: docker-kubernetes-report:1
+    <span class="k">image</span>: olenakpi41/docker-kubernetes-report:1
     <span class="k">ports</span>:
-      - '8080:80'</code></pre></figure></article><article class="pane" id="p-s16-2" data-id="s16-2" hidden><p class="kicker">Практичне завдання № 2</p><h2>Звіт у кластері Kubernetes: Deployment і Service</h2><p>Той самий образ розгорнула в кластері minikube декларативним способом — як у розділі 12.</p>
+      - '8080:80'</code></pre></figure>
+<h3>Образ звіту на Docker Hub</h3>
+<p>Образ надіслала до реєстру під іменем <code>olenakpi41/docker-kubernetes-report:1</code> — у файлі Compose вище вказано вже це ім'я.</p>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="p">$</span> <span class="cmd">docker tag docker-kubernetes-report:1 olenakpi41/docker-kubernetes-report:1</span>
+
+<span class="p">$</span> <span class="cmd">docker push olenakpi41/docker-kubernetes-report:1</span>
+The push refers to repository [docker.io/olenakpi41/docker-kubernetes-report]
+5d9331617dc5: Pushed
+733e3d14007f: Pushed
+bcebba4e813d: Pushed
+1535ce22ad1d: Pushed
+15173cded54f: Pushed
+704053a9fb4f: Pushed
+7dc39f8c6263: Pushed
+6c8ec4a421af: Pushed
+52835f118fac: Pushed
+18d3ad9bbc5d: Pushed
+b90627b8f429: Pushed
+a8748e061174: Pushed
+1: digest: sha256:010609a480037bf5194f9d55b4677d0936f1c600a5fa5a4a2e5fb4b5f5c85bc4 size: 856</pre></figure>
+<p>Мій комп'ютер має процесор архітектури arm64, тому і зібраний на ньому образ — лише для <code>linux/arm64</code>. На звичайному ПК чи сервері (amd64) такий образ не запуститься. Тому зібрала образ одразу для двох архітектур і надіслала його однією командою <code>docker buildx build --platform ... --push</code>: у реєстрі під одним тегом лежать обидва варіанти, і Docker сам обирає потрібний.</p>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="tc"># Образ для двох архітектур: arm64 (мій комп’ютер) і amd64 (звичайні ПК та сервери)</span>
+<span class="p">$</span> <span class="cmd">docker buildx build --platform linux/amd64,linux/arm64 -t olenakpi41/docker-kubernetes-report:1 --push .</span>
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [linux/arm64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#2 ...
+#3 [auth] library/nginx:pull token for registry-1.docker.io
+#3 DONE 0.0s
+#4 [linux/amd64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#4 ...
+#2 [linux/arm64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#2 DONE 1.3s
+#5 [internal] load .dockerignore
+#5 DONE 0.0s
+#4 [linux/amd64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#4 DONE 3.1s
+<span class="tc"># … пропущено рядків: 20 …</span>
+#15 exporting to image
+#15 naming to docker.io/olenakpi41/docker-kubernetes-report:1 done
+#15 pushing layers
+#15 ...
+#16 [auth] olenakpi41/docker-kubernetes-report:pull,push token for registry-1.docker.io
+#16 DONE 0.0s
+#15 exporting to image
+#15 pushing layers 12.2s done
+#15 pushing manifest for docker.io/olenakpi41/docker-kubernetes-report:1@sha256:9c3f60bae5e92072caae7b74c62584ca1d4bd6a4d6b2ac618b15342176bb569f
+#15 pushing manifest for docker.io/olenakpi41/docker-kubernetes-report:1@sha256:9c3f60bae5e92072caae7b74c62584ca1d4bd6a4d6b2ac618b15342176bb569f 4.8s done
+#15 DONE 17.2s
+
+<span class="p">$</span> <span class="cmd">docker buildx imagetools inspect olenakpi41/docker-kubernetes-report:1 | grep -E "^Name|^MediaType|Platform:" | grep -v unknown</span>
+Name:      docker.io/olenakpi41/docker-kubernetes-report:1
+MediaType: application/vnd.oci.image.index.v1+json
+  Platform:    linux/amd64
+  Platform:    linux/arm64
+
+<span class="tc"># Перевірка варіанта amd64 (через емуляцію): контейнер запускається і віддає сторінку</span>
+<span class="p">$</span> <span class="cmd">docker run -d --rm --name report-amd64 --platform linux/amd64 -p 8081:80 olenakpi41/docker-kubernetes-report:1 &gt;/dev/null &amp;&amp; sleep 3 &amp;&amp; docker exec report-amd64 uname -m &amp;&amp; curl -sI --noproxy "*" http://localhost:8081 | head -n 1; docker stop report-amd64 &gt;/dev/null</span>
+x86_64
+HTTP/1.1 200 OK</pre></figure>
+<p>Образ доступний усім: <a href="https://hub.docker.com/r/olenakpi41/docker-kubernetes-report" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/docker-kubernetes-report</a>. Запустити звіт на будь-якому комп'ютері з Docker можна однією командою: <code>docker run -d -p 8080:80 olenakpi41/docker-kubernetes-report:1</code>. Після кожного оновлення звіту образ збирається й надсилається заново з тим самим тегом, тому його дайджест у реєстрі новіший, ніж у записах вище.</p>
+<figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">https://hub.docker.com/r/olenakpi41/docker-kubernetes-report/tags</span></div><img loading="lazy" src="img/s16-hub.png" alt="Образ звіту в реєстрі Docker Hub: один тег, два варіанти — `linux/amd64` і `linux/arm64`."><figcaption>Образ звіту в реєстрі Docker Hub: один тег, два варіанти — <code>linux/amd64</code> і <code>linux/arm64</code>.</figcaption></figure></article><article class="pane" id="p-s16-2" data-id="s16-2" hidden><p class="kicker">Практичне завдання № 2</p><h2>Звіт у кластері Kubernetes: Deployment і Service</h2><p>Той самий образ розгорнула в кластері minikube декларативним способом — як у розділі 12.</p>
 <h3>Маніфести</h3>
 <figure class="code"><figcaption><span class="fname">k8s/deployment.yaml</span><a href="https://github.com/ElenaKPI/docker-kubernetes-report/blob/main/k8s/deployment.yaml" target="_blank" rel="noopener">GitHub ↗</a></figcaption><pre><code><span class="k">apiVersion</span>: apps/v1
 <span class="k">kind</span>: Deployment
@@ -6207,8 +6442,11 @@ Date: Sun, 27 Dec 2026 05:57:17 GMT</pre></figure>
     <span class="k">spec</span>:
       <span class="k">containers</span>:
         - <span class="k">name</span>: report
-          <span class="k">image</span>: docker-kubernetes-report:1
-          <span class="k">imagePullPolicy</span>: IfNotPresent
+<span class="c">          # Образ із Docker Hub: кластер завантажує його сам</span>
+          <span class="k">image</span>: olenakpi41/docker-kubernetes-report:1
+<span class="c">          # Always — щоб після оновлення образу з тим самим тегом</span>
+<span class="c">          # «kubectl rollout restart» підхопив нову версію</span>
+          <span class="k">imagePullPolicy</span>: Always
           <span class="k">ports</span>:
             - <span class="k">containerPort</span>: 80
           <span class="k">livenessProbe</span>:
@@ -6233,6 +6471,7 @@ Date: Sun, 27 Dec 2026 05:57:17 GMT</pre></figure>
       <span class="k">targetPort</span>: 80</code></pre></figure>
 <p>Дві репліки, перевірка життєздатності та сервіс типу <code>LoadBalancer</code>.</p>
 <h3>Розгортання</h3>
+<p>Спершу, поки не було облікового запису Docker Hub, образ потрапляв у кластер із локального Docker командою <code>minikube image load</code>, а в маніфесті стояло ім'я <code>docker-kubernetes-report:1</code> — це видно в записі нижче. У маніфесті вище вже остаточний варіант: образ із Docker Hub.</p>
 <figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="p">$</span> <span class="cmd">minikube image load docker-kubernetes-report:1</span>
 
 <span class="p">$</span> <span class="cmd">kubectl apply -f k8s/</span>
@@ -6261,6 +6500,33 @@ HTTP/1.1 200 OK
 Server: nginx/1.30.9
 Date: Sun, 27 Dec 2026 05:57:26 GMT</pre></figure>
 <figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">http://127.0.0.1:50309</span></div><img loading="lazy" src="img/s16-k8s.png" alt="Цей звіт, розгорнутий у Kubernetes: його віддають два поди за одним сервісом."><figcaption>Цей звіт, розгорнутий у Kubernetes: його віддають два поди за одним сервісом.</figcaption></figure>
+<h3>Перехід на образ із Docker Hub</h3>
+<p>Після публікації образу змінила в <code>k8s/deployment.yaml</code> поле <code>image</code> на <code>olenakpi41/docker-kubernetes-report:1</code> і застосувала маніфест ще раз. Kubernetes поступово замінив поди, а образ для них кластер завантажив із реєстру сам — так, як це зроблено в курсі.</p>
+<figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="tc"># У k8s/deployment.yaml змінено образ: тепер це образ із Docker Hub</span>
+<span class="p">$</span> <span class="cmd">grep -n "image" k8s/deployment.yaml</span>
+20:          image: olenakpi41/docker-kubernetes-report:1
+23:          imagePullPolicy: Always
+
+<span class="p">$</span> <span class="cmd">kubectl apply -f k8s/deployment.yaml</span>
+deployment.apps/report-deployment configured
+
+<span class="p">$</span> <span class="cmd">kubectl rollout status deployment/report-deployment | tail -n 1</span>
+deployment "report-deployment" successfully rolled out
+
+<span class="p">$</span> <span class="cmd">kubectl get pods -l app=report -o custom-columns=POD:.metadata.name,IMAGE:.spec.containers[0].image,STATUS:.status.phase</span>
+POD                                  IMAGE                                   STATUS
+report-deployment-8467c5b5dc-2nhpt   olenakpi41/docker-kubernetes-report:1   Running
+report-deployment-8467c5b5dc-gs87b   olenakpi41/docker-kubernetes-report:1   Running
+
+<span class="tc"># Події кластера: образ завантажено з реєстру Docker Hub</span>
+<span class="p">$</span> <span class="cmd">kubectl get events --sort-by=.lastTimestamp -o custom-columns=REASON:.reason,MESSAGE:.message | grep olenakpi41 | cut -c1-140</span>
+Pulling                  Pulling image "olenakpi41/docker-kubernetes-report:1"
+Pulled                   Successfully pulled image "olenakpi41/docker-kubernetes-report:1" in 12.706s (12.706s including waiting). Image siz
+Pulling                  Pulling image "olenakpi41/docker-kubernetes-report:1"
+Pulled                   Successfully pulled image "olenakpi41/docker-kubernetes-report:1" in 2.749s (2.749s including waiting). Image size:
+
+<span class="p">$</span> <span class="cmd">curl -sI --noproxy "*" http://127.0.0.1:50309 | head -n 1</span>
+HTTP/1.1 200 OK</pre></figure>
 <h3>Перевірка можливостей Kubernetes на власному застосунку</h3>
 <p>Масштабувала розгортання до трьох реплік і видалила один под — Kubernetes одразу створив новий, сайт при цьому залишався доступним.</p>
 <figure class="term"><figcaption><i></i><i></i><i></i><span>Термінал</span></figcaption><pre><span class="p">$</span> <span class="cmd">kubectl scale deployment/report-deployment --replicas=3</span>
@@ -6319,8 +6585,11 @@ server: GitHub.com</pre></figure>
 <p>Оскільки звіт — статичний сайт, його безкоштовно публікує GitHub Pages прямо з гілки <code>main</code> репозиторію звіту. Адреса: <a href="https://elenakpi.github.io/docker-kubernetes-report/" target="_blank" rel="noopener">elenakpi.github.io/docker-kubernetes-report</a>.</p>
 <figure class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">https://elenakpi.github.io/docker-kubernetes-report/</span></div><img loading="lazy" src="img/s16-pages.png" alt="Звіт, опублікований через GitHub Pages."><figcaption>Звіт, опублікований через GitHub Pages.</figcaption></figure>
 <h3>Де працює звіт</h3>
-<div class="tablewrap"><table><thead><tr><th>Середовище</th><th>Адреса</th><th>Примітка</th></tr></thead><tbody><tr><td>GitHub Pages</td><td><a href="https://elenakpi.github.io/docker-kubernetes-report/" target="_blank" rel="noopener">elenakpi.github.io/docker-kubernetes-report</a></td><td>Доступний усім за посиланням</td></tr><tr><td>Docker (локально)</td><td><code>http://localhost:8080</code></td><td>Контейнер <code>report</code> з образу <code>docker-kubernetes-report:1</code> на моєму комп'ютері</td></tr><tr><td>Kubernetes (локально)</td><td>адреса з <code>minikube service report-service --url</code></td><td>Deployment <code>report-deployment</code> у кластері minikube на моєму комп'ютері</td></tr></tbody></table></div>
-<div class="pending"><strong>Крок ще не виконано.</strong> Образ звіту ще не надіслано на Docker Hub (немає облікового запису), тому посилання на образ у реєстрі з'явиться тут пізніше. Локальні розгортання в Docker і Kubernetes доступні лише з мого комп'ютера.</div></article><article class="pane" id="p-s16-4" data-id="s16-4" hidden><p class="kicker">Сертифікат</p><h2>Сертифікат</h2><p>Сертифікат про завершення курсу видає Udemy після перегляду всіх лекцій.</p>
+<div class="tablewrap"><table><thead><tr><th>Середовище</th><th>Адреса</th><th>Примітка</th></tr></thead><tbody><tr><td>GitHub Pages</td><td><a href="https://elenakpi.github.io/docker-kubernetes-report/" target="_blank" rel="noopener">elenakpi.github.io/docker-kubernetes-report</a></td><td>Доступний усім за посиланням</td></tr><tr><td>Docker Hub</td><td><a href="https://hub.docker.com/r/olenakpi41/docker-kubernetes-report" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/docker-kubernetes-report</a></td><td>Образ звіту в реєстрі: <code>docker run -d -p 8080:80 olenakpi41/docker-kubernetes-report:1</code></td></tr><tr><td>Docker (локально)</td><td><code>http://localhost:8080</code></td><td>Контейнер <code>report</code> з цього образу на моєму комп'ютері</td></tr><tr><td>Kubernetes (локально)</td><td>адреса з <code>minikube service report-service --url</code></td><td>Deployment <code>report-deployment</code> (2 репліки) у кластері minikube на моєму комп'ютері; образ кластер завантажує з Docker Hub</td></tr></tbody></table></div>
+<div class="note">Контейнер Docker і кластер Kubernetes працюють на моєму комп'ютері, тому їхні адреси відкриваються лише з нього. Зовні доступні сторінка на GitHub Pages і образ на Docker Hub, з якого звіт можна запустити де завгодно.</div>
+<h3>Усі образи, опубліковані на Docker Hub</h3>
+<div class="tablewrap"><table><thead><tr><th>Образ</th><th>Розділ</th><th>Посилання</th></tr></thead><tbody><tr><td><code>olenakpi41/node-hello-world:1</code></td><td>2</td><td><a href="https://hub.docker.com/r/olenakpi41/node-hello-world" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/node-hello-world</a></td></tr><tr><td><code>olenakpi41/node-dep-example</code></td><td>9</td><td><a href="https://hub.docker.com/r/olenakpi41/node-dep-example" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/node-dep-example</a></td></tr><tr><td><code>olenakpi41/docker-kubernetes-report:1</code></td><td>16</td><td><a href="https://hub.docker.com/r/olenakpi41/docker-kubernetes-report" target="_blank" rel="noopener">hub.docker.com/r/olenakpi41/docker-kubernetes-report</a></td></tr></tbody></table></div>
+<p>Образи розділів 2 і 9 зібрано лише для <code>linux/arm64</code> (архітектура мого комп'ютера); образ звіту — для <code>linux/amd64</code> і <code>linux/arm64</code>.</p></article><article class="pane" id="p-s16-4" data-id="s16-4" hidden><p class="kicker">Сертифікат</p><h2>Сертифікат</h2><p>Сертифікат про завершення курсу видає Udemy після перегляду всіх лекцій.</p>
 <figure class="shot"><img loading="lazy" src="img/certificate.png" alt="Сертифікат про завершення курсу «Docker &amp; Kubernetes: The Practical Guide»" data-placeholder="Сертифікат про завершення курсу «Docker &amp; Kubernetes: The Practical Guide»" data-file="img/certificate.png"><figcaption>Сертифікат про завершення курсу «Docker &amp; Kubernetes: The Practical Guide»</figcaption></figure></article><article class="pane" id="p-s16-5" data-id="s16-5" hidden><p class="kicker">Особистий кабінет</p><h2>Особистий кабінет</h2><p>Знімок особистого кабінету Udemy з курсом і перебігом його проходження.</p>
 <figure class="shot"><img loading="lazy" src="img/cabinet.png" alt="Особистий кабінет Udemy: курс «Docker &amp; Kubernetes: The Practical Guide»" data-placeholder="Особистий кабінет Udemy: курс «Docker &amp; Kubernetes: The Practical Guide»" data-file="img/cabinet.png"><figcaption>Особистий кабінет Udemy: курс «Docker &amp; Kubernetes: The Practical Guide»</figcaption></figure></article><article class="pane" id="p-s16-6" data-id="s16-6" hidden><h2>Тести розділу</h2><p>У завершальному розділі тестів немає. Усього в курсі шість тестів — вони розміщені у вкладках відповідних розділів:</p>
 <div class="tablewrap"><table><thead><tr><th>Тест</th><th>Назва</th><th>Розділ</th></tr></thead><tbody><tr><td>№ 1</td><td>Images &amp; Containers</td><td>Розділ 2</td></tr><tr><td>№ 2</td><td>Managing Images &amp; Containers</td><td>Розділ 2</td></tr><tr><td>№ 3</td><td>Volumes &amp; Bind Mounts</td><td>Розділ 3</td></tr><tr><td>№ 4</td><td>Docker Container Communication &amp; Networks</td><td>Розділ 4</td></tr><tr><td>№ 5</td><td>Docker Compose</td><td>Розділ 6</td></tr><tr><td>№ 6</td><td>Kubernetes Core Concepts</td><td>Розділ 11</td></tr></tbody></table></div></article></div></div></section>

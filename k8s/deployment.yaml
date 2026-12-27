@@ -16,8 +16,11 @@ spec:
     spec:
       containers:
         - name: report
-          image: docker-kubernetes-report:1
-          imagePullPolicy: IfNotPresent
+          # Образ із Docker Hub: кластер завантажує його сам
+          image: olenakpi41/docker-kubernetes-report:1
+          # Always — щоб після оновлення образу з тим самим тегом
+          # «kubectl rollout restart» підхопив нову версію
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
           livenessProbe:

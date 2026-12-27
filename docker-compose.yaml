@@ -2,6 +2,6 @@
 services:
   report:
     build: .
-    image: docker-kubernetes-report:1
+    image: olenakpi41/docker-kubernetes-report:1
     ports:
       - '8080:80'

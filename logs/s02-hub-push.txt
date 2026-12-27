@@ -1,0 +1,21 @@
+# Локальний образ отримує ім’я у форматі «обліковий запис/репозиторій:тег»
+$ docker tag node-demo:1 olenakpi41/node-hello-world:1
+
+$ docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.Size}}" | grep -E "REPOSITORY|node-"
+REPOSITORY                    TAG         IMAGE ID       SIZE
+node-demo                     1           e842ab36db3a   253MB
+olenakpi41/node-hello-world   1           e842ab36db3a   253MB
+
+$ docker push olenakpi41/node-hello-world:1
+The push refers to repository [docker.io/olenakpi41/node-hello-world]
+# … проміжні рядки перебігу («Waiting») пропущено …
+ca0cd44826f1: Mounted from library/node
+a41bd753a09b: Mounted from library/node
+e798ed349ecc: Pushed
+513f5a62f030: Pushed
+54e3955290fb: Mounted from library/node
+81daae83be7b: Pushed
+767e836f4d47: Pushed
+36003e031e19: Pushed
+1: digest: sha256:e842ab36db3a1db88f9574b2fc14d392c0484b5c535f601460fea8c8c327abd8 size: 856
+

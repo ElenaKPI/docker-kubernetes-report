@@ -1,0 +1,30 @@
+# Видаляю локальні копії образу, щоб перевірити завантаження з реєстру
+$ docker rmi node-demo:1 olenakpi41/node-hello-world:1
+Untagged: node-demo:1
+Untagged: olenakpi41/node-hello-world:1
+Deleted: sha256:e842ab36db3a1db88f9574b2fc14d392c0484b5c535f601460fea8c8c327abd8
+
+$ docker pull olenakpi41/node-hello-world:1
+1: Pulling from olenakpi41/node-hello-world
+513f5a62f030: Already exists
+36003e031e19: Already exists
+767e836f4d47: Already exists
+81daae83be7b: Already exists
+513f5a62f030: Pull complete
+767e836f4d47: Pull complete
+36003e031e19: Pull complete
+81daae83be7b: Pull complete
+Digest: sha256:e842ab36db3a1db88f9574b2fc14d392c0484b5c535f601460fea8c8c327abd8
+Status: Downloaded newer image for olenakpi41/node-hello-world:1
+docker.io/olenakpi41/node-hello-world:1
+
+$ docker run -d --rm --name hub-demo -p 3000:80 olenakpi41/node-hello-world:1
+b6d40c46873cd4257be94d166d1b9c114cd5cebcc1da3889cc18dbafcd4c1642
+
+$ sleep 2; curl -s --noproxy "*" http://localhost:3000 | grep -o "<h2>.*</h2>\|<title>.*</title>" | head -3
+<title>Моя навчальна ціль</title>
+<h2>Моя навчальна ціль</h2>
+
+$ docker stop hub-demo
+hub-demo
+

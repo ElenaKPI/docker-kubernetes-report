@@ -1,0 +1,41 @@
+# Образ для двох архітектур: arm64 (мій комп’ютер) і amd64 (звичайні ПК та сервери)
+$ docker buildx build --platform linux/amd64,linux/arm64 -t olenakpi41/docker-kubernetes-report:1 --push .
+#0 building with "colima" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [linux/arm64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#2 ...
+#3 [auth] library/nginx:pull token for registry-1.docker.io
+#3 DONE 0.0s
+#4 [linux/amd64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#4 ...
+#2 [linux/arm64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#2 DONE 1.3s
+#5 [internal] load .dockerignore
+#5 DONE 0.0s
+#4 [linux/amd64 internal] load metadata for docker.io/library/nginx:stable-alpine
+#4 DONE 3.1s
+# … пропущено рядків: 20 …
+#15 exporting to image
+#15 naming to docker.io/olenakpi41/docker-kubernetes-report:1 done
+#15 pushing layers
+#15 ...
+#16 [auth] olenakpi41/docker-kubernetes-report:pull,push token for registry-1.docker.io
+#16 DONE 0.0s
+#15 exporting to image
+#15 pushing layers 12.2s done
+#15 pushing manifest for docker.io/olenakpi41/docker-kubernetes-report:1@sha256:9c3f60bae5e92072caae7b74c62584ca1d4bd6a4d6b2ac618b15342176bb569f
+#15 pushing manifest for docker.io/olenakpi41/docker-kubernetes-report:1@sha256:9c3f60bae5e92072caae7b74c62584ca1d4bd6a4d6b2ac618b15342176bb569f 4.8s done
+#15 DONE 17.2s
+
+$ docker buildx imagetools inspect olenakpi41/docker-kubernetes-report:1 | grep -E "^Name|^MediaType|Platform:" | grep -v unknown
+Name:      docker.io/olenakpi41/docker-kubernetes-report:1
+MediaType: application/vnd.oci.image.index.v1+json
+  Platform:    linux/amd64
+  Platform:    linux/arm64
+
+# Перевірка варіанта amd64 (через емуляцію): контейнер запускається і віддає сторінку
+$ docker run -d --rm --name report-amd64 --platform linux/amd64 -p 8081:80 olenakpi41/docker-kubernetes-report:1 >/dev/null && sleep 3 && docker exec report-amd64 uname -m && curl -sI --noproxy "*" http://localhost:8081 | head -n 1; docker stop report-amd64 >/dev/null
+x86_64
+HTTP/1.1 200 OK
+

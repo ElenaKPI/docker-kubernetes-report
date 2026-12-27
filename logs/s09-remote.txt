@@ -1,0 +1,36 @@
+# «Віддалена машина» — окрема віртуальна машина Linux (профіль Colima «remote»); під’єднання до неї — через SSH
+$ colima ssh -p remote -- sh -c "hostname; grep PRETTY_NAME /etc/os-release; docker --version"
+colima-remote
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+Docker version 29.5.2, build 79eb04c
+
+# На цій машині немає ні коду застосунку, ні жодного образу
+$ colima ssh -p remote -- docker images
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+
+# Запуск: образу локально немає, тому Docker сам завантажує його з Docker Hub
+$ colima ssh -p remote -- docker run -d --rm --name node-dep -p 80:80 olenakpi41/node-dep-example
+Unable to find image 'olenakpi41/node-dep-example:latest' locally
+latest: Pulling from olenakpi41/node-dep-example
+a41bd753a09b: Pull complete
+54e3955290fb: Pull complete
+767e836f4d47: Pull complete
+9d1405df9078: Pull complete
+ca0cd44826f1: Pull complete
+13e0f9458c59: Pull complete
+5ba99af83e29: Pull complete
+22ec284a6beb: Pull complete
+Digest: sha256:ec24144a78a7f825c3a20fcd56d41b78de6449a8f1f912b7f8a90e1ae247cdb9
+Status: Downloaded newer image for olenakpi41/node-dep-example:latest
+ca9ebc31a88d2b8c96b3ade31e66a948371485f74fd7135144d06cffa5826efa
+
+$ colima ssh -p remote -- docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES      IMAGE                         STATUS                  PORTS
+node-dep   olenakpi41/node-dep-example   Up Less than a second   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+
+# Перевірка з мого комп’ютера: порт 80 віддаленої машини
+$ sleep 2; curl -s --noproxy "*" http://localhost | grep -E "<h1>|<p"
+      <h1>Це працює!</h1>
+      <p>Застосунок запущено з продакшен-образу: увесь код усередині, жодного bind mount.</p>
+      <p class="version">Версія образу: 1</p>
+

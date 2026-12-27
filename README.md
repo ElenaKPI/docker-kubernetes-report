@@ -30,8 +30,9 @@
 ```bash
 python3 build/build.py                         # зібрати index.html
 docker compose up -d --build                   # Docker: http://localhost:8080
-minikube image load docker-kubernetes-report:1 # Kubernetes (minikube)
-kubectl apply -f k8s/
+docker push olenakpi41/docker-kubernetes-report:1   # образ на Docker Hub
+kubectl apply -f k8s/                          # Kubernetes: образ береться з Docker Hub
+kubectl rollout restart deployment/report-deployment   # після оновлення образу
 minikube service report-service --url
 ```
 

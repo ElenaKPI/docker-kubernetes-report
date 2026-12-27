@@ -1,0 +1,16 @@
+$ docker tag node-dep-example:1 olenakpi41/node-dep-example
+
+$ docker push olenakpi41/node-dep-example
+Using default tag: latest
+The push refers to repository [docker.io/olenakpi41/node-dep-example]
+767e836f4d47: Mounted from olenakpi41/node-hello-world
+a41bd753a09b: Mounted from olenakpi41/node-hello-world
+ca0cd44826f1: Mounted from olenakpi41/node-hello-world
+54e3955290fb: Mounted from olenakpi41/node-hello-world
+13e0f9458c59: Mounted from olenakpi41/node-hello-world
+9d1405df9078: Pushed
+6aa26ea1ab58: Pushed
+5ba99af83e29: Pushed
+22ec284a6beb: Pushed
+latest: digest: sha256:ec24144a78a7f825c3a20fcd56d41b78de6449a8f1f912b7f8a90e1ae247cdb9 size: 856
+

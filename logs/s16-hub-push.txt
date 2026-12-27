@@ -1,0 +1,18 @@
+$ docker tag docker-kubernetes-report:1 olenakpi41/docker-kubernetes-report:1
+
+$ docker push olenakpi41/docker-kubernetes-report:1
+The push refers to repository [docker.io/olenakpi41/docker-kubernetes-report]
+5d9331617dc5: Pushed
+733e3d14007f: Pushed
+bcebba4e813d: Pushed
+1535ce22ad1d: Pushed
+15173cded54f: Pushed
+704053a9fb4f: Pushed
+7dc39f8c6263: Pushed
+6c8ec4a421af: Pushed
+52835f118fac: Pushed
+18d3ad9bbc5d: Pushed
+b90627b8f429: Pushed
+a8748e061174: Pushed
+1: digest: sha256:010609a480037bf5194f9d55b4677d0936f1c600a5fa5a4a2e5fb4b5f5c85bc4 size: 856
+

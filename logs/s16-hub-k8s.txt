@@ -1,0 +1,26 @@
+# У k8s/deployment.yaml змінено образ: тепер це образ із Docker Hub
+$ grep -n "image" k8s/deployment.yaml
+20:          image: olenakpi41/docker-kubernetes-report:1
+23:          imagePullPolicy: Always
+
+$ kubectl apply -f k8s/deployment.yaml
+deployment.apps/report-deployment configured
+
+$ kubectl rollout status deployment/report-deployment | tail -n 1
+deployment "report-deployment" successfully rolled out
+
+$ kubectl get pods -l app=report -o custom-columns=POD:.metadata.name,IMAGE:.spec.containers[0].image,STATUS:.status.phase
+POD                                  IMAGE                                   STATUS
+report-deployment-8467c5b5dc-2nhpt   olenakpi41/docker-kubernetes-report:1   Running
+report-deployment-8467c5b5dc-gs87b   olenakpi41/docker-kubernetes-report:1   Running
+
+# Події кластера: образ завантажено з реєстру Docker Hub
+$ kubectl get events --sort-by=.lastTimestamp -o custom-columns=REASON:.reason,MESSAGE:.message | grep olenakpi41 | cut -c1-140
+Pulling                  Pulling image "olenakpi41/docker-kubernetes-report:1"
+Pulled                   Successfully pulled image "olenakpi41/docker-kubernetes-report:1" in 12.706s (12.706s including waiting). Image siz
+Pulling                  Pulling image "olenakpi41/docker-kubernetes-report:1"
+Pulled                   Successfully pulled image "olenakpi41/docker-kubernetes-report:1" in 2.749s (2.749s including waiting). Image size:
+
+$ curl -sI --noproxy "*" http://127.0.0.1:50309 | head -n 1
+HTTP/1.1 200 OK
+

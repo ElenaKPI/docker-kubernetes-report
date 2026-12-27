@@ -183,13 +183,29 @@
 
 @h Як це робиться
 
-- На Docker Hub створюється репозиторій, наприклад `користувач/node-hello-world`.
-- Локальний образ отримує таке саме ім'я: `docker tag node-demo:1 користувач/node-hello-world:1` (або одразу збирається з ним через `-t`).
+- На Docker Hub створюється репозиторій, у моєму випадку `olenakpi41/node-hello-world`.
+- Локальний образ отримує таке саме ім'я: `docker tag node-demo:1 olenakpi41/node-hello-world:1` (або одразу збирається з ним через `-t`).
 - `docker login` — вхід до облікового запису.
-- `docker push користувач/node-hello-world:1` надсилає образ. Передаються лише ті шари, яких ще немає в реєстрі: шари базового образу `node` Docker Hub уже має.
-- `docker pull користувач/node-hello-world:1` завантажує образ на будь-якій машині. `docker run` зробить це сам, якщо образу немає локально, але **не перевіряє**, чи з'явилася в реєстрі новіша версія — для оновлення потрібен явний `docker pull`.
+- `docker push olenakpi41/node-hello-world:1` надсилає образ. Передаються лише ті шари, яких ще немає в реєстрі: шари базового образу `node` Docker Hub уже має.
+- `docker pull olenakpi41/node-hello-world:1` завантажує образ на будь-якій машині. `docker run` зробить це сам, якщо образу немає локально, але **не перевіряє**, чи з'явилася в реєстрі новіша версія — для оновлення потрібен явний `docker pull`.
 
-@pending Надсилання образу на Docker Hub (`docker tag`, `docker login`, `docker push`) і завантаження з нього (`docker pull`) буде виконано після створення облікового запису Docker Hub; тут з'являться вивід команд і посилання на репозиторій образу.
+@h Надсилання образу (push)
+
+Обліковий запис на Docker Hub — `olenakpi41`. Вхід виконала командою `docker login`: вона показує одноразовий код, який підтверджується в браузері. Окремо створювати репозиторій не довелося — Docker Hub створив його під час першого `docker push`.
+
+@log s02-hub-push
+
+Шари базового образу `node` не передавалися («Mounted from library/node») — Docker Hub уже має їх; надіслано лише шари з моїм кодом і залежностями.
+
+@img s02-hub.png | https://hub.docker.com/r/olenakpi41/node-hello-world/tags | Репозиторій образу на Docker Hub: тег `1` і команда для завантаження.
+
+@h Завантаження образу (pull)
+
+Щоб переконатися, що образ справді береться з реєстру, видалила його локально, завантажила з Docker Hub і запустила контейнер.
+
+@log s02-hub-pull
+
+Образ доступний усім: [hub.docker.com/r/olenakpi41/node-hello-world](https://hub.docker.com/r/olenakpi41/node-hello-world). Будь-хто може запустити застосунок однією командою `docker run -p 3000:80 olenakpi41/node-hello-world:1`.
 
 @tests
 У розділі два тести: № 1 «Images & Containers» (після лекції «A First Summary») і № 2 «Managing Images & Containers» (наприкінці розділу).
